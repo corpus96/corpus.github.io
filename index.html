@@ -168,14 +168,8 @@
     /* ===================================================================== */
     .marquee-scroller {
       overflow: hidden;
-      cursor: grab;
-      touch-action: pan-y;
       user-select: none;
       -webkit-user-select: none;
-    }
-
-    .marquee-scroller.is-dragging {
-      cursor: grabbing;
     }
 
     .marquee-track {
@@ -504,7 +498,7 @@
           </h2>
         </div>
         <p class="text-xs font-mono text-neutral-500">
-          Hover to pause · scroll, drag or use the bar to explore
+          Hover to pause · use the bar to explore
         </p>
       </div>
 
@@ -1420,16 +1414,8 @@
         requestAnimationFrame(frame);
       }
 
-      // Mouse wheel / trackpad: vertical or horizontal scroll moves the stream sideways
-      wrapper.addEventListener('wheel', (e) => {
-        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-        if (!delta) return;
-        e.preventDefault();
-        const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? scroller.clientWidth : 1;
-        target += delta * unit;
-        resumeAt = performance.now() + RESUME_DELAY;
-      }, { passive: false });
-
+      // Wheel/trackpad and card dragging are intentionally disabled:
+      // the cards can only be moved with the scrollbar below them.
       wrapper.addEventListener('mouseenter', () => { hovering = true; });
       wrapper.addEventListener('mouseleave', () => {
         hovering = false;
@@ -1443,12 +1429,6 @@
         el.classList.add('is-dragging');
         wrapper.classList.add('is-interacting');
       }
-
-      // Click & drag the cards themselves
-      scroller.addEventListener('pointerdown', (e) => {
-        if (e.pointerType === 'mouse' && e.button !== 0) return;
-        startDrag(e, 'track', scroller);
-      });
 
       // Click the bar to jump, drag the thumb to scrub
       bar.addEventListener('pointerdown', (e) => {
@@ -1613,7 +1593,7 @@
         mouseY = -9999;
       });
 
-      const WAVE_PERIOD = 5.2;   // seconds between energy pulses
+      const WAVE_PERIOD = 8.5;   // seconds between energy pulses
       const WAVE_WIDTH = 0.11;   // thickness of the pulse shell
       const MOUSE_RADIUS = 170;  // px of cursor influence
 
@@ -1644,9 +1624,9 @@
         ctx.globalAlpha = 1;
         ctx.clearRect(0, 0, width, height);
 
-        angleY += 0.0022 * speed;
-        angleX += 0.0013 * speed;
-        angleZ += 0.0007 * speed;
+        angleY += 0.0007 * speed;
+        angleX += 0.0004 * speed;
+        angleZ += 0.0002 * speed;
 
         smoothMouseX += (targetMouseX - smoothMouseX) * 0.04;
         smoothMouseY += (targetMouseY - smoothMouseY) * 0.04;
