@@ -77,7 +77,7 @@
 
     /* Subtle radial vignette overlay matching Cursor's aesthetic */
     .cursor-vignette {
-      background: radial-gradient(circle at 50% 45%, rgba(20, 20, 20, 0.15) 0%, rgba(0, 0, 0, 0.82) 75%, #000000 100%);
+      background: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.78) 80%, #000000 100%);
     }
 
     /* ===================================================================== */
@@ -166,29 +166,75 @@
     /* ===================================================================== */
     /* Horizontal Slow Marquee for Technical Stack Cards                     */
     /* ===================================================================== */
-    @keyframes marquee-left {
-      0% {
-        transform: translate3d(0%, 0, 0);
-      }
-      100% {
-        transform: translate3d(-50%, 0, 0);
-      }
+    .marquee-scroller {
+      overflow: hidden;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
-    .animate-marquee-slow {
+    .marquee-scroller.is-dragging {
+      cursor: grabbing;
+    }
+
+    .marquee-track {
       display: flex;
       width: max-content;
-      animation: marquee-left 55s linear infinite;
-    }
-
-    .marquee-wrapper:hover .animate-marquee-slow {
-      animation-play-state: paused;
+      will-change: transform;
     }
 
     /* Edge fade mask for horizontal marquee */
     .marquee-mask {
       mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
       -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+
+    /* Minimalist horizontal scrollbar, revealed while hovering the cards */
+    .marquee-bar {
+      position: relative;
+      height: 3px;
+      width: min(420px, 60%);
+      margin: 6px auto 0;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.07);
+      opacity: 0;
+      transform: translateY(4px);
+      transition:
+        opacity 320ms cubic-bezier(0.2, 0, 0, 1),
+        transform 320ms cubic-bezier(0.2, 0, 0, 1),
+        background-color 200ms cubic-bezier(0.2, 0, 0, 1);
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    /* Larger invisible hit area for the thin bar */
+    .marquee-bar::before {
+      content: '';
+      position: absolute;
+      inset: -9px 0;
+    }
+
+    .marquee-wrapper:hover .marquee-bar,
+    .marquee-wrapper.is-interacting .marquee-bar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .marquee-bar:hover,
+    .marquee-bar.is-dragging {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .marquee-bar-thumb {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #B8860B 0%, #D4AF37 50%, #FDE68A 100%);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.45);
+      will-change: transform, width;
     }
 
     /* ===================================================================== */
@@ -266,7 +312,7 @@
   <!-- BACKGROUND: Large Rotating 3D Point-Cloud Cube in Center              -->
   <!-- ===================================================================== -->
   <div class="fixed inset-0 z-0 pointer-events-none flex items-center justify-center overflow-hidden">
-    <canvas id="pointCubeCanvas" class="w-full h-full opacity-85"></canvas>
+    <canvas id="pointCubeCanvas" class="w-full h-full"></canvas>
     <div class="absolute inset-0 cursor-vignette"></div>
   </div>
 
@@ -458,15 +504,16 @@
           </h2>
         </div>
         <p class="text-xs font-mono text-neutral-500">
-          Hover over the stream to pause inspection
+          Hover to pause · scroll, drag or use the bar to explore
         </p>
       </div>
 
-      <!-- Horizontal Moving Stream Wrapper -->
-      <div class="marquee-wrapper marquee-mask relative overflow-hidden py-3 space-y-5">
+      <!-- Horizontal Moving Stream Wrapper (wheel / drag / scrollbar controllable) -->
+      <div id="stackMarquee" class="marquee-wrapper relative">
+        <div id="stackScroller" class="marquee-scroller marquee-mask relative py-3">
 
         <!-- Row Moving Left Slowly (Category Cards) -->
-        <div class="animate-marquee-slow gap-5">
+          <div id="stackTrack" class="marquee-track">
           <!-- Set A (Original) -->
           <div class="flex items-stretch gap-5 pr-5">
             <!-- Category 1: Programming Languages -->
@@ -596,6 +643,12 @@
           </div>
         </div>
 
+        </div>
+
+        <!-- Minimalist horizontal scrollbar (visible on hover) -->
+        <div id="stackBar" class="marquee-bar" aria-hidden="true">
+          <div id="stackThumb" class="marquee-bar-thumb"></div>
+        </div>
       </div>
     </section>
 
@@ -1310,17 +1363,178 @@
     document.querySelectorAll('.md-reveal').forEach(el => revealObserver.observe(el));
 
     // =====================================================================
-    // 3D ROTATING POINT-CLOUD CUBE BACKGROUND (Centered, Large, Fluid)
+    // Tech Stack Marquee: slow auto-drift + mouse wheel, drag & scrollbar
+    // =====================================================================
+    (function initStackMarquee() {
+      const wrapper = document.getElementById('stackMarquee');
+      const scroller = document.getElementById('stackScroller');
+      const track = document.getElementById('stackTrack');
+      const bar = document.getElementById('stackBar');
+      const thumb = document.getElementById('stackThumb');
+      if (!wrapper || !scroller || !track || !bar || !thumb) return;
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const AUTO_SPEED = 24;      // px per second while drifting
+      const RESUME_DELAY = 1400;  // ms after the last manual interaction
+
+      let period = 0;             // width of one card set (loop length)
+      let pos = 0;                // rendered offset
+      let target = 0;             // eased-towards offset
+      let hovering = false;
+      let inView = true;
+      let resumeAt = 0;
+      let drag = null;            // { mode: 'track' | 'bar', lastX, id }
+      let metrics = { thumbW: 32, travel: 1 };
+      let lastTime = performance.now();
+
+      function measure() {
+        const sets = track.children;
+        period = sets.length > 1 ? sets[1].offsetLeft - sets[0].offsetLeft : track.scrollWidth / 2;
+        const barW = bar.clientWidth;
+        const thumbW = Math.max(32, barW * Math.min(1, scroller.clientWidth / (period || 1)));
+        metrics = { thumbW, travel: Math.max(1, barW - thumbW) };
+        thumb.style.width = `${thumbW}px`;
+      }
+
+      function render() {
+        track.style.transform = `translate3d(${-pos}px, 0, 0)`;
+        thumb.style.transform = `translate3d(${(pos / period) * metrics.travel}px, 0, 0)`;
+      }
+
+      function frame(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (period > 0 && inView) {
+          if (!reduceMotion && !hovering && !drag && now > resumeAt) {
+            target += AUTO_SPEED * dt;
+          }
+          pos = drag ? target : pos + (target - pos) * (1 - Math.exp(-dt * 10));
+
+          // Seamless infinite loop across the duplicated card set
+          if (pos >= period) { pos -= period; target -= period; }
+          else if (pos < 0) { pos += period; target += period; }
+
+          render();
+        }
+        requestAnimationFrame(frame);
+      }
+
+      // Mouse wheel / trackpad: vertical or horizontal scroll moves the stream sideways
+      wrapper.addEventListener('wheel', (e) => {
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (!delta) return;
+        e.preventDefault();
+        const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? scroller.clientWidth : 1;
+        target += delta * unit;
+        resumeAt = performance.now() + RESUME_DELAY;
+      }, { passive: false });
+
+      wrapper.addEventListener('mouseenter', () => { hovering = true; });
+      wrapper.addEventListener('mouseleave', () => {
+        hovering = false;
+        resumeAt = performance.now() + 600;
+      });
+
+      function startDrag(e, mode, el) {
+        drag = { mode, lastX: e.clientX, id: e.pointerId };
+        target = pos;
+        el.setPointerCapture(e.pointerId);
+        el.classList.add('is-dragging');
+        wrapper.classList.add('is-interacting');
+      }
+
+      // Click & drag the cards themselves
+      scroller.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        startDrag(e, 'track', scroller);
+      });
+
+      // Click the bar to jump, drag the thumb to scrub
+      bar.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.preventDefault();
+        const rect = bar.getBoundingClientRect();
+        const thumbLeft = rect.left + (pos / period) * metrics.travel;
+        if (e.clientX < thumbLeft || e.clientX > thumbLeft + metrics.thumbW) {
+          const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left - metrics.thumbW / 2) / metrics.travel));
+          pos = ratio * (period - 0.5);
+        }
+        startDrag(e, 'bar', bar);
+      });
+
+      function onMove(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        const dx = e.clientX - drag.lastX;
+        drag.lastX = e.clientX;
+        if (drag.mode === 'track') {
+          target -= dx;
+        } else {
+          target = Math.min(period - 0.5, Math.max(0, target + dx * (period / metrics.travel)));
+        }
+      }
+
+      function endDrag(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        drag = null;
+        resumeAt = performance.now() + RESUME_DELAY;
+        scroller.classList.remove('is-dragging');
+        bar.classList.remove('is-dragging');
+        wrapper.classList.remove('is-interacting');
+      }
+
+      [scroller, bar].forEach((el) => {
+        el.addEventListener('pointermove', onMove);
+        el.addEventListener('pointerup', endDrag);
+        el.addEventListener('pointercancel', endDrag);
+      });
+
+      new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }).observe(wrapper);
+      window.addEventListener('resize', measure);
+      window.addEventListener('load', measure);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+      measure();
+      render();
+      requestAnimationFrame(frame);
+    })();
+
+    // =====================================================================
+    // 3D ROTATING POINT-CLOUD CUBE BACKGROUND
+    // Glowing additive particles, an energy pulse rippling outward through
+    // the lattice, per-point twinkle, cursor-reactive gold highlights and
+    // a faint wireframe.
     // =====================================================================
     (function initPointCube() {
       const canvas = document.getElementById('pointCubeCanvas');
       const ctx = canvas.getContext('2d');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       let width = 0;
       let height = 0;
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      // Generate structured 3D volumetric point-cloud cube
+      // Pre-rendered glow sprites: bright core + soft halo (cheap to blit hundreds per frame)
+      function makeGlowSprite(r, g, b) {
+        const size = 64;
+        const half = size / 2;
+        const sprite = document.createElement('canvas');
+        sprite.width = sprite.height = size;
+        const sctx = sprite.getContext('2d');
+        const grad = sctx.createRadialGradient(half, half, 0, half, half, half);
+        grad.addColorStop(0.00, 'rgba(255, 255, 255, 1)');
+        grad.addColorStop(0.08, `rgba(${r}, ${g}, ${b}, 0.95)`);
+        grad.addColorStop(0.20, `rgba(${r}, ${g}, ${b}, 0.38)`);
+        grad.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, 0.07)`);
+        grad.addColorStop(1.00, `rgba(${r}, ${g}, ${b}, 0)`);
+        sctx.fillStyle = grad;
+        sctx.fillRect(0, 0, size, size);
+        return sprite;
+      }
+      const SPRITE_ICE = makeGlowSprite(200, 220, 255);
+      const SPRITE_GOLD = makeGlowSprite(240, 196, 80);
+
+      // Structured 3D volumetric point-cloud cube
       const points = [];
       const gridPerAxis = 9;
       for (let ix = 0; ix < gridPerAxis; ix++) {
@@ -1330,12 +1544,8 @@
             const y = (iy / (gridPerAxis - 1)) * 2 - 1;
             const z = (iz / (gridPerAxis - 1)) * 2 - 1;
 
-            const isSurface =
-              Math.abs(x) === 1 ||
-              Math.abs(y) === 1 ||
-              Math.abs(z) === 1;
-            const isCoreLattice =
-              (ix % 2 === 0 && iy % 2 === 0 && iz % 2 === 0);
+            const isSurface = Math.abs(x) === 1 || Math.abs(y) === 1 || Math.abs(z) === 1;
+            const isCoreLattice = ix % 2 === 0 && iy % 2 === 0 && iz % 2 === 0;
 
             if (isSurface || isCoreLattice) {
               const isCornerOrEdge =
@@ -1347,11 +1557,26 @@
                 x,
                 y,
                 z,
+                dist: Math.sqrt(x * x + y * y + z * z),
+                phase: Math.random() * Math.PI * 2,
+                twinkleSpeed: 0.6 + Math.random() * 1.6,
                 isEdge: isCornerOrEdge,
-                isGoldAccent: isCornerOrEdge && ((ix + iy + iz) % 3 === 0)
+                isGoldAccent: isCornerOrEdge && (ix + iy + iz) % 3 === 0
               });
             }
           }
+        }
+      }
+
+      // Wireframe: the 12 edges between the 8 cube corners
+      const corners = [];
+      for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) corners.push({ x, y, z });
+      const edges = [];
+      for (let i = 0; i < corners.length; i++) {
+        for (let j = i + 1; j < corners.length; j++) {
+          const a = corners[i];
+          const b = corners[j];
+          if ((a.x !== b.x) + (a.y !== b.y) + (a.z !== b.z) === 1) edges.push([a, b]);
         }
       }
 
@@ -1374,76 +1599,134 @@
       let targetMouseY = 0;
       let smoothMouseX = 0;
       let smoothMouseY = 0;
+      let mouseX = -9999;
+      let mouseY = -9999;
 
       window.addEventListener('mousemove', (e) => {
         targetMouseX = (e.clientX / width - 0.5) * 0.25;
         targetMouseY = (e.clientY / height - 0.5) * 0.25;
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+      document.addEventListener('mouseleave', () => {
+        mouseX = -9999;
+        mouseY = -9999;
       });
 
-      function render() {
+      const WAVE_PERIOD = 5.2;   // seconds between energy pulses
+      const WAVE_WIDTH = 0.11;   // thickness of the pulse shell
+      const MOUSE_RADIUS = 170;  // px of cursor influence
+
+      const proj = { x: 0, y: 0, z: 0, p: 1 };
+      let cosX = 1, sinX = 0, cosY = 1, sinY = 0, cosZ = 1, sinZ = 0;
+      let cx = 0, cy = 0, scale = 1;
+      const fov = 4.2;
+
+      function project(px, py, pz) {
+        const y1 = py * cosX - pz * sinX;
+        const z1 = py * sinX + pz * cosX;
+        const x2 = px * cosY + z1 * sinY;
+        const z2 = -px * sinY + z1 * cosY;
+        const x3 = x2 * cosZ - y1 * sinZ;
+        const y3 = x2 * sinZ + y1 * cosZ;
+        const perspective = fov / (fov + z2 + 2.2);
+        proj.x = cx + x3 * scale * perspective;
+        proj.y = cy + y3 * scale * perspective;
+        proj.z = z2;
+        proj.p = perspective;
+      }
+
+      function render(now) {
+        const t = now / 1000;
+        const speed = reduceMotion ? 0.35 : 1;
+
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
         ctx.clearRect(0, 0, width, height);
 
-        angleY += 0.0022;
-        angleX += 0.0013;
-        angleZ += 0.0007;
+        angleY += 0.0022 * speed;
+        angleX += 0.0013 * speed;
+        angleZ += 0.0007 * speed;
 
         smoothMouseX += (targetMouseX - smoothMouseX) * 0.04;
         smoothMouseY += (targetMouseY - smoothMouseY) * 0.04;
 
         const rx = angleX + smoothMouseY;
         const ry = angleY + smoothMouseX;
-        const rz = angleZ;
-
-        const cosX = Math.cos(rx), sinX = Math.sin(rx);
-        const cosY = Math.cos(ry), sinY = Math.sin(ry);
-        const cosZ = Math.cos(rz), sinZ = Math.sin(rz);
+        cosX = Math.cos(rx); sinX = Math.sin(rx);
+        cosY = Math.cos(ry); sinY = Math.sin(ry);
+        cosZ = Math.cos(angleZ); sinZ = Math.sin(angleZ);
 
         const cubeRadius = Math.min(width, height) * 0.34;
-        const fov = 4.2;
-        const cx = width * 0.5;
-        const cy = height * 0.5;
+        cx = width * 0.5;
+        cy = height * 0.5;
+        scale = cubeRadius * 1.65;
+
+        // Ambient nebula glow behind the cube
+        const ambient = ctx.createRadialGradient(cx, cy, 0, cx, cy, cubeRadius * 1.9);
+        ambient.addColorStop(0, 'rgba(212, 175, 55, 0.07)');
+        ambient.addColorStop(0.45, 'rgba(70, 95, 160, 0.035)');
+        ambient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = ambient;
+        ctx.fillRect(0, 0, width, height);
+
+        // Additive blending makes overlapping glows bloom like light
+        ctx.globalCompositeOperation = 'lighter';
+
+        // Faint wireframe edges (brighter towards the viewer)
+        ctx.lineWidth = 1;
+        for (let e = 0; e < edges.length; e++) {
+          const a = edges[e][0];
+          const b = edges[e][1];
+          project(a.x, a.y, a.z);
+          const ax = proj.x, ay = proj.y, az = proj.z;
+          project(b.x, b.y, b.z);
+          const depth = 1 - ((az + proj.z) / 2 + 1.75) / 3.5;
+          ctx.strokeStyle = `rgba(190, 205, 235, ${0.04 + depth * 0.12})`;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(proj.x, proj.y);
+          ctx.stroke();
+        }
+
+        // Energy pulse: a spherical shell expanding from the core outwards
+        const waveR = reduceMotion ? -10 : ((t % WAVE_PERIOD) / WAVE_PERIOD) * 2.2 - 0.15;
 
         for (let i = 0; i < points.length; i++) {
           const p = points[i];
+          project(p.x, p.y, p.z);
 
-          // Rotate around X
-          let y1 = p.y * cosX - p.z * sinX;
-          let z1 = p.y * sinX + p.z * cosX;
-          let x1 = p.x;
+          const depth = Math.max(0, Math.min(1, 1 - (proj.z + 1.75) / 3.5));
+          const twinkle = 0.72 + 0.28 * Math.sin(t * p.twinkleSpeed + p.phase);
 
-          // Rotate around Y
-          let x2 = x1 * cosY + z1 * sinY;
-          let z2 = -x1 * sinY + z1 * cosY;
-          let y2 = y1;
+          const dw = p.dist - waveR;
+          const wave = Math.exp(-(dw * dw) / (2 * WAVE_WIDTH * WAVE_WIDTH));
 
-          // Rotate around Z
-          let x3 = x2 * cosZ - y2 * sinZ;
-          let y3 = x2 * sinZ + y2 * cosZ;
-          let z3 = z2;
+          const mdx = proj.x - mouseX;
+          const mdy = proj.y - mouseY;
+          const md = Math.sqrt(mdx * mdx + mdy * mdy);
+          const hover = md < MOUSE_RADIUS ? Math.pow(1 - md / MOUSE_RADIUS, 2) : 0;
 
-          // Perspective projection
-          const perspective = fov / (fov + z3 + 2.2);
-          const screenX = cx + x3 * cubeRadius * perspective * 1.65;
-          const screenY = cy + y3 * cubeRadius * perspective * 1.65;
+          const energy = Math.min(1, wave * 0.85 + hover);
+          const baseAlpha = p.isEdge ? 0.30 + depth * 0.60 : 0.16 + depth * 0.40;
+          const alpha = Math.min(1, baseAlpha * twinkle + energy * 0.55);
 
-          const depthNormalized = (1 - (z3 + 1.7) / 3.4);
-          const alpha = Math.max(0.08, Math.min(0.85, depthNormalized * 0.72));
-          const radius = Math.max(0.9, (p.isEdge ? 2.2 : 1.55) * perspective * 1.45);
+          const radius = (p.isEdge ? 1.9 : 1.3) * proj.p * 1.45 * (1 + energy * 0.8);
+          const size = radius * 12;
+          const half = size / 2;
+          const goldMix = p.isGoldAccent ? Math.max(0.85, energy) : energy;
 
-          ctx.beginPath();
-          ctx.arc(screenX, screenY, radius, 0, Math.PI * 2);
-
-          if (p.isGoldAccent) {
-            ctx.fillStyle = `rgba(212, 175, 55, ${alpha * 0.95})`;
-          } else if (p.isEdge) {
-            ctx.fillStyle = `rgba(235, 235, 235, ${alpha * 0.75})`;
-          } else {
-            ctx.fillStyle = `rgba(155, 155, 155, ${alpha * 0.48})`;
+          if (goldMix < 1) {
+            ctx.globalAlpha = alpha * (1 - goldMix);
+            ctx.drawImage(SPRITE_ICE, proj.x - half, proj.y - half, size, size);
           }
-
-          ctx.fill();
+          if (goldMix > 0.01) {
+            ctx.globalAlpha = alpha * goldMix;
+            ctx.drawImage(SPRITE_GOLD, proj.x - half, proj.y - half, size, size);
+          }
         }
 
+        ctx.globalAlpha = 1;
         requestAnimationFrame(render);
       }
 
