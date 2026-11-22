@@ -75,9 +75,29 @@
       color: #FDE68A;
     }
 
-    /* Subtle radial vignette overlay matching Cursor's aesthetic */
+    /* Subtle radial vignette overlay for gentle atmospheric edge depth */
     .cursor-vignette {
-      background: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.78) 80%, #000000 100%);
+      background: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.14) 55%, rgba(0, 0, 0, 0.42) 100%);
+    }
+
+    /* High-contrast section headers across dynamic background palettes */
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.375rem;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .section-heading {
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.38);
+    }
+
+    .section-subtitle {
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.42);
     }
 
     /* ===================================================================== */
@@ -375,6 +395,9 @@
         <button type="button" onclick="navigateToTrajectory('education')" class="btn-gold px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-400 border border-transparent">
           Education
         </button>
+        <a href="#profile" class="btn-gold px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-400 border border-transparent">
+          Profile
+        </a>
         <a href="mailto:corpus_e@outlook.com?subject=Software%20Engineering%20Inquiry%20%E2%80%94%20Emmanuel%20Corpus" onclick="openMailWindow(event)" class="btn-gold ml-2 px-4 py-1.5 rounded-lg text-xs font-medium text-neutral-200 border border-cursor-borderLight bg-cursor-surface">
           Contact
         </a>
@@ -392,6 +415,7 @@
       <a href="#projects" class="mobile-nav-link block py-2 text-sm text-neutral-300 hover:text-gold-300">Featured Projects</a>
       <button type="button" onclick="navigateToTrajectory('experience')" class="mobile-nav-link block w-full text-left py-2 text-sm text-neutral-300 hover:text-gold-300">Work Experience</button>
       <button type="button" onclick="navigateToTrajectory('education')" class="mobile-nav-link block w-full text-left py-2 text-sm text-neutral-300 hover:text-gold-300">Education History</button>
+      <a href="#profile" class="mobile-nav-link block py-2 text-sm text-neutral-300 hover:text-gold-300">Profile &amp; Interests</a>
       <a href="mailto:corpus_e@outlook.com?subject=Software%20Engineering%20Inquiry%20%E2%80%94%20Emmanuel%20Corpus" onclick="openMailWindow(event)" class="mobile-nav-link block py-2 text-sm text-gold-400 font-medium">Contact</a>
     </div>
   </header>
@@ -533,17 +557,17 @@
     <!-- =================================================================== -->
     <!-- 2. TECHNICAL STACK / SKILLS (Slow Horizontal Marquee Cards)         -->
     <!-- =================================================================== -->
-    <section id="stack" class="space-y-8 md-reveal">
+    <section id="stack" class="space-y-8 md-reveal scroll-mt-24">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <div class="font-mono text-xs uppercase tracking-widest text-gold-500 mb-2">
+          <div class="section-kicker font-mono text-xs uppercase tracking-widest text-gold-400 mb-2.5">
             01 // Core Stack &amp; Infrastructure
           </div>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+          <h2 class="section-heading text-2xl sm:text-3xl font-bold tracking-tight text-white">
             Technical Stack &amp; Architecture
           </h2>
         </div>
-        <p class="text-xs font-mono text-neutral-500">
+        <p class="section-subtitle text-xs font-mono text-neutral-200/80">
           Hover to pause · use the bar to explore
         </p>
       </div>
@@ -695,20 +719,83 @@
     <!-- =================================================================== -->
     <!-- 3. FEATURED PROJECTS (3 Technical Challenge Cards from CV)          -->
     <!-- =================================================================== -->
-    <section id="projects" class="space-y-10 md-reveal">
+    <section id="projects" class="space-y-10 md-reveal scroll-mt-24">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <div class="font-mono text-xs uppercase tracking-widest text-gold-500 mb-2">
-            02 // Engineering &amp; Automation Projects
+          <div class="section-kicker font-mono text-xs uppercase tracking-widest text-gold-400 mb-2.5">
+            02 // Open Source &amp; Engineering Projects
           </div>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+          <h2 class="section-heading text-2xl sm:text-3xl font-bold tracking-tight text-white">
             Featured Projects
           </h2>
         </div>
-        <p class="text-sm text-neutral-400 max-w-md">
-          Solutions built to automate media synthesis, computer-vision color extraction, and high-volume enterprise financial data parsing.
+        <p class="section-subtitle text-sm text-neutral-200/85 max-w-md">
+          Open-source contributions and solutions built to automate media synthesis, computer-vision color extraction, and high-volume enterprise financial data parsing.
         </p>
       </div>
+
+      <!-- ================================================================= -->
+      <!-- OPEN SOURCE CODE CONTRIBUTIONS: Firefox Source Code               -->
+      <!-- ================================================================= -->
+      <article class="cursor-card rounded-2xl p-6 sm:p-7">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="font-mono text-xs text-gold-400 px-2.5 py-1 rounded-md bg-gold-500/10 border border-gold-500/20">
+                Open Source Code Contributions
+              </span>
+              <span class="font-mono text-xs text-neutral-400 px-2.5 py-1 rounded-md bg-cursor-elevated border border-cursor-border">
+                Mozilla · Firefox
+              </span>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-semibold text-white tracking-tight">
+              Firefox Source Code
+            </h3>
+
+            <!-- TODO: Update with details about your Firefox source code contribution -->
+            <p class="text-sm text-neutral-400 leading-relaxed">
+              Contributed directly to the <span class="text-neutral-200">Mozilla Firefox</span> open-source codebase. Add a brief summary of the patch, subsystem, or bug fix delivered here.
+            </p>
+
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Open Source</span>
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Firefox</span>
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">C++ / JS</span>
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Mozilla</span>
+            </div>
+
+            <!-- TODO: Replace href with your Firefox contribution / Bugzilla / Phabricator / commit URL -->
+            <div class="pt-3 border-t border-cursor-border flex flex-wrap items-center gap-3">
+              <a href="https://bugzilla.mozilla.org/" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
+                <i data-lucide="git-pull-request" class="w-3.5 h-3.5"></i>
+                <span>View Contribution</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-80"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Contribution Image Slot -->
+          <div class="lg:col-span-5">
+            <!-- TODO: Paste your image path/URL into the <img> src below, remove the 'hidden' class on <img>, and remove the placeholder div -->
+            <div class="aspect-video w-full rounded-xl bg-cursor-elevated/70 border border-dashed border-cursor-borderLight overflow-hidden flex items-center justify-center relative group">
+              <img
+                id="firefoxContributionImg"
+                src=""
+                alt="Firefox Source Code Contribution"
+                class="hidden w-full h-full object-cover"
+              />
+              <div class="flex flex-col items-center justify-center text-center p-5 space-y-2 text-neutral-500">
+                <div class="w-10 h-10 rounded-lg bg-cursor-surface border border-cursor-border flex items-center justify-center text-gold-400/80">
+                  <i data-lucide="image-plus" class="w-5 h-5"></i>
+                </div>
+                <span class="font-mono text-xs text-neutral-400">Firefox Contribution Image</span>
+                <span class="font-mono text-[11px] text-neutral-500">Set <code class="text-neutral-300">src</code> on <code class="text-neutral-300">#firefoxContributionImg</code></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
@@ -832,7 +919,7 @@
                 <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
                 <span>Case Study in Exp</span>
               </button>
-              <a href="#contact" class="btn-gold flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
+              <a href="mailto:corpus_e@outlook.com?subject=Architecture%20Inquiry%20%E2%80%94%20Emmanuel%20Corpus" onclick="openMailWindow(event)" class="btn-gold flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
                 <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
                 <span>Architecture Info</span>
               </a>
@@ -849,10 +936,10 @@
     <section id="trajectory" class="space-y-10 md-reveal scroll-mt-24">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
         <div>
-          <div class="font-mono text-xs uppercase tracking-widest text-gold-500 mb-2">
+          <div class="section-kicker font-mono text-xs uppercase tracking-widest text-gold-400 mb-2.5">
             03 // Career &amp; Academic Milestones
           </div>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+          <h2 class="section-heading text-2xl sm:text-3xl font-bold tracking-tight text-white">
             Professional Trajectory
           </h2>
         </div>
@@ -875,7 +962,7 @@
             class="btn-gold px-4 py-2 rounded-lg text-xs font-medium flex items-center gap-2 text-neutral-400 border border-transparent"
           >
             <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
-            <span>Education &amp; Profile</span>
+            <span>Education</span>
           </button>
         </div>
       </div>
@@ -1044,7 +1131,7 @@
       </div>
 
       <!-- ================================================================= -->
-      <!-- TAB PANEL 2: EDUCATION HISTORY, LANGUAGES & INTERESTS             -->
+      <!-- TAB PANEL 2: EDUCATION HISTORY                                    -->
       <!-- ================================================================= -->
       <div id="tabPanel-education" class="hidden space-y-4 transition-all duration-300">
 
@@ -1066,51 +1153,30 @@
               Graduated May 2021
             </span>
           </div>
-          <p class="mt-4 pt-4 border-t border-cursor-border text-sm text-neutral-400">
-            Began my academic foundation in Systems Programming (C/C++ and Python), Relational Database Design, Operating Systems (Linux), Data Structures &amp; Algorithms, and Artificial Intelligence specialized in computer Vision.
-          </p>
-        </div>
 
-        <!-- LANGUAGES, SOFT SKILLS & ENGINEERING INTERESTS -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="cursor-card rounded-2xl p-6 space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="text-base font-semibold text-white">Languages &amp; Core Strengths</h3>
-              <i data-lucide="globe" class="w-4 h-4 text-gold-500"></i>
+          <div class="mt-5 pt-5 border-t border-cursor-border space-y-5">
+            <!-- Description -->
+            <div class="space-y-2">
+              <h4 class="font-mono text-[11px] uppercase tracking-widest text-gold-400">
+                Description
+              </h4>
+              <p class="text-sm text-neutral-400 leading-relaxed">
+                Began my academic foundation in Systems Programming (C/C++ and Python), Relational Database Design, Operating Systems (Linux), Data Structures &amp; Algorithms, and Artificial Intelligence specialized in computer Vision.
+              </p>
             </div>
-            <div class="space-y-3 text-sm text-neutral-400">
-              <div class="flex items-center justify-between py-1.5 border-b border-cursor-border">
-                <span class="text-neutral-200 font-medium">English</span>
-                <span class="font-mono text-xs text-gold-400">Professional Working Proficiency (Global Teams)</span>
-              </div>
-              <div class="flex items-center justify-between py-1.5 border-b border-cursor-border">
-                <span class="text-neutral-200 font-medium">Spanish</span>
-                <span class="font-mono text-xs text-neutral-400">Native</span>
-              </div>
-              <div class="flex flex-wrap gap-1.5 pt-2">
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Problem Solving</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Analytical Thinking</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Proactive Ownership</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Time Management</span>
-              </div>
-            </div>
-          </div>
 
-          <div class="cursor-card rounded-2xl p-6 space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="text-base font-semibold text-white">Technical Interests &amp; Focus</h3>
-              <i data-lucide="terminal" class="w-4 h-4 text-gold-500"></i>
-            </div>
-            <p class="text-sm text-neutral-400 leading-relaxed">
-              Passionate about Free and Open Source Software (FOSS), Generative AI &amp; Model Context Protocol (MCP) tooling, Digital Privacy, Web Browsers, Automated Web Scraping, and Chess.
-            </p>
-            <div class="flex flex-wrap gap-1.5 pt-1">
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">FOSS</span>
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Gen AI &amp; Agents</span>
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Digital Privacy</span>
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Web Browsers</span>
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Web Scraping</span>
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Chess</span>
+            <!-- Academic Projects -->
+            <div class="pt-4 border-t border-cursor-border space-y-2.5">
+              <h4 class="font-mono text-[11px] uppercase tracking-widest text-gold-400">
+                Academic Projects
+              </h4>
+              <!-- TODO: Replace placeholder item below with your academic projects list -->
+              <ul class="space-y-2 list-disc list-inside text-sm text-neutral-400 leading-relaxed">
+                <li class="text-neutral-500 italic">Academic projects to be defined.</li>
+                <!--
+                <li><span class="text-neutral-200 font-medium">Project Name</span> — Brief description of the academic project.</li>
+                -->
+              </ul>
             </div>
           </div>
         </div>
@@ -1119,45 +1185,62 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 5. CONTACT / FOOTER SECTION (No Phone Number Included)              -->
+    <!-- 4. PROFILE: LANGUAGES, CORE STRENGTHS & TECHNICAL INTERESTS         -->
     <!-- =================================================================== -->
-    <section id="contact" class="pt-8 md-reveal">
-      <div class="cursor-card rounded-3xl p-8 sm:p-12 border border-cursor-borderLight relative overflow-hidden">
-        <div class="max-w-2xl space-y-6">
-          <div class="font-mono text-xs uppercase tracking-widest text-gold-500">
-            04 // Initiate Connection · Guadalajara, Mexico
+    <section id="profile" class="space-y-8 md-reveal scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="section-kicker font-mono text-xs uppercase tracking-widest text-gold-400 mb-2.5">
+            04 // Languages, Strengths &amp; Technical Focus
           </div>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Let's build resilient backend systems.
+          <h2 class="section-heading text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            Profile &amp; Interests
           </h2>
-          <p class="text-neutral-400 text-sm sm:text-base leading-relaxed">
-            Available for Senior Backend Engineering opportunities, distributed microservices architecture, legacy modernization, and AI-assisted development workflows with international teams.
+        </div>
+        <p class="section-subtitle text-sm text-neutral-200/85 max-w-md">
+          Communication fluency, core engineering strengths, and areas of continuous technical exploration.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="cursor-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-semibold text-white">Languages &amp; Core Strengths</h3>
+            <i data-lucide="globe" class="w-4 h-4 text-gold-500"></i>
+          </div>
+          <div class="space-y-3 text-sm text-neutral-400">
+            <div class="flex items-center justify-between py-1.5 border-b border-cursor-border">
+              <span class="text-neutral-200 font-medium">English</span>
+              <span class="font-mono text-xs text-gold-400">Professional Working Proficiency (Global Teams)</span>
+            </div>
+            <div class="flex items-center justify-between py-1.5 border-b border-cursor-border">
+              <span class="text-neutral-200 font-medium">Spanish</span>
+              <span class="font-mono text-xs text-neutral-400">Native</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2">
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Problem Solving</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Analytical Thinking</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Proactive Ownership</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Time Management</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cursor-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-semibold text-white">Technical Interests &amp; Focus</h3>
+            <i data-lucide="terminal" class="w-4 h-4 text-gold-500"></i>
+          </div>
+          <p class="text-sm text-neutral-400 leading-relaxed">
+            Passionate about Free and Open Source Software (FOSS), Generative AI &amp; Model Context Protocol (MCP) tooling, Digital Privacy, Web Browsers, Automated Web Scraping, and Chess.
           </p>
-
-          <!-- Direct Contact Buttons (Turn Gold on Hover) -->
-          <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <a href="mailto:corpus_e@outlook.com?subject=Software%20Engineering%20Inquiry%20%E2%80%94%20Emmanuel%20Corpus" onclick="openMailWindow(event)" class="btn-gold-primary inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-medium">
-              <i data-lucide="mail" class="w-4 h-4"></i>
-              <span>corpus_e@outlook.com</span>
-            </a>
-
-            <!-- LinkedIn profile -->
-            <a href="https://www.linkedin.com/in/corpusemmanuel" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
-              <svg class="social-icon w-5 h-5" aria-hidden="true"><use href="#icon-linkedin"></use></svg>
-              <span>LinkedIn</span>
-            </a>
-
-            <!-- GitHub profile -->
-            <a href="https://github.com/corpus96" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
-              <svg class="social-icon w-5 h-5" aria-hidden="true"><use href="#icon-github"></use></svg>
-              <span>GitHub</span>
-            </a>
-
-            <!-- Credly badges -->
-            <a href="https://www.credly.com/users/emmanuel-corpus-avila" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
-              <svg class="social-icon w-5 h-5" aria-hidden="true"><use href="#icon-credly"></use></svg>
-              <span>Credly</span>
-            </a>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">FOSS</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Gen AI &amp; Agents</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Digital Privacy</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Web Browsers</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Web Scraping</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Chess</span>
           </div>
         </div>
       </div>
@@ -1578,9 +1661,9 @@
 
     // =====================================================================
     // 3D ROTATING POINT-CLOUD CUBE BACKGROUND
-    // Glowing additive particles, an energy pulse rippling outward through
-    // the lattice, per-point twinkle, cursor-reactive gold highlights and
-    // a faint wireframe.
+    // Smooth scroll-reactive background & dot color transitions across
+    // sections, glowing particles, rippling energy pulse, soft per-point
+    // blinking, cursor-reactive highlights, and a faint wireframe.
     // =====================================================================
     (function initPointCube() {
       const canvas = document.getElementById('pointCubeCanvas');
@@ -1591,25 +1674,121 @@
       let height = 0;
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      // Pre-rendered glow sprites: bright core + soft halo (cheap to blit hundreds per frame)
-      function makeGlowSprite(r, g, b) {
+      // Section color palettes: [bg RGB], [primary dot RGB], [base dot RGB], bloom factor
+      const THEMES = [
+        { id: 'hero',       bg: [0, 0, 0],       dot: [240, 196, 80],  base: [200, 220, 255], bloom: 0.90 }, // Black + Golden
+        { id: 'stack',      bg: [101, 54, 122],  dot: [66, 38, 87],    base: [66, 38, 87],    bloom: 0.00 }, // #65367a + #422657
+        { id: 'projects',   bg: [57, 82, 139],   dot: [227, 209, 159], base: [227, 209, 159], bloom: 0.30 }, // #39528b + #e3d19f
+        { id: 'trajectory', bg: [237, 164, 0],   dot: [236, 210, 185], base: [236, 210, 185], bloom: 0.16 }, // #eda400 + #ecd2b9
+        { id: 'profile',    bg: [224, 11, 33],   dot: [44, 26, 26],    base: [44, 26, 26],    bloom: 0.00 }, // #e00b21 + #2c1a1a
+      ];
+
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const smoothstep = (e0, e1, x) => {
+        const u = clamp((x - e0) / Math.max(1, e1 - e0), 0, 1);
+        return u * u * (3 - 2 * u);
+      };
+      const luminance = (rgb) => (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
+
+      // Dynamic offscreen glow sprites (updated smoothly only when interpolated color shifts)
+      function createSpriteBuffer() {
+        const c = document.createElement('canvas');
+        c.width = c.height = 64;
+        return { canvas: c, ctx: c.getContext('2d') };
+      }
+
+      const spriteBaseBuf = createSpriteBuffer();
+      const spriteAccentBuf = createSpriteBuffer();
+
+      function paintGlowSprite(buf, rgb, bgLum) {
+        const sctx = buf.ctx;
         const size = 64;
         const half = size / 2;
-        const sprite = document.createElement('canvas');
-        sprite.width = sprite.height = size;
-        const sctx = sprite.getContext('2d');
+        const r = Math.round(rgb[0]);
+        const g = Math.round(rgb[1]);
+        const b = Math.round(rgb[2]);
+
+        const dotLum = luminance(rgb);
+        // 1 when dot is brighter than background (glowing star), 0 when darker (velvet dark orb)
+        const brightFactor = clamp((dotLum - bgLum + 0.12) / 0.24, 0, 1);
+        const coreLift = brightFactor * (0.75 - bgLum * 0.45);
+        const cr = Math.round(lerp(r, 255, coreLift));
+        const cg = Math.round(lerp(g, 255, coreLift));
+        const cb = Math.round(lerp(b, 255, coreLift));
+
+        sctx.clearRect(0, 0, size, size);
         const grad = sctx.createRadialGradient(half, half, 0, half, half, half);
-        grad.addColorStop(0.00, 'rgba(255, 255, 255, 1)');
-        grad.addColorStop(0.08, `rgba(${r}, ${g}, ${b}, 0.95)`);
-        grad.addColorStop(0.20, `rgba(${r}, ${g}, ${b}, 0.38)`);
-        grad.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, 0.07)`);
+        grad.addColorStop(0.00, `rgba(${cr}, ${cg}, ${cb}, 1)`);
+        grad.addColorStop(lerp(0.16, 0.09, brightFactor), `rgba(${r}, ${g}, ${b}, 0.96)`);
+        grad.addColorStop(lerp(0.32, 0.22, brightFactor), `rgba(${r}, ${g}, ${b}, ${lerp(0.55, 0.42, brightFactor)})`);
+        grad.addColorStop(lerp(0.62, 0.48, brightFactor), `rgba(${r}, ${g}, ${b}, ${lerp(0.14, 0.08, brightFactor)})`);
         grad.addColorStop(1.00, `rgba(${r}, ${g}, ${b}, 0)`);
         sctx.fillStyle = grad;
         sctx.fillRect(0, 0, size, size);
-        return sprite;
       }
-      const SPRITE_ICE = makeGlowSprite(200, 220, 255);
-      const SPRITE_GOLD = makeGlowSprite(240, 196, 80);
+
+      // Current smoothed palette state
+      const curBg = [...THEMES[0].bg];
+      const curDot = [...THEMES[0].dot];
+      const curBase = [...THEMES[0].base];
+      let curBloom = THEMES[0].bloom;
+      let lastSpriteKey = '';
+      let lastBodyBg = '';
+
+      const targetBg = [...THEMES[0].bg];
+      const targetDot = [...THEMES[0].dot];
+      const targetBase = [...THEMES[0].base];
+      let targetBloom = THEMES[0].bloom;
+
+      function updateTargetTheme() {
+        const scrollY = window.scrollY || window.pageYOffset;
+        const vh = window.innerHeight;
+        const docH = document.documentElement.scrollHeight;
+
+        const sections = THEMES.map((th) => {
+          const el = document.getElementById(th.id);
+          if (!el) return null;
+          const rect = el.getBoundingClientRect();
+          return { theme: th, top: rect.top + scrollY, bottom: rect.bottom + scrollY };
+        }).filter(Boolean);
+
+        if (!sections.length) return;
+
+        let idxA = 0;
+        let idxB = 0;
+        let mix = 0;
+
+        if (scrollY <= 10) {
+          idxA = idxB = 0;
+        } else if (scrollY + vh >= docH - 24) {
+          idxA = idxB = sections.length - 1;
+        } else {
+          const focusY = scrollY + vh * 0.45;
+          const band = Math.max(120, vh * 0.24);
+          idxA = sections.length - 1;
+          idxB = sections.length - 1;
+
+          for (let i = 0; i < sections.length - 1; i++) {
+            const boundary = (sections[i].bottom + sections[i + 1].top) * 0.5;
+            if (focusY < boundary + band) {
+              idxA = i;
+              idxB = i + 1;
+              mix = smoothstep(boundary - band, boundary + band, focusY);
+              break;
+            }
+          }
+        }
+
+        const a = sections[idxA].theme;
+        const b = sections[idxB].theme;
+        for (let c = 0; c < 3; c++) {
+          targetBg[c] = lerp(a.bg[c], b.bg[c], mix);
+          targetDot[c] = lerp(a.dot[c], b.dot[c], mix);
+          targetBase[c] = lerp(a.base[c], b.base[c], mix);
+        }
+        targetBloom = lerp(a.bloom, b.bloom, mix);
+      }
 
       // Structured 3D volumetric point-cloud cube
       const points = [];
@@ -1664,10 +1843,20 @@
         canvas.width = width * dpr;
         canvas.height = height * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        updateTargetTheme();
       }
 
       window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('scroll', updateTargetTheme, { passive: true });
       resizeCanvas();
+
+      // Snap initial colors immediately on load
+      for (let c = 0; c < 3; c++) {
+        curBg[c] = targetBg[c];
+        curDot[c] = targetDot[c];
+        curBase[c] = targetBase[c];
+      }
+      curBloom = targetBloom;
 
       let angleX = 0.45;
       let angleY = 0.65;
@@ -1698,6 +1887,7 @@
       let cosX = 1, sinX = 0, cosY = 1, sinY = 0, cosZ = 1, sinZ = 0;
       let cx = 0, cy = 0, scale = 1;
       const fov = 4.2;
+      let prevNow = performance.now();
 
       function project(px, py, pz) {
         const y1 = py * cosX - pz * sinX;
@@ -1714,12 +1904,48 @@
       }
 
       function render(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - prevNow) / 1000));
+        prevNow = now;
         const t = now / 1000;
         const speed = reduceMotion ? 0.35 : 1;
 
+        // Smoothly ease background and dot colors toward the active section palette
+        const colorEase = reduceMotion ? 1 : 1 - Math.exp(-dt * 4.2);
+        for (let c = 0; c < 3; c++) {
+          curBg[c] += (targetBg[c] - curBg[c]) * colorEase;
+          curDot[c] += (targetDot[c] - curDot[c]) * colorEase;
+          curBase[c] += (targetBase[c] - curBase[c]) * colorEase;
+        }
+        curBloom += (targetBloom - curBloom) * colorEase;
+
+        const bgR = Math.round(curBg[0]);
+        const bgG = Math.round(curBg[1]);
+        const bgB = Math.round(curBg[2]);
+        const dotR = Math.round(curDot[0]);
+        const dotG = Math.round(curDot[1]);
+        const dotB = Math.round(curDot[2]);
+        const baseR = Math.round(curBase[0]);
+        const baseG = Math.round(curBase[1]);
+        const baseB = Math.round(curBase[2]);
+
+        const bodyBgStr = `rgb(${bgR}, ${bgG}, ${bgB})`;
+        if (bodyBgStr !== lastBodyBg) {
+          document.body.style.backgroundColor = bodyBgStr;
+          lastBodyBg = bodyBgStr;
+        }
+
+        const bgLum = luminance(curBg);
+        const spriteKey = `${dotR},${dotG},${dotB}|${baseR},${baseG},${baseB}|${Math.round(bgLum * 40)}`;
+        if (spriteKey !== lastSpriteKey) {
+          paintGlowSprite(spriteBaseBuf, curBase, bgLum);
+          paintGlowSprite(spriteAccentBuf, curDot, bgLum);
+          lastSpriteKey = spriteKey;
+        }
+
         ctx.globalCompositeOperation = 'source-over';
         ctx.globalAlpha = 1;
-        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = bodyBgStr;
+        ctx.fillRect(0, 0, width, height);
 
         angleY += 0.00045 * speed;
         angleX += 0.00025 * speed;
@@ -1739,18 +1965,15 @@
         cy = height * 0.5;
         scale = cubeRadius * 1.65;
 
-        // Ambient nebula glow behind the cube
+        // Ambient radial aura behind the cube tinted by the active dot color
         const ambient = ctx.createRadialGradient(cx, cy, 0, cx, cy, cubeRadius * 1.9);
-        ambient.addColorStop(0, 'rgba(212, 175, 55, 0.07)');
-        ambient.addColorStop(0.45, 'rgba(70, 95, 160, 0.035)');
-        ambient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ambient.addColorStop(0, `rgba(${dotR}, ${dotG}, ${dotB}, ${0.09 + (1 - bgLum) * 0.05})`);
+        ambient.addColorStop(0.5, `rgba(${baseR}, ${baseG}, ${baseB}, 0.03)`);
+        ambient.addColorStop(1, `rgba(${bgR}, ${bgG}, ${bgB}, 0)`);
         ctx.fillStyle = ambient;
         ctx.fillRect(0, 0, width, height);
 
-        // Additive blending makes overlapping glows bloom like light
-        ctx.globalCompositeOperation = 'lighter';
-
-        // Faint wireframe edges (brighter towards the viewer)
+        // Faint wireframe edges harmonized with the current dot color
         ctx.lineWidth = 1;
         for (let e = 0; e < edges.length; e++) {
           const a = edges[e][0];
@@ -1759,12 +1982,17 @@
           const ax = proj.x, ay = proj.y, az = proj.z;
           project(b.x, b.y, b.z);
           const depth = 1 - ((az + proj.z) / 2 + 1.75) / 3.5;
-          ctx.strokeStyle = `rgba(190, 205, 235, ${0.04 + depth * 0.12})`;
+          ctx.strokeStyle = `rgba(${dotR}, ${dotG}, ${dotB}, ${0.07 + depth * 0.16})`;
           ctx.beginPath();
           ctx.moveTo(ax, ay);
           ctx.lineTo(proj.x, proj.y);
           ctx.stroke();
         }
+
+        // Boost visibility gracefully on subtle-contrast or dark-dot palettes
+        const contrast = Math.hypot(dotR - bgR, dotG - bgG, dotB - bgB) / 441.67;
+        const visBoost = clamp(1.38 - contrast * 0.55, 1.0, 1.42);
+        const sizeBoost = clamp(1.22 - contrast * 0.35, 1.0, 1.24);
 
         // Energy pulse: a spherical shell expanding from the core outwards
         const waveR = reduceMotion ? -10 : ((t % WAVE_PERIOD) / WAVE_PERIOD) * 2.2 - 0.15;
@@ -1773,8 +2001,8 @@
           const p = points[i];
           project(p.x, p.y, p.z);
 
-          const depth = Math.max(0, Math.min(1, 1 - (proj.z + 1.75) / 3.5));
-          const twinkle = 0.72 + 0.28 * Math.sin(t * p.twinkleSpeed + p.phase);
+          const depth = clamp(1 - (proj.z + 1.75) / 3.5, 0, 1);
+          const twinkle = 0.64 + 0.36 * Math.sin(t * p.twinkleSpeed + p.phase);
 
           const dw = p.dist - waveR;
           const wave = Math.exp(-(dw * dw) / (2 * WAVE_WIDTH * WAVE_WIDTH));
@@ -1785,24 +2013,40 @@
           const hover = md < MOUSE_RADIUS ? Math.pow(1 - md / MOUSE_RADIUS, 2) : 0;
 
           const energy = Math.min(1, wave * 0.85 + hover);
-          const baseAlpha = p.isEdge ? 0.30 + depth * 0.60 : 0.16 + depth * 0.40;
-          const alpha = Math.min(1, baseAlpha * twinkle + energy * 0.55);
+          const baseAlpha = p.isEdge ? 0.34 + depth * 0.60 : 0.20 + depth * 0.44;
+          const alpha = Math.min(1, (baseAlpha * twinkle + energy * 0.52) * visBoost);
 
-          const radius = (p.isEdge ? 1.9 : 1.3) * proj.p * 1.45 * (1 + energy * 0.8);
+          const radius = (p.isEdge ? 1.95 : 1.35) * proj.p * 1.45 * sizeBoost * (1 + energy * 0.78);
           const size = radius * 12;
           const half = size / 2;
-          const goldMix = p.isGoldAccent ? Math.max(0.85, energy) : energy;
+          const accentMix = p.isGoldAccent ? Math.max(0.85, energy) : energy;
 
-          if (goldMix < 1) {
-            ctx.globalAlpha = alpha * (1 - goldMix);
-            ctx.drawImage(SPRITE_ICE, proj.x - half, proj.y - half, size, size);
+          // Primary continuous pass (source-over prevents snapping on dark-dot palettes)
+          ctx.globalCompositeOperation = 'source-over';
+          if (accentMix < 1) {
+            ctx.globalAlpha = alpha * (1 - accentMix);
+            ctx.drawImage(spriteBaseBuf.canvas, proj.x - half, proj.y - half, size, size);
           }
-          if (goldMix > 0.01) {
-            ctx.globalAlpha = alpha * goldMix;
-            ctx.drawImage(SPRITE_GOLD, proj.x - half, proj.y - half, size, size);
+          if (accentMix > 0.01) {
+            ctx.globalAlpha = alpha * accentMix;
+            ctx.drawImage(spriteAccentBuf.canvas, proj.x - half, proj.y - half, size, size);
+          }
+
+          // Smooth additive starlight bloom on dark-background palettes
+          if (curBloom > 0.01) {
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.globalAlpha = alpha * curBloom * (0.42 + energy * 0.35);
+            ctx.drawImage(
+              accentMix > 0.45 ? spriteAccentBuf.canvas : spriteBaseBuf.canvas,
+              proj.x - half,
+              proj.y - half,
+              size,
+              size
+            );
           }
         }
 
+        ctx.globalCompositeOperation = 'source-over';
         ctx.globalAlpha = 1;
         requestAnimationFrame(render);
       }
