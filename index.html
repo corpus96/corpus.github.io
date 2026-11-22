@@ -133,6 +133,16 @@
       transform: translateY(0px) scale(0.985);
     }
 
+    /* Custom round social icons: gentle playful tilt on button hover */
+    .social-icon {
+      flex-shrink: 0;
+      transition: transform 380ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .btn-gold:hover .social-icon {
+      transform: rotate(-12deg) scale(1.08);
+    }
+
     /* Company Logos inside button: dark gray by default, subtle gold tint on button hover */
     .company-logo-strip svg,
     .company-logo-strip span {
@@ -303,6 +313,36 @@
 <body class="relative min-h-screen antialiased selection:bg-gold-500/20 selection:text-gold-300">
 
   <!-- ===================================================================== -->
+  <!-- CUSTOM ROUND MINIMALIST SOCIAL ICONS (SVG sprite, referenced via use)  -->
+  <!-- ===================================================================== -->
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <!-- GitHub: octocat silhouette inside a ring -->
+    <symbol id="icon-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10.2" />
+      <g transform="translate(12 12.3) scale(0.56) translate(-11.5 -12)">
+        <path vector-effect="non-scaling-stroke" d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+        <path vector-effect="non-scaling-stroke" d="M9 18c-4.51 2-5-2-7-2" />
+      </g>
+    </symbol>
+
+    <!-- LinkedIn: rounded "in" monogram inside a ring -->
+    <symbol id="icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10.2" />
+      <circle cx="8.1" cy="8" r="0.55" fill="currentColor" />
+      <path d="M8.1 11v5.2" />
+      <path d="M11.5 16.2V11" />
+      <path d="M11.5 13.4c0-1.5 1-2.5 2.25-2.5S16 11.9 16 13.4v2.8" />
+    </symbol>
+
+    <!-- Credly: open "C" with a verified check inside a ring -->
+    <symbol id="icon-credly" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10.2" />
+      <path d="M15.54 8.46A5 5 0 1 0 15.54 15.54" />
+      <path d="M10 12l1.4 1.4 2.6-2.7" />
+    </symbol>
+  </svg>
+
+  <!-- ===================================================================== -->
   <!-- BACKGROUND: Large Rotating 3D Point-Cloud Cube in Center              -->
   <!-- ===================================================================== -->
   <div class="fixed inset-0 z-0 pointer-events-none flex items-center justify-center overflow-hidden">
@@ -392,7 +432,7 @@
 
         <!-- Impact Description (1-2 sentences focused on performance, architecture, and problem-solving) -->
         <p class="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl font-normal">
-          I am a Backend Software Engineer specializes in building high-throughput Java Spring Boot microservices, large-scale real-time billing architectures, and seamless legacy C/C++ integrations. 
+          Hello! I am a Backend Software Engineer specialized in building applications in C/C++, Java Spring Boot microservices, DevOps OS provisioning and billing architectures.
         </p>
 
         <!-- Quick Action Buttons: Contact, GitHub, LinkedIn -->
@@ -403,16 +443,22 @@
             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
           </a>
 
-          <!-- REPLACE: Update with your exact GitHub profile URL -->
+          <!-- GitHub profile -->
           <a href="https://github.com/corpus96" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg text-sm font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
-            <i data-lucide="github" class="w-4 h-4"></i>
+            <svg class="social-icon w-5 h-5" aria-hidden="true"><use href="#icon-github"></use></svg>
             <span>GitHub</span>
           </a>
 
-          <!-- REPLACE: Update with your exact LinkedIn profile URL -->
+          <!-- LinkedIn profile -->
           <a href="https://www.linkedin.com/in/corpusemmanuel" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg text-sm font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
-            <i data-lucide="linkedin" class="w-4 h-4"></i>
+            <svg class="social-icon w-5 h-5" aria-hidden="true"><use href="#icon-linkedin"></use></svg>
             <span>LinkedIn</span>
+          </a>
+
+          <!-- Credly badges -->
+          <a href="https://www.credly.com/users/emmanuel-corpus-avila" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg text-sm font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
+            <svg class="social-icon w-5 h-5" aria-hidden="true"><use href="#icon-credly"></use></svg>
+            <span>Credly</span>
           </a>
         </div>
 
@@ -698,7 +744,7 @@
             <!-- REPLACE: Add your exact SmartMinutes repository and demo URLs -->
             <div class="flex items-center gap-3 pt-3 border-t border-cursor-border">
               <a href="https://github.com/corpus96" target="_blank" rel="noopener noreferrer" class="btn-gold flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
-                <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                <svg class="social-icon w-4 h-4" aria-hidden="true"><use href="#icon-github"></use></svg>
                 <span>View Repository</span>
               </a>
               <a href="https://github.com/corpus96" target="_blank" rel="noopener noreferrer" class="btn-gold flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
@@ -741,7 +787,7 @@
             <!-- REPLACE: Add your exact Remordicion repository and demo URLs -->
             <div class="flex items-center gap-3 pt-3 border-t border-cursor-border">
               <a href="https://github.com/corpus96" target="_blank" rel="noopener noreferrer" class="btn-gold flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
-                <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                <svg class="social-icon w-4 h-4" aria-hidden="true"><use href="#icon-github"></use></svg>
                 <span>View Repository</span>
               </a>
               <a href="https://github.com/corpus96" target="_blank" rel="noopener noreferrer" class="btn-gold flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
@@ -859,7 +905,7 @@
 
             <div class="flex items-center gap-3 self-start sm:self-center">
               <span class="font-mono text-xs text-gold-400 bg-gold-500/10 px-3 py-1 rounded-md border border-gold-500/20">
-                May 2021 — Present
+                May 2021 — July 2026
               </span>
               <button
                 type="button"
@@ -878,31 +924,32 @@
               <!-- Key Metrics Row -->
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pb-2">
                 <div class="p-3 rounded-lg bg-cursor-elevated border border-cursor-border">
-                  <div class="font-mono text-base font-semibold text-gold-400">-70%</div>
+                  <div class="font-mono text-base font-semibold text-gold-400">-80%</div>
                   <div class="text-[11px] text-neutral-400">Open Defect Backlog</div>
                 </div>
                 <div class="p-3 rounded-lg bg-cursor-elevated border border-cursor-border">
-                  <div class="font-mono text-base font-semibold text-gold-400">30+ Sprints</div>
+                  <div class="font-mono text-base font-semibold text-gold-400">40+ Sprints</div>
                   <div class="text-[11px] text-neutral-400">Delivered w/ Agentic AI</div>
                 </div>
                 <div class="p-3 rounded-lg bg-cursor-elevated border border-cursor-border">
-                  <div class="font-mono text-base font-semibold text-gold-400">15,000+</div>
-                  <div class="text-[11px] text-neutral-400">Customers Unblocked (DB Fix)</div>
+                  <div class="font-mono text-base font-semibold text-gold-400">30,000+</div>
+                  <div class="text-[11px] text-neutral-400">Real Customers Unblocked</div>
                 </div>
                 <div class="p-3 rounded-lg bg-cursor-elevated border border-cursor-border">
                   <div class="font-mono text-base font-semibold text-gold-400">Millions</div>
-                  <div class="text-[11px] text-neutral-400">Real-Time Billing Records</div>
+                  <div class="text-[11px] text-neutral-400">Real Time Billing Transactions</div>
                 </div>
               </div>
 
               <ul class="space-y-2.5 list-disc list-inside text-neutral-400 leading-relaxed">
-                <li>Developing and maintaining <span class="text-neutral-200">Java Spring Boot microservices</span> across relational (<span class="text-neutral-200">Oracle DB</span>) and non-relational (<span class="text-neutral-200">Couchbase</span>) databases, orchestrated via <span class="text-neutral-200">OpenShift / Kubernetes</span> with automated CI/CD pipelines (<span class="text-neutral-200">Jenkins, GitLab</span>).</li>
-                <li>Pioneered <span class="text-neutral-200">Agentic AI integration</span> into feature engineering and defect resolution—successfully delivering <span class="text-neutral-200 font-mono">30+ development iterations</span> and resolving <span class="text-neutral-200 font-mono">50+ defects</span> through prompt engineering, token optimization, custom rule configurations, RAG, and <span class="text-neutral-200">Model Context Protocol (MCP)</span> integrations.</li>
-                <li>Designed, developed, and maintained mission-critical billing and application logic processing real-time billing reports for <span class="text-neutral-200">millions of customers</span>.</li>
-                <li>Built high-throughput <span class="text-neutral-200">REST APIs</span> and data integrations parsing JSON, XML, and CSV payloads while maintaining <span class="text-neutral-200">SOAP endpoints in legacy C/C++ systems</span> to guarantee backward compatibility.</li>
-                <li>Diagnosed and resolved critical production incidents, including a severe database performance bottleneck affecting <span class="text-neutral-200 font-mono">15,000+ customers</span>, while acting as primary technical point of contact for client escalations with same-day turnaround.</li>
-                <li>Reduced the team's open defect backlog by <span class="text-neutral-200 font-mono">70%</span> (resolving up to 5 issues per day) and independently owned full sprint iterations end-to-end without direct lead supervision.</li>
-                <li>Engineered <span class="text-neutral-200">Linux shell scripting tools</span> to automate Kubernetes pod-log retrieval, ConfigMap inspection, and routine environment health checks; recognized by leadership for proactive ownership and mentoring new engineers.</li>
+                <li>Developing and maintaining <span class="text-neutral-200">Java Spring Boot microservices</span> across relational (<span class="text-neutral-200">Oracle DB</span>) and non-relational (<span class="text-neutral-200">Couchbase</span>) databases, orchestrated via <span class="text-neutral-200">OpenShift</span> on top of <span class="text-neutral-200">Kubernetes</span> with automated flows CI/CD pipelines (<span class="text-neutral-200">Jenkins, GitLab</span>).</li>
+                <li>Pioneered and exposure to <span class="text-neutral-200">Agentic AI integration</span> into feature engineering and defect resolution, successfully delivering <span class="text-neutral-200 font-mono">40+ development iterations</span> and resolving <span class="text-neutral-200 font-mono">50+ defects</span> through prompt engineering, token optimization, agentic skill, RAGs, and <span class="text-neutral-200">agentic orchestration</span>.</li>
+                <li>Designed, developed, and maintained critical billing and customer service applications<span class="text-neutral-200"> millions of customers</span>.</li>
+                <li>Worked with multiple <span class="text-neutral-200">SOAP</span> and <span class="text-neutral-200">REST</span> APIs processing JSON, XML, and CSV payloads to Databases, <span class="text-neutral-200"> Kafka</span> and <span class="text-neutral-200">RabbitMQ</span> 
+                <li>Diagnosed and resolved critical defects and live production incidents, including a severe database performance, kafka lag, code hotfixes and customer migration. Some of them include up to <span class="text-neutral-200 font-mono">15,000+ real customers</span> while acting as the primary technical point of contact for client escalations during on-call shifts</li>
+                <li>Reduced the team's open defect backlog by <span class="text-neutral-200 font-mono">80%</span> (resolving up to 5 issues per day) without direct lead supervision by implementing common defect documentation and agentic AI integrations.</li>
+                <li>Engineered <span class="text-neutral-200">Linux shell scripting tools</span> to automate Kubernetes logs retrieval, ConfigMap inspection, and routine environment health checks.</li>
+                <li>Recognized by leadership for proactive ownership and mentoring new engineers.</li>
               </ul>
             </div>
           </div>
@@ -942,7 +989,7 @@
           <div id="exp-hp" class="accordion-content open">
             <div class="accordion-inner pt-5 mt-5 border-t border-cursor-border space-y-3 text-sm text-neutral-300">
               <ul class="space-y-2.5 list-disc list-inside text-neutral-400 leading-relaxed">
-                <li>Served as the sole software developer supporting the finance organization's automation architecture, building <span class="text-neutral-200">Python, VBA, and web-scraping pipelines</span> across Excel, Word, and Outlook—cutting manual workload by <span class="text-neutral-200 font-mono">80%</span> and processing <span class="text-neutral-200 font-mono">$15–20M in revenue per quarter</span>.</li>
+                <li>Served as the sole software developer for process automation in the supply chain and financing team. <span class="text-neutral-200">Python, VBA, and web scrapping/automation</span> using Numpy, Pandas and Selenium across Excel, Word, and Outlook. Reducing manual workload by <span class="text-neutral-200 font-mono">80%</span> and processing <span class="text-neutral-200 font-mono">$15–20M in revenue per quarter</span>.</li>
                 <li>Architected and shipped a custom library to extract and normalize tabular data directly from PDF documents into Excel; shared across external departments and adopted as a <span class="text-neutral-200">proprietary internal tool</span> processing hundreds of financial reports monthly.</li>
                 <li>Proactively identified workflow bottlenecks across financial operations and converted manual reporting procedures into resilient, reusable software tools without formal assignment.</li>
               </ul>
@@ -1050,16 +1097,22 @@
               <span>corpus_e@outlook.com</span>
             </a>
 
-            <!-- REPLACE: Update with your exact LinkedIn URL -->
+            <!-- LinkedIn profile -->
             <a href="https://www.linkedin.com/in/corpusemmanuel" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
-              <i data-lucide="linkedin" class="w-4 h-4"></i>
+              <svg class="social-icon w-5 h-5" aria-hidden="true"><use href="#icon-linkedin"></use></svg>
               <span>LinkedIn</span>
             </a>
 
-            <!-- REPLACE: Update with your exact GitHub URL -->
+            <!-- GitHub profile -->
             <a href="https://github.com/corpus96" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
-              <i data-lucide="github" class="w-4 h-4"></i>
+              <svg class="social-icon w-5 h-5" aria-hidden="true"><use href="#icon-github"></use></svg>
               <span>GitHub</span>
+            </a>
+
+            <!-- Credly badges -->
+            <a href="https://www.credly.com/users/emmanuel-corpus-avila" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
+              <svg class="social-icon w-5 h-5" aria-hidden="true"><use href="#icon-credly"></use></svg>
+              <span>Credly</span>
             </a>
           </div>
         </div>
@@ -1624,9 +1677,9 @@
         ctx.globalAlpha = 1;
         ctx.clearRect(0, 0, width, height);
 
-        angleY += 0.0007 * speed;
-        angleX += 0.0004 * speed;
-        angleZ += 0.0002 * speed;
+        angleY += 0.00045 * speed;
+        angleX += 0.00025 * speed;
+        angleZ += 0.00012 * speed;
 
         smoothMouseX += (targetMouseX - smoothMouseX) * 0.04;
         smoothMouseY += (targetMouseY - smoothMouseY) * 0.04;
