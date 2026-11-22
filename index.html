@@ -866,7 +866,7 @@
             class="btn-gold px-4 py-2 rounded-lg text-xs font-medium flex items-center gap-2 bg-cursor-elevated text-gold-300 border border-gold-500/40"
           >
             <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
-            <span>Work Experience (2)</span>
+            <span>Work Experience (3)</span>
           </button>
           <button
             type="button"
@@ -885,7 +885,51 @@
       <!-- ================================================================= -->
       <div id="tabPanel-experience" class="space-y-5 transition-all duration-300">
 
-        <!-- EXPERIENCE ITEM 1: AMDOCS -->
+        <!-- EXPERIENCE ITEM 1: HP INC. (CURRENT, RETURNING) -->
+        <div class="cursor-card rounded-2xl p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-4">
+              <!-- Dark Gray HP Inc. Badge -->
+              <div class="w-12 h-12 rounded-xl bg-cursor-elevated border border-cursor-borderLight flex items-center justify-center text-neutral-400 shrink-0 font-mono font-bold italic text-base">
+                hp
+              </div>
+              <div>
+                <!-- TODO: Update with the exact role title -->
+                <h3 class="text-lg font-semibold text-white">Software Engineer</h3>
+                <p class="text-sm text-neutral-400">
+                  HP Inc. · <span class="font-mono text-xs text-neutral-500">Guadalajara, Mexico</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 self-start sm:self-center">
+              <span class="inline-flex items-center gap-2 font-mono text-xs text-gold-400 bg-gold-500/10 px-3 py-1 rounded-md border border-gold-500/20">
+                <span class="relative flex h-1.5 w-1.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-gold-500"></span>
+                </span>
+                Aug 2026 — Present
+              </span>
+              <button
+                type="button"
+                onclick="toggleAccordion('exp-hp-current', this)"
+                class="btn-gold px-3 py-1.5 rounded-lg text-xs font-mono border border-cursor-borderLight bg-cursor-surface text-neutral-300 flex items-center gap-1.5"
+              >
+                <span>Impact</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-300 rotate-180"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="exp-hp-current" class="accordion-content open">
+            <div class="accordion-inner pt-5 mt-5 border-t border-cursor-border space-y-3 text-sm text-neutral-300">
+              <!-- TODO: Replace with role description & impact bullets -->
+              <p class="text-neutral-500 italic">Returned to HP Inc. in August 2026 — role details coming soon.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXPERIENCE ITEM 2: AMDOCS -->
         <div class="cursor-card rounded-2xl p-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-start sm:items-center gap-4">
@@ -904,7 +948,7 @@
             </div>
 
             <div class="flex items-center gap-3 self-start sm:self-center">
-              <span class="font-mono text-xs text-gold-400 bg-gold-500/10 px-3 py-1 rounded-md border border-gold-500/20">
+              <span class="font-mono text-xs text-neutral-400 bg-cursor-elevated px-3 py-1 rounded-md border border-cursor-border">
                 May 2021 — July 2026
               </span>
               <button
@@ -955,7 +999,7 @@
           </div>
         </div>
 
-        <!-- EXPERIENCE ITEM 2: HP INC. -->
+        <!-- EXPERIENCE ITEM 3: HP INC. (2016–2021) -->
         <div class="cursor-card rounded-2xl p-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-start sm:items-center gap-4">
