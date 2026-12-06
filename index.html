@@ -96,6 +96,106 @@
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.38);
     }
 
+    /* ===================================================================== */
+    /* Left Sidebar Section Navigator (scroll-spy, contrast-adaptive color)  */
+    /* ===================================================================== */
+    .section-toc {
+      --toc-rgb: 245, 245, 245;
+      --toc-shadow-rgb: 0, 0, 0;
+      position: fixed;
+      left: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: none;
+    }
+
+    @media (min-width: 1280px) {
+      .section-toc { display: block; }
+    }
+
+    .section-toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 14px;
+      padding: 0;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+      color: rgba(var(--toc-rgb), 0.42);
+      transition: color 350ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .toc-tick {
+      display: block;
+      flex-shrink: 0;
+      width: 12px;
+      height: 1px;
+      border-radius: 1px;
+      background-color: currentColor;
+      transition: width 450ms cubic-bezier(0.2, 0, 0, 1), height 300ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .toc-item.is-minor .toc-tick { width: 7px; }
+
+    .toc-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(-6px);
+      pointer-events: none;
+      text-shadow: 0 0 12px rgba(var(--toc-shadow-rgb), 0.55);
+      transition: opacity 350ms cubic-bezier(0.2, 0, 0, 1), transform 350ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .toc-item.is-minor .toc-label { font-size: 11.5px; }
+
+    .toc-item:hover,
+    .toc-item:focus-visible,
+    .toc-item.is-active {
+      color: rgb(var(--toc-rgb));
+      outline: none;
+    }
+
+    .toc-item.is-active .toc-tick {
+      width: 26px;
+      height: 1.5px;
+    }
+
+    .toc-item.is-minor.is-active .toc-tick { width: 18px; }
+
+    /* Hovering the rail reveals every label */
+    .section-toc:hover .toc-label,
+    .section-toc:focus-within .toc-label {
+      opacity: 0.85;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    .section-toc:hover .toc-item.is-active .toc-label { opacity: 1; }
+
+    /* Wide screens have room beside the content: keep the active label visible */
+    @media (min-width: 1536px) {
+      .toc-item.is-active .toc-label {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
     .section-subtitle {
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.42);
     }
@@ -210,8 +310,22 @@
 
     /* Edge fade mask for horizontal marquee */
     .marquee-mask {
-      mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+      /* Thin, eased edge fade (~44px) instead of a heavy 10% band */
+      --marquee-fade: linear-gradient(to right,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0.18) 8px,
+        rgba(0, 0, 0, 0.45) 16px,
+        rgba(0, 0, 0, 0.72) 25px,
+        rgba(0, 0, 0, 0.92) 35px,
+        #000 44px,
+        #000 calc(100% - 44px),
+        rgba(0, 0, 0, 0.92) calc(100% - 35px),
+        rgba(0, 0, 0, 0.72) calc(100% - 25px),
+        rgba(0, 0, 0, 0.45) calc(100% - 16px),
+        rgba(0, 0, 0, 0.18) calc(100% - 8px),
+        rgba(0, 0, 0, 0) 100%);
+      mask-image: var(--marquee-fade);
+      -webkit-mask-image: var(--marquee-fade);
     }
 
     /* Minimalist horizontal scrollbar, revealed while hovering the cards */
@@ -361,6 +475,23 @@
       <path d="M10 12l1.4 1.4 2.6-2.7" />
     </symbol>
   </svg>
+
+  <!-- ===================================================================== -->
+  <!-- LEFT SIDEBAR SECTION NAVIGATOR (highlights the section being read)    -->
+  <!-- ===================================================================== -->
+  <nav id="sectionToc" class="section-toc" aria-label="Page sections">
+    <ul>
+      <li><a href="#hero" class="toc-item" data-toc-target="hero"><span class="toc-tick"></span><span class="toc-label">Introduction</span></a></li>
+      <li><a href="#stack" class="toc-item" data-toc-target="stack"><span class="toc-tick"></span><span class="toc-label">Technical Stack</span></a></li>
+      <li><a href="#projects" class="toc-item" data-toc-target="projects"><span class="toc-tick"></span><span class="toc-label">Projects</span></a></li>
+      <li><a href="#oss" class="toc-item is-minor" data-toc-target="oss"><span class="toc-tick"></span><span class="toc-label">Open Source</span></a></li>
+      <li><a href="#featured" class="toc-item is-minor" data-toc-target="featured"><span class="toc-tick"></span><span class="toc-label">Featured Projects</span></a></li>
+      <li><a href="#trajectory" class="toc-item" data-toc-target="trajectory"><span class="toc-tick"></span><span class="toc-label">Trajectory</span></a></li>
+      <li><button type="button" class="toc-item is-minor" data-toc-tab="experience"><span class="toc-tick"></span><span class="toc-label">Work Experience</span></button></li>
+      <li><button type="button" class="toc-item is-minor" data-toc-tab="education"><span class="toc-tick"></span><span class="toc-label">Education</span></button></li>
+      <li><a href="#profile" class="toc-item" data-toc-target="profile"><span class="toc-tick"></span><span class="toc-label">Profile &amp; Interests</span></a></li>
+    </ul>
+  </nav>
 
   <!-- ===================================================================== -->
   <!-- BACKGROUND: Large Rotating 3D Point-Cloud Cube in Center              -->
@@ -737,7 +868,7 @@
       <!-- ================================================================= -->
       <!-- OPEN SOURCE CODE CONTRIBUTIONS: Firefox Source Code               -->
       <!-- ================================================================= -->
-      <article class="cursor-card rounded-2xl p-6 sm:p-7">
+      <article id="oss" class="cursor-card rounded-2xl p-6 sm:p-7 scroll-mt-28">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div class="lg:col-span-7 space-y-4">
             <div class="flex flex-wrap items-center gap-2.5">
@@ -797,7 +928,7 @@
         </div>
       </article>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div id="featured" class="grid grid-cols-1 lg:grid-cols-3 gap-6 scroll-mt-28">
 
         <!-- =============================================================== -->
         <!-- PROJECT CARD 1: SmartMinutes (2026)                             -->
@@ -1076,7 +1207,7 @@
                 <li>Developing and maintaining <span class="text-neutral-200">Java Spring Boot microservices</span> across relational (<span class="text-neutral-200">Oracle DB</span>) and non-relational (<span class="text-neutral-200">Couchbase</span>) databases, orchestrated via <span class="text-neutral-200">OpenShift</span> on top of <span class="text-neutral-200">Kubernetes</span> with automated flows CI/CD pipelines (<span class="text-neutral-200">Jenkins, GitLab</span>).</li>
                 <li>Pioneered and exposure to <span class="text-neutral-200">Agentic AI integration</span> into feature engineering and defect resolution, successfully delivering <span class="text-neutral-200 font-mono">40+ development iterations</span> and resolving <span class="text-neutral-200 font-mono">50+ defects</span> through prompt engineering, token optimization, agentic skill, RAGs, and <span class="text-neutral-200">agentic orchestration</span>.</li>
                 <li>Designed, developed, and maintained critical billing and customer service applications<span class="text-neutral-200"> millions of customers</span>.</li>
-                <li>Worked with multiple <span class="text-neutral-200">SOAP</span> and <span class="text-neutral-200">REST</span> APIs processing JSON, XML, and CSV payloads to Databases, <span class="text-neutral-200"> Kafka</span> and <span class="text-neutral-200">RabbitMQ</span> 
+                <li>Worked with multiple <span class="text-neutral-200">SOAP</span> and <span class="text-neutral-200">REST</span> APIs processing JSON, XML, and CSV payloads to Databases, <span class="text-neutral-200"> Kafka</span> and <span class="text-neutral-200">RabbitMQ</span></li>
                 <li>Diagnosed and resolved critical defects and live production incidents, including a severe database performance, kafka lag, code hotfixes and customer migration. Some of them include up to <span class="text-neutral-200 font-mono">15,000+ real customers</span> while acting as the primary technical point of contact for client escalations during on-call shifts</li>
                 <li>Reduced the team's open defect backlog by <span class="text-neutral-200 font-mono">80%</span> (resolving up to 5 issues per day) without direct lead supervision by implementing common defect documentation and agentic AI integrations.</li>
                 <li>Engineered <span class="text-neutral-200">Linux shell scripting tools</span> to automate Kubernetes logs retrieval, ConfigMap inspection, and routine environment health checks.</li>
@@ -1932,6 +2063,7 @@
         if (bodyBgStr !== lastBodyBg) {
           document.body.style.backgroundColor = bodyBgStr;
           lastBodyBg = bodyBgStr;
+          updateTocContrast(curBg);
         }
 
         const bgLum = luminance(curBg);
@@ -2051,7 +2183,104 @@
         requestAnimationFrame(render);
       }
 
+      // Sidebar navigator text color: blend between light and dark ink based on
+      // WCAG relative luminance of the (animated) background, so it always contrasts.
+      function updateTocContrast(bg) {
+        const toc = document.getElementById('sectionToc');
+        if (!toc) return;
+        const lin = (v) => {
+          const s = v / 255;
+          return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        };
+        const L = 0.2126 * lin(bg[0]) + 0.7152 * lin(bg[1]) + 0.0722 * lin(bg[2]);
+        // White vs. black text have equal contrast at L ≈ 0.18; blend smoothly around it
+        const u = clamp((L - 0.16) / 0.05, 0, 1);
+        const darkInk = u * u * (3 - 2 * u);
+        const mix = (light, dark) => Math.round(lerp(light, dark, darkInk));
+        toc.style.setProperty('--toc-rgb', `${mix(245, 20)}, ${mix(245, 16)}, ${mix(245, 14)}`);
+        toc.style.setProperty('--toc-shadow-rgb', `${mix(0, 255)}, ${mix(0, 255)}, ${mix(0, 255)}`);
+      }
+
       requestAnimationFrame(render);
+    })();
+
+    // =====================================================================
+    // Left Sidebar Section Navigator: scroll-spy + smooth jump navigation
+    // =====================================================================
+    (function initSectionToc() {
+      const toc = document.getElementById('sectionToc');
+      if (!toc) return;
+
+      const items = Array.from(toc.querySelectorAll('.toc-item'));
+      const sectionItems = items
+        .filter((el) => el.dataset.tocTarget)
+        .map((el) => ({ el, target: document.getElementById(el.dataset.tocTarget) }))
+        .filter((entry) => entry.target);
+      const tabItems = items.filter((el) => el.dataset.tocTab);
+      let ticking = false;
+
+      function update() {
+        ticking = false;
+        const probe = window.innerHeight * 0.35;
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        let active = sectionItems[0];
+
+        if (atBottom) {
+          active = sectionItems[sectionItems.length - 1];
+        } else {
+          for (const entry of sectionItems) {
+            if (entry.target.getBoundingClientRect().top <= probe) active = entry;
+          }
+        }
+
+        // Inside Trajectory, highlight whichever tab (Experience / Education) is open
+        const inTrajectory = active && active.el.dataset.tocTarget === 'trajectory';
+        const eduPanel = document.getElementById('tabPanel-education');
+        const currentTab = eduPanel && !eduPanel.classList.contains('hidden') ? 'education' : 'experience';
+
+        items.forEach((el) => {
+          let isActive = active && el === active.el;
+          // Sub-items also light up their parent section
+          if (!isActive && active && active.el.classList.contains('is-minor')) {
+            const parentIdx = items.indexOf(active.el);
+            for (let i = parentIdx - 1; i >= 0; i--) {
+              if (!items[i].classList.contains('is-minor')) { isActive = items[i] === el; break; }
+            }
+          }
+          if (el.dataset.tocTab) isActive = inTrajectory && el.dataset.tocTab === currentTab;
+          el.classList.toggle('is-active', !!isActive);
+          if (isActive) el.setAttribute('aria-current', 'true');
+          else el.removeAttribute('aria-current');
+        });
+      }
+
+      function requestUpdate() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      }
+
+      sectionItems.forEach(({ el, target }) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          history.replaceState(null, '', `#${target.id}`);
+        });
+      });
+
+      tabItems.forEach((el) => {
+        el.addEventListener('click', () => {
+          navigateToTrajectory(el.dataset.tocTab);
+          requestUpdate();
+        });
+      });
+
+      window.addEventListener('scroll', requestUpdate, { passive: true });
+      window.addEventListener('resize', requestUpdate);
+      // Tab switches elsewhere on the page (buttons, nav) also refresh the highlight
+      document.addEventListener('click', requestUpdate);
+      update();
     })();
   </script>
 </body>
