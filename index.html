@@ -860,9 +860,6 @@
             Featured Projects
           </h2>
         </div>
-        <p class="section-subtitle text-sm text-neutral-200/85 max-w-md">
-          Open-source contributions and solutions built to automate media synthesis, computer-vision color extraction, and high-volume enterprise financial data parsing.
-        </p>
       </div>
 
       <!-- ================================================================= -->
@@ -884,46 +881,44 @@
               Firefox Source Code
             </h3>
 
-            <!-- TODO: Update with details about your Firefox source code contribution -->
-            <p class="text-sm text-neutral-400 leading-relaxed">
-              Contributed directly to the <span class="text-neutral-200">Mozilla Firefox</span> open-source codebase. Add a brief summary of the patch, subsystem, or bug fix delivered here.
-            </p>
+            <ul class="space-y-2 list-disc list-inside text-sm text-neutral-400 leading-relaxed">
+              <li><span class="font-mono text-[11px] uppercase tracking-wider text-gold-400">Problem Description:</span> <span class="text-neutral-200 font-mono">FrameSource::GetFrame</span> hardcoded a global image size, causing test frames to report the wrong display size.</li>
+              <li><span class="font-mono text-[11px] uppercase tracking-wider text-gold-400">Code Change Solution:</span> Updated <span class="text-neutral-200 font-mono">TestMediaDataEncoder.cpp</span> to pass the <span class="text-neutral-200 font-mono">FrameSource</span>'s own initialized <span class="text-neutral-200 font-mono">mSize</span>.</li>
+              <li><span class="font-mono text-[11px] uppercase tracking-wider text-gold-400">Verified &amp; Tested:</span> Validated with the <span class="text-neutral-200 font-mono">MediaDataEncoder</span> gtest suite, approved by Mozilla's media team, and shipped in Firefox 159.</li>
+            </ul>
 
             <div class="flex flex-wrap gap-1.5 pt-1">
               <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Open Source</span>
               <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Firefox</span>
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">C++ / JS</span>
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Mozilla</span>
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">C++</span>
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Audio/Video</span>
             </div>
 
-            <!-- TODO: Replace href with your Firefox contribution / Bugzilla / Phabricator / commit URL -->
             <div class="pt-3 border-t border-cursor-border flex flex-wrap items-center gap-3">
-              <a href="https://bugzilla.mozilla.org/" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
-                <i data-lucide="git-pull-request" class="w-3.5 h-3.5"></i>
+              <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2070325" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
+                <i data-lucide="bug" class="w-3.5 h-3.5"></i>
                 <span>View Contribution</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-80"></i>
+              </a>
+              <a href="https://github.com/mozilla-firefox/firefox/commit/33f0b2b5d2ef" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
+                <svg class="social-icon w-4 h-4" aria-hidden="true"><use href="#icon-github"></use></svg>
+                <span>View in GitHub</span>
                 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-80"></i>
               </a>
             </div>
           </div>
 
-          <!-- Contribution Image Slot -->
+          <!-- Contribution Screenshot (Bugzilla) -->
           <div class="lg:col-span-5">
-            <!-- TODO: Paste your image path/URL into the <img> src below, remove the 'hidden' class on <img>, and remove the placeholder div -->
-            <div class="aspect-video w-full rounded-xl bg-cursor-elevated/70 border border-dashed border-cursor-borderLight overflow-hidden flex items-center justify-center relative group">
+            <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2070325" target="_blank" rel="noopener noreferrer" class="block aspect-video w-full rounded-xl bg-cursor-elevated/70 border border-cursor-borderLight overflow-hidden relative group" aria-label="Open Bug 2070325 on Bugzilla">
               <img
                 id="firefoxContributionImg"
-                src=""
-                alt="Firefox Source Code Contribution"
-                class="hidden w-full h-full object-cover"
+                src="assets/firefox-bug-2070325.png"
+                alt="Bugzilla page for Bug 2070325: Use FrameSource's own size in TestMediaDataEncoder GetFrame, status Closed, fixed in Firefox 159"
+                loading="lazy"
+                class="w-full h-full object-cover object-top transition-transform duration-500 ease-md-standard group-hover:scale-[1.03]"
               />
-              <div class="flex flex-col items-center justify-center text-center p-5 space-y-2 text-neutral-500">
-                <div class="w-10 h-10 rounded-lg bg-cursor-surface border border-cursor-border flex items-center justify-center text-gold-400/80">
-                  <i data-lucide="image-plus" class="w-5 h-5"></i>
-                </div>
-                <span class="font-mono text-xs text-neutral-400">Firefox Contribution Image</span>
-                <span class="font-mono text-[11px] text-neutral-500">Set <code class="text-neutral-300">src</code> on <code class="text-neutral-300">#firefoxContributionImg</code></span>
-              </div>
-            </div>
+            </a>
           </div>
         </div>
       </article>
