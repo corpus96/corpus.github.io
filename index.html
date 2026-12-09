@@ -2394,11 +2394,8 @@
 
       function resetTrail() {
         comet.trail = [];
-        for (let i = 0; i < 40; i++) {
         for (let i = 0; i < 52; i++) {
           comet.trail.push({
-            x: comet.x - Math.cos(comet.angle) * i * 2,
-            y: comet.y - Math.sin(comet.angle) * i * 2
             x: comet.x - Math.cos(comet.angle) * i * 1.8,
             y: comet.y - Math.sin(comet.angle) * i * 1.8
           });
@@ -2458,12 +2455,10 @@
         if (!target) pickWanderTarget();
         target.since += dt;
 
-        // Smooth steering with a limited turn rate (always moving, never stopping)
         // Smooth steering with a limited turn rate (tightens near a clicked spot so it never orbits)
         const distToTarget = Math.hypot(target.x - comet.x, target.y - comet.y);
         const desired = Math.atan2(target.y - comet.y, target.x - comet.x);
         const diff = Math.atan2(Math.sin(desired - comet.angle), Math.cos(desired - comet.angle));
-        const maxTurn = TURN_RATE * (target.guided ? 1.5 : 1) * dt;
         const turnBoost = target.guided ? 1.5 + clamp((48 - distToTarget) / 14, 0, 3.0) : 1;
         const maxTurn = TURN_RATE * turnBoost * dt;
         comet.angle += clamp(diff, -maxTurn, maxTurn);
@@ -2491,9 +2486,7 @@
         // Trail history for the curved tail
         const head = comet.trail[0];
         if (!head || Math.hypot(head.x - comet.x, head.y - comet.y) > 1.5) {
-        if ( !head || Math.hypot(head.x - comet.x, head.y - comet.y) > 1.5) {
           comet.trail.unshift({ x: comet.x, y: comet.y });
-          if (comet.trail.length > 60) comet.trail.pop();
           if (comet.trail.length > 72) comet.trail.pop();
         } else {
           head.x = comet.x;
