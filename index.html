@@ -2847,9 +2847,43 @@
         ring.active = true;
       });
 
-      window.addEventListener(´keydown, (e => {
+
+      window.addEventListener('keydown', (e => {
+
+        /* Guardtrails to avoid P from triggering the minigame while someone types or tries to print the page*/
         if (!visible || e.metaKey || e.ctrlKey || e.altKey)
           return;
+
+        const el = document.activeElement;
+        if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable))
+          return;
+
+        const key = e.key.toLowerCase();
+
+        if (game.mode === 'idle' && key === 'p') {
+          startGame();
+          return;
+        }
+
+        if (game.mode === 'over' && (key === 'p' || key === '' || key === 'enter')) {
+          e.preventDefault();
+          startGame();
+
+          return;
+        }
+
+        if (game.mode !== 'idle' && key === 'escape') {
+          exitGame();
+          return;
+        }
+
+        if (game.mode === 'playing') {
+          const step = H * 0.28;
+          if (key === 'arrowup' || key === 'w') {
+            e.preventDefault();
+            game.aimY = clamp(game.aimY + step, comet.r + 4, H - comet.r - 4);
+          }
+        }
       }))
 
       function update(dt, t) {
