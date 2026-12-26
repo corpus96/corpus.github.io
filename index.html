@@ -2825,6 +2825,8 @@
       // Click / tap anywhere in the sky to guide the comet there
       sky.addEventListener('pointerdown', (e) => {
 
+        const rect = sky.getBoundingClientRect();
+
         if (game.mode === "playing") {
           game.aimY = clamp(e.clientY - rect.top, comet.r + 4, H - comet.r - 4);
 
@@ -2838,7 +2840,6 @@
           return
         }
 
-        const rect = sky.getBoundingClientRect();
         const x = clamp(e.clientX - rect.left, comet.r + 4, W - comet.r - 4);
         const y = clamp(e.clientY - rect.top, comet.r + 4, H - comet.r - 4);
         target = { x, y, guided: true, since: 0 };
@@ -2865,7 +2866,7 @@
           return;
         }
 
-        if (game.mode === 'over' && (key === 'p' || key === '' || key === 'enter')) {
+        if (game.mode === 'over' && (key === 'p' || key === ' ' || key === 'enter')) {
           e.preventDefault();
           startGame();
 
@@ -2877,9 +2878,15 @@
           return;
         }
 
+        /*Arrow Up and Down (W/S) */
         if (game.mode === 'playing') {
           const step = H * 0.28;
           if (key === 'arrowup' || key === 'w') {
+            e.preventDefault();
+            game.aimY = clamp(game.aimY - step, comet.r + 4, H - comet.r - 4);
+          }
+
+          if (key === 'arrowdown' || key === 's') {
             e.preventDefault();
             game.aimY = clamp(game.aimY + step, comet.r + 4, H - comet.r - 4);
           }
@@ -2959,6 +2966,50 @@
         }
 
         ring.alpha += ((ring.active ? 1 : 0) - ring.alpha) * (1 - Math.exp(-dt * 5));
+      }
+
+      function updateGame(dt, t) {
+        game.time += dt;
+
+        if (game.mode === 'over') {
+          game.overT += dt;
+
+          /*shut comet eyes*/
+          comet.blinkT = 0.2;
+
+          return;
+        }
+
+        /*Speed ramps slowly toward the cap. Dividing by 10 helps normalize the pixel rate*/
+        game.speed = Math.min(RUN.maxSpeed, game.speed + RUN.acceleration * dt);
+        game.distance += (game.speed * dt) / 10;
+
+        comet.x = W * RUN.cometX;
+        const dy = game.aimY - comet.y;
+        comet.y += dy * (1 - Math.exp(-dt * 7));
+        comet.angle = clamp(dy * 0.01, -0.5, 0.5);
+
+        /*Stream tail behind the comet*/
+        for (const p of comet.trail) {
+          p.x -= game.speed * dt;
+        }
+
+        comet.trail.unshift({ x: comet.x, y: comet.y });
+
+        if (comet.trail.length > 72) {
+          comet.trail.pop();
+        }
+
+        /*Reallocate background starts on the left side so we don't have to allocate new ones*/
+        for (const s of stars) {
+          s.x -= game.speed * dt * (s.gold ? 0.35 : 0.18);
+          if (s.x < -10) {
+            s.x = W + 10;
+            s.y = rand(6, H - 6);
+          }
+        }
+
+
       }
 
       function drawSparkle(x, y, size, fill) {
@@ -3157,7 +3208,14 @@
         last = now;
         if (visible && W > 0) {
           const t = now / 1000;
-          update(dt, t);
+
+          if (game.mode === 'idle') {
+            update(dt, t);
+          }
+          else {
+            updateGame(dt, t);
+          }
+
           ctx.clearRect(0, 0, W, H);
           drawStars(t);
           drawRing(t);
