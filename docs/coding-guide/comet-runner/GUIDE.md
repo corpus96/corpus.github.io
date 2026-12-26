@@ -67,7 +67,7 @@ Watch these to understand the ideas, not to memorize them.
 - **HTML / CSS / vanilla JS**: This is what the portfolio already is. No build step needed.
 - **Canvas 2D API**: It's already drawing the comet, so the game draws into the same canvas. (Alternative: a game engine like Phaser or Kaboom. That would be massive overkill for one footer.)
 - **localStorage**: Stores the best score. (Alternative: a real leaderboard with Supabase or Firebase, which is a fun next step but needs a backend and spam protection.)
-- **Python's built-in `http.server`**: Serves the page locally. (Alternative: the VS Code Live Server extension.)
+- **Your browser, opened straight from the file**: No server needed. (Optional: Python's `http.server` or the VS Code Live Server extension.)
 - **Git + GitHub**: Your repo already has `origin` on GitHub, so ship it the same way you ship everything else.
 
 ---
@@ -81,8 +81,9 @@ Portfolio/
 ├── index.html          ← all edits go here (CSS, HTML, JS)
 ├── assets/
 └── guides/
-    └── comet-runner/
-        └── GUIDE.md    ← you are here
+    └── comet-guide/
+      └── comet-runner/
+        └── GUIDE.md    
 ```
 
 The game is a state machine bolted onto the existing comet:
@@ -97,22 +98,6 @@ stateDiagram-v2
     over --> idle: Esc
 ```
 
-What one frame does:
-
-```mermaid
-flowchart TD
-    A["frame(now)"] --> B{"game.mode"}
-    B -- idle --> C["update(): wander + click-to-guide (existing)"]
-    B -- "playing / over" --> D["updateGame(): speed, aim, rocks, collision"]
-    C --> E["draw stars, ring"]
-    D --> F["draw stars"]
-    E --> G["draw rocks, sparks, tail, comet"]
-    F --> G
-    G --> H{"mode != idle?"}
-    H -- yes --> I["drawHud(): score, tips, game over"]
-```
-
-There's no database, so no ER diagram. The entire "database" is one `localStorage` key called `cometRunnerBest`. Truly enterprise-grade.
 
 ---
 
@@ -129,13 +114,11 @@ git checkout -b feature/comet-runner
 
 Why: If the asteroids win, `git checkout main` makes it all go away.
 
-**Step 2: Start a local server**
+**Step 2: Open the page in your browser**
 
-```bash
-python3 -m http.server 8000
-```
+Double-click `index.html`, or drag it into a browser window, then scroll to the very bottom. Refresh after each change.
 
-Open http://localhost:8000 and scroll to the very bottom. Why: Testing over `file://` works, but a server is closer to how GitHub Pages serves it.
+Why: The site is one static file, so `file://` works fine. No server needed. (Optional: `python3 -m http.server 8000` and http://localhost:8000 if you want to mimic GitHub Pages.)
 
 **Step 3: Find your three landmarks in `index.html`**
 You'll edit three places, so bookmark them:
@@ -145,7 +128,7 @@ You'll edit three places, so bookmark them:
 
 Line numbers will drift as you type. Search for the names instead.
 
-> **Checkpoint:** The page loads at `localhost:8000`, and clicking the sky still sends the comet where you clicked.
+> **Checkpoint:** The page loads in your browser, and clicking the sky still sends the comet where you clicked.
 
 ---
 
@@ -375,7 +358,11 @@ playBtn.addEventListener('click', startGame);
 
 Why: The button sits *inside* the sky. Without `stopPropagation`, the sky's own `pointerdown` also fires and the comet dives toward the button like a moth.
 
-> **Checkpoint:** Click the pill. The pill and the hint vanish, and the comet jumps to the left. It then wanders off again, because nothing runs the game yet. In DevTools, `document.querySelector('#cometSky').className` should contain `is-playing`.
+> **Checkpoint:** Click the pill.
+>
+> - The pill and the hint vanish.
+> - The comet jumps to the left (at about 16% of the width), then wanders off again because nothing runs the game loop yet.
+> - In DevTools, `document.querySelector('#cometSky').className` contains `is-playing`.
 
 ---
 
@@ -522,7 +509,13 @@ else updateGame(dt, t);
 
 Why: This is the state machine actually doing its job.
 
-> **Checkpoint:** Press `P`. The comet parks on the left, its tail streams backward, and the stars rush by. Clicking above or below makes it glide to that height. It feels like flying, just without anything to crash into.
+> **Checkpoint:** Press `P` (or click the pill). It feels like flying, just without anything to crash into.
+>
+> - The hint and pill vanish.
+> - The comet parks on the left (at about 16% of the width).
+> - The tail streams backward behind it.
+> - The stars scroll left, with the bigger gold ones moving faster.
+> - Clicking above or below makes the comet glide to that height.
 
 ---
 
@@ -730,7 +723,7 @@ Play five rounds and adjust `RUN` in one place. If it's too easy, raise `accel`.
 **Step 38: Commit**
 
 ```bash
-git add index.html guides/comet-runner/GUIDE.md
+git add index.html docs/coding-guide/comet-runner/GUIDE.md
 git commit -m "feat: Comet Runner minigame in footer sky"
 ```
 

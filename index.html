@@ -210,6 +210,19 @@
       }
     }
 
+    /*Avoid telling users in mobile to Press P*/
+    @@media (hover: none) {
+      .comet-play kbd {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .comet-play {
+        animation: none !important;
+      }
+    }
+
     .section-subtitle {
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.42);
     }
@@ -322,6 +335,54 @@
       color: rgba(212, 175, 55, 0.45);
     }
 
+    /*Hide any HUD while playing*/
+    .comet-sky.is-playing {
+      touch-action: none
+    }
+
+    .comet-sky.is-playing .comet-hint,
+    .comet-sky.is-playing .comet-play {
+      opacity: 0;
+      pointer-events: none;
+      transition-delay: 0s;
+    }
+
+    .comet-play {
+      position: absolute;
+      right: 20px;
+      bottom: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: rgba(253, 230, 138, 0.85);
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 999px;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(4px);
+      pointer-events: none;
+      transition: opacity 1s ease 1.2s, transform 1s ease 1.2s, background 200ms ease, border-color 200ms ease;
+    }
+
+    .comet-play:hover,
+    .comet-play:focus-visible {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: rgba(212, 175, 55, 0.7);
+      outline: none;
+    }
+
+    .comet-sky.is-visible .comet-play {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+      animation: cometPlayGlow 2.8 ease-in-out 2.2s infinite;
+    }
+
     /* Company Logos inside button: dark gray by default, subtle gold tint on button hover */
     .company-logo-strip svg,
     .company-logo-strip span {
@@ -350,6 +411,18 @@
       to {
         transform: scale(4);
         opacity: 0;
+      }
+    }
+
+    @keyframes cometPlayGlow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 rgba(212, 175, 55, 0);
+      }
+
+      50% {
+        box-shadow: 0 0 14px rgba(212, 175, 55, 0.28);
       }
     }
 
@@ -1769,6 +1842,11 @@
   <div id="cometSky" class="comet-sky" aria-label="Starry night easter egg: click the sky to guide the comet">
     <canvas id="cometCanvas" aria-hidden="true"></canvas>
     <p class="comet-hint">you made it to the end &#10022; click the sky to guide the comet</p>
+
+    <!-- Button and shorctur to begin the minigame-->
+    <button id="cometPlay" class="comet-play" type="button">
+      <span aria-hidden="true">&#10022;</span> click or press <kbd>P</kbd> to play a minigame
+    </button>
   </div>
 
   <!-- ===================================================================== -->
@@ -2587,6 +2665,16 @@
       const GUIDED_SPEED = reduceMotion ? 24 : 52;  // px/s when heading to a click
       const TURN_RATE = 1.5;                         // rad/s, keeps turns soft and curvy
 
+      /*Tweak game settings*/
+      const playBtn = document.getElementById('cometPlay');
+      const BEST_KEY = 'cometRunnerBest';
+      const RUN = {
+        startSpeed: 180,
+        maxSpeed: 520,
+        acceleration: 8,
+        cometX: 0.16
+      };
+
       const COLORS = {
         head: '#5f9bff',
         headLight: '#a9cbff',
@@ -2611,6 +2699,20 @@
       };
       let target = null;          // { x, y, guided, since }
       const ring = { x: 0, y: 0, alpha: 0, active: false };
+
+      /*Mini game state object*/
+      const game = {
+        mode: 'idle',      // 'idle' | 'playing' | 'over'
+        speed: 0,
+        distance: 0,
+        time: 0,
+        overT: 0,
+        aimY: 0,
+        spawnIn: 0,
+        rocks: [],
+        best: loadBestScore(),
+        newBest: false
+      };
 
       const rand = (a, b) => a + Math.random() * (b - a);
       const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -2680,8 +2782,62 @@
         target = { x: best.x, y: best.y, guided: false, since: 0 };
       }
 
+      /*Game states*/
+      function startGame() {
+        game.mode = 'playing';
+        game.speed = RUN.startSpeed;
+        game.distance = 0;
+        game.time = 0;
+        game.rocks = [];
+        game.spawnIn = 1.2;
+        game.aimY = H / 2;
+        comet.x = W * RUN.cometX;
+        comet.y = H / 2;
+        comet.angle = 0;
+        resetTrail();
+        sparks.length = 0;
+        ring.active = false;
+        sky.classList.add('is-playing');
+      }
+
+
+      function endGame() {
+        game.mode = 'over';
+        game.overT = 0;
+        const score = Math.floor(game.distance);
+        game.newBest = score > game.best;
+        if (game.newBest) {
+          game.best = score;
+          saveBest(score);
+        }
+      }
+
+      function exitGame() {
+        game.mode = 'idle';
+        game.rocks = [];
+        sky.classList.remove('is-playing');
+        pickWanderTarget();
+      }
+
+      playBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+      playBtn.addEventListener('click', startGame);
+
       // Click / tap anywhere in the sky to guide the comet there
       sky.addEventListener('pointerdown', (e) => {
+
+        if (game.mode === "playing") {
+          game.aimY = clamp(e.clientY - rect.top, comet.r + 4, H - comet.r - 4);
+
+          return;
+        }
+
+        if (game.mode === 'over') {
+          if (game.overT > 0.6)
+            startGame();
+
+          return
+        }
+
         const rect = sky.getBoundingClientRect();
         const x = clamp(e.clientX - rect.left, comet.r + 4, W - comet.r - 4);
         const y = clamp(e.clientY - rect.top, comet.r + 4, H - comet.r - 4);
@@ -2690,6 +2846,11 @@
         ring.y = y;
         ring.active = true;
       });
+
+      window.addEventListener(´keydown, (e => {
+        if (!visible || e.metaKey || e.ctrlKey || e.altKey)
+          return;
+      }))
 
       function update(dt, t) {
         if (!target) pickWanderTarget();
@@ -2971,6 +3132,22 @@
           drawComet();
         }
         requestAnimationFrame(frame);
+      }
+
+      function loadBestScore() {
+        try {
+          return Number(localStorage.getItem(BEST_KEY)) || 0;
+        } catch {
+          return 0;
+        }
+      }
+
+      function saveBestScore(bestScore) {
+        try {
+          localStorage.setItem(BEST_KEY, String(bestScore));
+        } catch {
+          console.error("localStorage is disabled")
+        }
       }
 
       new IntersectionObserver(([entry]) => {
