@@ -2808,7 +2808,7 @@
         game.newBest = score > game.best;
         if (game.newBest) {
           game.best = score;
-          saveBest(score);
+          saveBestScore(score);
         }
       }
 
@@ -3017,7 +3017,7 @@
           comet.trail.pop();
         }
 
-        /*Reallocate background starts on the left side so we don't have to allocate new ones*/
+        /*Reallocate background stars on the left side so we don't have to allocate new ones*/
         for (const s of stars) {
           s.x -= game.speed * dt * (s.gold ? 0.35 : 0.18);
           if (s.x < -10) {
@@ -3091,6 +3091,46 @@
 
           ctx.restore();
         }
+      }
+
+      /*We are using same font and same color as the original hint*/
+      function drawHud() {
+        ctx.save();
+        ctx.font = "11px 'JetBrains Mono', monospace";
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = 'rgba(253, 230, 138, 0.85)';
+        ctx.fillText(`${Math.floor(game.distance)} ly`, W - 16, 12);
+        ctx.fillStyle = 'rgba(212, 175, 55, 0.45)';
+        ctx.fillText(`best ${game.best} ly`, W - 16, 28);
+
+        /*HUD tip*/
+        if (game.mode === 'playing' && game.time < 3.5) {
+          const a = Math.min(1, 3.5 - game.time) * 0.55;
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillStyle = `rgba(212, 175, 55, ${a})`;
+          ctx.fillText('click above or below the comet or press esc to exit', W / 2, H - 12);
+        }
+
+        /*Game over overlay*/
+        if (game.mode === 'over') {
+          ctx.fillStyle = 'rgba(5, 5, 5, 0.55)';
+          ctx.fillRect(0, 0, W, H);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = "13px 'JetBrains Mono', monospace";
+          ctx.fillStyle = 'rgba(253, 230, 138, 0.95)';
+
+          /*Print new best if new best score was reach, else just print regullar game over text*/
+          ctx.fillText(game.newBest ? 'new best! ✦' : 'bonk.', W / 2, H / 2 - 12);
+          ctx.font = "11px 'JetBrains Mono', monospace";
+          ctx.fillStyle = 'rgba(212, 175, 55, 0.6)';
+          ctx.fillText('click to retry · esc to exit', W / 2, H / 2 + 10);
+        }
+
+        ctx.restore();
       }
 
       function drawStars(t) {
@@ -3295,6 +3335,10 @@
           drawSparks();
           drawTail(t);
           drawComet();
+
+          if (game.mode !== 'idle') {
+            drawHud();
+          }
         }
         requestAnimationFrame(frame);
       }
