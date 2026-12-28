@@ -323,7 +323,7 @@
       right: 20px;
       bottom: 12px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
+      font-size: 13.5px;
       letter-spacing: 0.08em;
       color: rgba(212, 175, 55, 0);
       pointer-events: none;
@@ -332,7 +332,7 @@
     }
 
     .comet-sky.is-visible .comet-hint {
-      color: rgba(212, 175, 55, 0.45);
+      color: rgba(212, 175, 55, 0.7);
     }
 
     /*Hide any HUD while playing*/
@@ -356,7 +356,7 @@
       gap: 8px;
       padding: 5px 12px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 14px;
       letter-spacing: 0.08em;
       color: rgba(253, 230, 138, 0.85);
       background: rgba(212, 175, 55, 0.06);
@@ -3096,12 +3096,12 @@
       /*We are using same font and same color as the original hint*/
       function drawHud() {
         ctx.save();
-        ctx.font = "11px 'JetBrains Mono', monospace";
+        ctx.font = "14px 'JetBrains Mono', monospace";
         ctx.textAlign = 'right';
         ctx.textBaseline = 'top';
         ctx.fillStyle = 'rgba(253, 230, 138, 0.85)';
         ctx.fillText(`${Math.floor(game.distance)} light years`, W - 16, 12);
-        ctx.fillStyle = 'rgba(212, 175, 55, 0.45)';
+        ctx.fillStyle = 'rgba(212, 175, 55, 0.7)';
         ctx.fillText(`best ${game.best} light years`, W - 16, 28);
 
         /*HUD tip*/
