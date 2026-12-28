@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="en" class="dark scroll-smooth">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Emmanuel Corpus — Software Engineer | Backend, Cloud &amp; Agentic AI</title>
-  <meta name="description" content="Portfolio of Emmanuel Corpus, Backend Software Engineer with 10+ years of experience in Java Spring Boot, C/C++, Python, Kubernetes, and Agentic AI development at Amdocs and HP Inc." />
+  <meta name="description"
+    content="Portfolio of Emmanuel Corpus, Backend Software Engineer with 10+ years of experience in Java Spring Boot, C/C++, Python, Kubernetes, and Agentic AI development at Amdocs and HP Inc." />
 
   <!-- Google Fonts: Inter (UI) & JetBrains Mono (Engineering / Metrics) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
 
   <!-- Tailwind CSS v3 via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -111,7 +115,9 @@
     }
 
     @media (min-width: 1280px) {
-      .section-toc { display: block; }
+      .section-toc {
+        display: block;
+      }
     }
 
     .section-toc ul {
@@ -148,7 +154,9 @@
       transition: width 450ms cubic-bezier(0.2, 0, 0, 1), height 300ms cubic-bezier(0.2, 0, 0, 1);
     }
 
-    .toc-item.is-minor .toc-tick { width: 7px; }
+    .toc-item.is-minor .toc-tick {
+      width: 7px;
+    }
 
     .toc-label {
       font-size: 12.5px;
@@ -162,7 +170,9 @@
       transition: opacity 350ms cubic-bezier(0.2, 0, 0, 1), transform 350ms cubic-bezier(0.2, 0, 0, 1);
     }
 
-    .toc-item.is-minor .toc-label { font-size: 11.5px; }
+    .toc-item.is-minor .toc-label {
+      font-size: 11.5px;
+    }
 
     .toc-item:hover,
     .toc-item:focus-visible,
@@ -176,7 +186,9 @@
       height: 1.5px;
     }
 
-    .toc-item.is-minor.is-active .toc-tick { width: 18px; }
+    .toc-item.is-minor.is-active .toc-tick {
+      width: 18px;
+    }
 
     /* Hovering the rail reveals every label */
     .section-toc:hover .toc-label,
@@ -186,7 +198,9 @@
       pointer-events: auto;
     }
 
-    .section-toc:hover .toc-item.is-active .toc-label { opacity: 1; }
+    .section-toc:hover .toc-item.is-active .toc-label {
+      opacity: 1;
+    }
 
     /* Wide screens have room beside the content: keep the active label visible */
     @media (min-width: 1536px) {
@@ -278,7 +292,9 @@
     }
 
     @media (max-width: 640px) {
-      .comet-sky { height: 150px; }
+      .comet-sky {
+        height: 150px;
+      }
     }
 
     .comet-sky canvas {
@@ -313,6 +329,7 @@
       border-color: #262626;
       transition: color 320ms cubic-bezier(0.2, 0, 0, 1), border-color 320ms cubic-bezier(0.2, 0, 0, 1);
     }
+
     .btn-gold:hover .company-logo-strip svg,
     .btn-gold:hover .company-logo-strip span {
       color: #D4AF37;
@@ -355,18 +372,18 @@
     .marquee-mask {
       /* Thin, eased edge fade (~44px) instead of a heavy 10% band */
       --marquee-fade: linear-gradient(to right,
-        rgba(0, 0, 0, 0) 0px,
-        rgba(0, 0, 0, 0.18) 8px,
-        rgba(0, 0, 0, 0.45) 16px,
-        rgba(0, 0, 0, 0.72) 25px,
-        rgba(0, 0, 0, 0.92) 35px,
-        #000 44px,
-        #000 calc(100% - 44px),
-        rgba(0, 0, 0, 0.92) calc(100% - 35px),
-        rgba(0, 0, 0, 0.72) calc(100% - 25px),
-        rgba(0, 0, 0, 0.45) calc(100% - 16px),
-        rgba(0, 0, 0, 0.18) calc(100% - 8px),
-        rgba(0, 0, 0, 0) 100%);
+          rgba(0, 0, 0, 0) 0px,
+          rgba(0, 0, 0, 0.18) 8px,
+          rgba(0, 0, 0, 0.45) 16px,
+          rgba(0, 0, 0, 0.72) 25px,
+          rgba(0, 0, 0, 0.92) 35px,
+          #000 44px,
+          #000 calc(100% - 44px),
+          rgba(0, 0, 0, 0.92) calc(100% - 35px),
+          rgba(0, 0, 0, 0.72) calc(100% - 25px),
+          rgba(0, 0, 0, 0.45) calc(100% - 16px),
+          rgba(0, 0, 0, 0.18) calc(100% - 8px),
+          rgba(0, 0, 0, 0) 100%);
       mask-image: var(--marquee-fade);
       -webkit-mask-image: var(--marquee-fade);
     }
@@ -474,13 +491,16 @@
     ::-webkit-scrollbar {
       width: 6px;
     }
+
     ::-webkit-scrollbar-track {
       background: #000000;
     }
+
     ::-webkit-scrollbar-thumb {
       background: #222222;
       border-radius: 3px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
       background: #D4AF37;
     }
@@ -494,16 +514,19 @@
   <!-- ===================================================================== -->
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
     <!-- GitHub: octocat silhouette inside a ring -->
-    <symbol id="icon-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="icon-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+      stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="10.2" />
       <g transform="translate(12 12.3) scale(0.56) translate(-11.5 -12)">
-        <path vector-effect="non-scaling-stroke" d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+        <path vector-effect="non-scaling-stroke"
+          d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
         <path vector-effect="non-scaling-stroke" d="M9 18c-4.51 2-5-2-7-2" />
       </g>
     </symbol>
 
     <!-- LinkedIn: rounded "in" monogram inside a ring -->
-    <symbol id="icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+      stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="10.2" />
       <circle cx="8.1" cy="8" r="0.55" fill="currentColor" />
       <path d="M8.1 11v5.2" />
@@ -512,7 +535,8 @@
     </symbol>
 
     <!-- Credly: open "C" with a verified check inside a ring -->
-    <symbol id="icon-credly" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="icon-credly" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+      stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="10.2" />
       <path d="M15.54 8.46A5 5 0 1 0 15.54 15.54" />
       <path d="M10 12l1.4 1.4 2.6-2.7" />
@@ -524,15 +548,24 @@
   <!-- ===================================================================== -->
   <nav id="sectionToc" class="section-toc" aria-label="Page sections">
     <ul>
-      <li><a href="#hero" class="toc-item" data-toc-target="hero"><span class="toc-tick"></span><span class="toc-label">Introduction</span></a></li>
-      <li><a href="#stack" class="toc-item" data-toc-target="stack"><span class="toc-tick"></span><span class="toc-label">Technical Stack</span></a></li>
-      <li><a href="#projects" class="toc-item" data-toc-target="projects"><span class="toc-tick"></span><span class="toc-label">Projects</span></a></li>
-      <li><a href="#oss" class="toc-item is-minor" data-toc-target="oss"><span class="toc-tick"></span><span class="toc-label">Open Source</span></a></li>
-      <li><a href="#featured" class="toc-item is-minor" data-toc-target="featured"><span class="toc-tick"></span><span class="toc-label">Featured Projects</span></a></li>
-      <li><a href="#trajectory" class="toc-item" data-toc-target="trajectory"><span class="toc-tick"></span><span class="toc-label">Trajectory</span></a></li>
-      <li><button type="button" class="toc-item is-minor" data-toc-tab="experience"><span class="toc-tick"></span><span class="toc-label">Work Experience</span></button></li>
-      <li><button type="button" class="toc-item is-minor" data-toc-tab="education"><span class="toc-tick"></span><span class="toc-label">Education</span></button></li>
-      <li><a href="#profile" class="toc-item" data-toc-target="profile"><span class="toc-tick"></span><span class="toc-label">Profile &amp; Interests</span></a></li>
+      <li><a href="#hero" class="toc-item" data-toc-target="hero"><span class="toc-tick"></span><span
+            class="toc-label">Introduction</span></a></li>
+      <li><a href="#stack" class="toc-item" data-toc-target="stack"><span class="toc-tick"></span><span
+            class="toc-label">Technical Stack</span></a></li>
+      <li><a href="#projects" class="toc-item" data-toc-target="projects"><span class="toc-tick"></span><span
+            class="toc-label">Projects</span></a></li>
+      <li><a href="#oss" class="toc-item is-minor" data-toc-target="oss"><span class="toc-tick"></span><span
+            class="toc-label">Open Source</span></a></li>
+      <li><a href="#featured" class="toc-item is-minor" data-toc-target="featured"><span class="toc-tick"></span><span
+            class="toc-label">Featured Projects</span></a></li>
+      <li><a href="#trajectory" class="toc-item" data-toc-target="trajectory"><span class="toc-tick"></span><span
+            class="toc-label">Trajectory</span></a></li>
+      <li><button type="button" class="toc-item is-minor" data-toc-tab="experience"><span class="toc-tick"></span><span
+            class="toc-label">Work Experience</span></button></li>
+      <li><button type="button" class="toc-item is-minor" data-toc-tab="education"><span class="toc-tick"></span><span
+            class="toc-label">Education</span></button></li>
+      <li><a href="#profile" class="toc-item" data-toc-target="profile"><span class="toc-tick"></span><span
+            class="toc-label">Profile &amp; Interests</span></a></li>
     </ul>
   </nav>
 
@@ -550,35 +583,45 @@
   <header class="fixed top-0 inset-x-0 z-50 border-b border-cursor-border/80 bg-black/75 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
       <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15 group-hover:bg-gold-400 group-hover:ring-gold-400/20 transition-all duration-300"></span>
-        <span class="font-mono text-sm tracking-tight text-neutral-200 font-medium group-hover:text-gold-300 transition-colors">
+        <span
+          class="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15 group-hover:bg-gold-400 group-hover:ring-gold-400/20 transition-all duration-300"></span>
+        <span
+          class="font-mono text-sm tracking-tight text-neutral-200 font-medium group-hover:text-gold-300 transition-colors">
           emmanuel.corpus<span class="text-neutral-600">()</span>
         </span>
       </a>
 
       <nav class="hidden md:flex items-center gap-1">
-        <a href="#stack" class="btn-gold px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-400 border border-transparent">
+        <a href="#stack"
+          class="btn-gold px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-400 border border-transparent">
           Tech Stack
         </a>
-        <a href="#projects" class="btn-gold px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-400 border border-transparent">
+        <a href="#projects"
+          class="btn-gold px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-400 border border-transparent">
           Projects
         </a>
-        <button type="button" onclick="navigateToTrajectory('experience')" class="btn-gold px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-400 border border-transparent">
+        <button type="button" onclick="navigateToTrajectory('experience')"
+          class="btn-gold px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-400 border border-transparent">
           Experience
         </button>
-        <button type="button" onclick="navigateToTrajectory('education')" class="btn-gold px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-400 border border-transparent">
+        <button type="button" onclick="navigateToTrajectory('education')"
+          class="btn-gold px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-400 border border-transparent">
           Education
         </button>
-        <a href="#profile" class="btn-gold px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-400 border border-transparent">
+        <a href="#profile"
+          class="btn-gold px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-400 border border-transparent">
           Profile
         </a>
-        <a href="mailto:corpus_e@outlook.com?subject=Software%20Engineering%20Inquiry%20%E2%80%94%20Emmanuel%20Corpus" onclick="openMailWindow(event)" class="btn-gold ml-2 px-4 py-1.5 rounded-lg text-xs font-medium text-neutral-200 border border-cursor-borderLight bg-cursor-surface">
+        <a href="mailto:corpus_e@outlook.com?subject=Software%20Engineering%20Inquiry%20%E2%80%94%20Emmanuel%20Corpus"
+          onclick="openMailWindow(event)"
+          class="btn-gold ml-2 px-4 py-1.5 rounded-lg text-xs font-medium text-neutral-200 border border-cursor-borderLight bg-cursor-surface">
           Contact
         </a>
       </nav>
 
       <!-- Mobile menu button -->
-      <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden btn-gold p-2 rounded-lg border border-cursor-border text-neutral-300">
+      <button id="mobileMenuBtn" aria-label="Toggle Menu"
+        class="md:hidden btn-gold p-2 rounded-lg border border-cursor-border text-neutral-300">
         <i data-lucide="menu" class="w-4 h-4"></i>
       </button>
     </div>
@@ -586,11 +629,18 @@
     <!-- Mobile Navigation Drawer -->
     <div id="mobileMenu" class="hidden md:hidden border-b border-cursor-border bg-black/95 px-6 py-4 space-y-2">
       <a href="#stack" class="mobile-nav-link block py-2 text-sm text-neutral-300 hover:text-gold-300">Tech Stack</a>
-      <a href="#projects" class="mobile-nav-link block py-2 text-sm text-neutral-300 hover:text-gold-300">Featured Projects</a>
-      <button type="button" onclick="navigateToTrajectory('experience')" class="mobile-nav-link block w-full text-left py-2 text-sm text-neutral-300 hover:text-gold-300">Work Experience</button>
-      <button type="button" onclick="navigateToTrajectory('education')" class="mobile-nav-link block w-full text-left py-2 text-sm text-neutral-300 hover:text-gold-300">Education History</button>
-      <a href="#profile" class="mobile-nav-link block py-2 text-sm text-neutral-300 hover:text-gold-300">Profile &amp; Interests</a>
-      <a href="mailto:corpus_e@outlook.com?subject=Software%20Engineering%20Inquiry%20%E2%80%94%20Emmanuel%20Corpus" onclick="openMailWindow(event)" class="mobile-nav-link block py-2 text-sm text-gold-400 font-medium">Contact</a>
+      <a href="#projects" class="mobile-nav-link block py-2 text-sm text-neutral-300 hover:text-gold-300">Featured
+        Projects</a>
+      <button type="button" onclick="navigateToTrajectory('experience')"
+        class="mobile-nav-link block w-full text-left py-2 text-sm text-neutral-300 hover:text-gold-300">Work
+        Experience</button>
+      <button type="button" onclick="navigateToTrajectory('education')"
+        class="mobile-nav-link block w-full text-left py-2 text-sm text-neutral-300 hover:text-gold-300">Education
+        History</button>
+      <a href="#profile" class="mobile-nav-link block py-2 text-sm text-neutral-300 hover:text-gold-300">Profile &amp;
+        Interests</a>
+      <a href="mailto:corpus_e@outlook.com?subject=Software%20Engineering%20Inquiry%20%E2%80%94%20Emmanuel%20Corpus"
+        onclick="openMailWindow(event)" class="mobile-nav-link block py-2 text-sm text-gold-400 font-medium">Contact</a>
     </div>
   </header>
 
@@ -606,7 +656,8 @@
       <div class="max-w-3xl space-y-7 md-reveal">
 
         <!-- Status Pill -->
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-cursor-borderLight bg-cursor-surface/90 backdrop-blur-md">
+        <div
+          class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-cursor-borderLight bg-cursor-surface/90 backdrop-blur-md">
           <span class="relative flex h-2 w-2">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-gold-500"></span>
@@ -630,32 +681,44 @@
 
         <!-- Impact Description (1-2 sentences focused on performance, architecture, and problem-solving) -->
         <p class="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl font-normal">
-          Hello! I am a Backend Software Engineer specialized in building applications in C/C++, Java Spring Boot microservices, DevOps OS provisioning and billing architectures.
+          Hello! I am a Backend Software Engineer specialized in building applications in C/C++, Java Spring Boot
+          microservices, DevOps OS provisioning and billing architectures.
         </p>
 
         <!-- Quick Action Buttons: Contact, GitHub, LinkedIn -->
         <div class="flex flex-wrap items-center gap-3.5 pt-1">
-          <a href="mailto:corpus_e@outlook.com?subject=Software%20Engineering%20Inquiry%20%E2%80%94%20Emmanuel%20Corpus" onclick="openMailWindow(event)" class="btn-gold-primary inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg text-sm font-medium">
+          <a href="mailto:corpus_e@outlook.com?subject=Software%20Engineering%20Inquiry%20%E2%80%94%20Emmanuel%20Corpus"
+            onclick="openMailWindow(event)"
+            class="btn-gold-primary inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg text-sm font-medium">
             <i data-lucide="mail" class="w-4 h-4"></i>
             <span>Contact Me</span>
             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
           </a>
 
           <!-- GitHub profile -->
-          <a href="https://github.com/corpus96" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg text-sm font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
-            <svg class="social-icon w-5 h-5" aria-hidden="true"><use href="#icon-github"></use></svg>
+          <a href="https://github.com/corpus96" target="_blank" rel="noopener noreferrer"
+            class="btn-gold inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg text-sm font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
+            <svg class="social-icon w-5 h-5" aria-hidden="true">
+              <use href="#icon-github"></use>
+            </svg>
             <span>GitHub</span>
           </a>
 
           <!-- LinkedIn profile -->
-          <a href="https://www.linkedin.com/in/corpusemmanuel" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg text-sm font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
-            <svg class="social-icon w-5 h-5" aria-hidden="true"><use href="#icon-linkedin"></use></svg>
+          <a href="https://www.linkedin.com/in/corpusemmanuel" target="_blank" rel="noopener noreferrer"
+            class="btn-gold inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg text-sm font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
+            <svg class="social-icon w-5 h-5" aria-hidden="true">
+              <use href="#icon-linkedin"></use>
+            </svg>
             <span>LinkedIn</span>
           </a>
 
           <!-- Credly badges -->
-          <a href="https://www.credly.com/users/emmanuel-corpus-avila" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg text-sm font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
-            <svg class="social-icon w-5 h-5" aria-hidden="true"><use href="#icon-credly"></use></svg>
+          <a href="https://www.credly.com/users/emmanuel-corpus-avila" target="_blank" rel="noopener noreferrer"
+            class="btn-gold inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg text-sm font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
+            <svg class="social-icon w-5 h-5" aria-hidden="true">
+              <use href="#icon-credly"></use>
+            </svg>
             <span>Credly</span>
           </a>
         </div>
@@ -671,17 +734,16 @@
 
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
             <!-- Button 1: Work History with Dark-Gray Company Logos (Amdocs & HP Inc.) -->
-            <button
-              type="button"
-              onclick="navigateToTrajectory('experience')"
-              class="btn-gold group flex items-center justify-between sm:justify-start gap-4 px-4 py-3 rounded-xl bg-cursor-surface/90 border border-cursor-borderLight text-left"
-            >
+            <button type="button" onclick="navigateToTrajectory('experience')"
+              class="btn-gold group flex items-center justify-between sm:justify-start gap-4 px-4 py-3 rounded-xl bg-cursor-surface/90 border border-cursor-borderLight text-left">
               <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-cursor-elevated border border-cursor-border flex items-center justify-center text-neutral-400 group-hover:text-gold-300 transition-colors">
+                <div
+                  class="w-8 h-8 rounded-lg bg-cursor-elevated border border-cursor-border flex items-center justify-center text-neutral-400 group-hover:text-gold-300 transition-colors">
                   <i data-lucide="briefcase" class="w-4 h-4"></i>
                 </div>
                 <div>
-                  <div class="text-xs font-semibold text-neutral-200 group-hover:text-gold-300 flex items-center gap-1.5">
+                  <div
+                    class="text-xs font-semibold text-neutral-200 group-hover:text-gold-300 flex items-center gap-1.5">
                     <span>Work History</span>
                     <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-70"></i>
                   </div>
@@ -690,28 +752,30 @@
               </div>
 
               <!-- Dark-gray monochrome company logos strip: Amdocs & HP Inc. -->
-              <div class="company-logo-strip flex items-center gap-2.5 pl-3 border-l border-cursor-border" title="Amdocs & HP Inc.">
+              <div class="company-logo-strip flex items-center gap-2.5 pl-3 border-l border-cursor-border"
+                title="Amdocs & HP Inc.">
                 <!-- Amdocs Monochrome Dark-Gray Wordmark/Badge -->
-                <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-[#111111] border text-[11px] font-mono font-semibold tracking-tight">
+                <span
+                  class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-[#111111] border text-[11px] font-mono font-semibold tracking-tight">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 2L2 19h4.5l2.2-4h6.6l2.2 4H22L12 2zm-1.5 9.5L12 8.2l1.5 3.3h-3z"/>
+                    <path d="M12 2L2 19h4.5l2.2-4h6.6l2.2 4H22L12 2zm-1.5 9.5L12 8.2l1.5 3.3h-3z" />
                   </svg>
                   amdocs
                 </span>
                 <!-- HP Inc. Monochrome Dark-Gray Logo -->
-                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#111111] border text-[11px] font-mono font-bold italic tracking-tighter" title="HP Inc.">
+                <span
+                  class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#111111] border text-[11px] font-mono font-bold italic tracking-tighter"
+                  title="HP Inc.">
                   hp
                 </span>
               </div>
             </button>
 
             <!-- Button 2: Education History (University of Guadalajara) -->
-            <button
-              type="button"
-              onclick="navigateToTrajectory('education')"
-              class="btn-gold group flex items-center justify-between sm:justify-start gap-3.5 px-4 py-3 rounded-xl bg-cursor-surface/90 border border-cursor-borderLight text-left"
-            >
-              <div class="w-8 h-8 rounded-lg bg-cursor-elevated border border-cursor-border flex items-center justify-center text-neutral-400 group-hover:text-gold-300 transition-colors">
+            <button type="button" onclick="navigateToTrajectory('education')"
+              class="btn-gold group flex items-center justify-between sm:justify-start gap-3.5 px-4 py-3 rounded-xl bg-cursor-surface/90 border border-cursor-borderLight text-left">
+              <div
+                class="w-8 h-8 rounded-lg bg-cursor-elevated border border-cursor-border flex items-center justify-center text-neutral-400 group-hover:text-gold-300 transition-colors">
                 <i data-lucide="graduation-cap" class="w-4 h-4"></i>
               </div>
               <div class="pr-1">
@@ -750,136 +814,216 @@
       <div id="stackMarquee" class="marquee-wrapper relative">
         <div id="stackScroller" class="marquee-scroller marquee-mask relative py-3">
 
-        <!-- Row Moving Left Slowly (Category Cards) -->
+          <!-- Row Moving Left Slowly (Category Cards) -->
           <div id="stackTrack" class="marquee-track">
-          <!-- Set A (Original) -->
-          <div class="flex items-stretch gap-5 pr-5">
-            <!-- Category 1: Programming Languages -->
-            <div class="cursor-card w-[340px] p-5 rounded-xl flex flex-col justify-between shrink-0">
-              <div class="flex items-center justify-between mb-4">
-                <span class="font-mono text-xs uppercase tracking-wider text-neutral-400">Programming Languages</span>
-                <i data-lucide="code-2" class="w-4 h-4 text-gold-500"></i>
+            <!-- Set A (Original) -->
+            <div class="flex items-stretch gap-5 pr-5">
+              <!-- Category 1: Programming Languages -->
+              <div class="cursor-card w-[340px] p-5 rounded-xl flex flex-col justify-between shrink-0">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-mono text-xs uppercase tracking-wider text-neutral-400">Programming Languages</span>
+                  <i data-lucide="code-2" class="w-4 h-4 text-gold-500"></i>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Java</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">C
+                    / C++</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Python</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">SQL</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Shell
+                    Scripting (Bash)</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">VBA</span>
+                </div>
               </div>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Java</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">C / C++</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Python</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">SQL</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Shell Scripting (Bash)</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">VBA</span>
+
+              <!-- Category 2: Databases & Messaging -->
+              <div class="cursor-card w-[340px] p-5 rounded-xl flex flex-col justify-between shrink-0">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-mono text-xs uppercase tracking-wider text-neutral-400">Databases &amp;
+                    Messaging</span>
+                  <i data-lucide="database" class="w-4 h-4 text-gold-500"></i>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Oracle
+                    DB</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Couchbase
+                    (NoSQL)</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Apache
+                    Kafka</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">RabbitMQ</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Relational
+                    &amp; NoSQL</span>
+                </div>
+              </div>
+
+              <!-- Category 3: Cloud, DevOps & Linux -->
+              <div class="cursor-card w-[340px] p-5 rounded-xl flex flex-col justify-between shrink-0">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-mono text-xs uppercase tracking-wider text-neutral-400">Cloud, DevOps &amp;
+                    OS</span>
+                  <i data-lucide="container" class="w-4 h-4 text-gold-500"></i>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">OpenShift
+                    (OCP)</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Kubernetes</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">AWS</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Jenkins
+                    &amp; GitLab CI/CD</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Linux
+                    Administration</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Git</span>
+                </div>
+              </div>
+
+              <!-- Category 4: Architecture & Agentic AI -->
+              <div class="cursor-card w-[360px] p-5 rounded-xl flex flex-col justify-between shrink-0">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-mono text-xs uppercase tracking-wider text-neutral-400">Architecture &amp; Agentic
+                    AI</span>
+                  <i data-lucide="sparkles" class="w-4 h-4 text-gold-500"></i>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Spring
+                    Boot Microservices</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">REST
+                    &amp; SOAP APIs</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Agentic
+                    AI (Cursor/Copilot)</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Model
+                    Context Protocol (MCP)</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">RAG
+                    &amp; Prompt Eng.</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Mockito</span>
+                </div>
               </div>
             </div>
 
-            <!-- Category 2: Databases & Messaging -->
-            <div class="cursor-card w-[340px] p-5 rounded-xl flex flex-col justify-between shrink-0">
-              <div class="flex items-center justify-between mb-4">
-                <span class="font-mono text-xs uppercase tracking-wider text-neutral-400">Databases &amp; Messaging</span>
-                <i data-lucide="database" class="w-4 h-4 text-gold-500"></i>
+            <!-- Set B (Cloned for seamless infinite horizontal loop) -->
+            <div class="flex items-stretch gap-5 pr-5" aria-hidden="true">
+              <div class="cursor-card w-[340px] p-5 rounded-xl flex flex-col justify-between shrink-0">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-mono text-xs uppercase tracking-wider text-neutral-400">Programming Languages</span>
+                  <i data-lucide="code-2" class="w-4 h-4 text-gold-500"></i>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Java</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">C
+                    / C++</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Python</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">SQL</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Shell
+                    Scripting (Bash)</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">VBA</span>
+                </div>
               </div>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Oracle DB</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Couchbase (NoSQL)</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Apache Kafka</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">RabbitMQ</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Relational &amp; NoSQL</span>
-              </div>
-            </div>
 
-            <!-- Category 3: Cloud, DevOps & Linux -->
-            <div class="cursor-card w-[340px] p-5 rounded-xl flex flex-col justify-between shrink-0">
-              <div class="flex items-center justify-between mb-4">
-                <span class="font-mono text-xs uppercase tracking-wider text-neutral-400">Cloud, DevOps &amp; OS</span>
-                <i data-lucide="container" class="w-4 h-4 text-gold-500"></i>
+              <div class="cursor-card w-[340px] p-5 rounded-xl flex flex-col justify-between shrink-0">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-mono text-xs uppercase tracking-wider text-neutral-400">Databases &amp;
+                    Messaging</span>
+                  <i data-lucide="database" class="w-4 h-4 text-gold-500"></i>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Oracle
+                    DB</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Couchbase
+                    (NoSQL)</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Apache
+                    Kafka</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">RabbitMQ</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Relational
+                    &amp; NoSQL</span>
+                </div>
               </div>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">OpenShift (OCP)</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Kubernetes</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">AWS</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Jenkins &amp; GitLab CI/CD</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Linux Administration</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Git</span>
-              </div>
-            </div>
 
-            <!-- Category 4: Architecture & Agentic AI -->
-            <div class="cursor-card w-[360px] p-5 rounded-xl flex flex-col justify-between shrink-0">
-              <div class="flex items-center justify-between mb-4">
-                <span class="font-mono text-xs uppercase tracking-wider text-neutral-400">Architecture &amp; Agentic AI</span>
-                <i data-lucide="sparkles" class="w-4 h-4 text-gold-500"></i>
+              <div class="cursor-card w-[340px] p-5 rounded-xl flex flex-col justify-between shrink-0">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-mono text-xs uppercase tracking-wider text-neutral-400">Cloud, DevOps &amp;
+                    OS</span>
+                  <i data-lucide="container" class="w-4 h-4 text-gold-500"></i>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">OpenShift
+                    (OCP)</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Kubernetes</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">AWS</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Jenkins
+                    &amp; GitLab CI/CD</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Linux
+                    Administration</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Git</span>
+                </div>
               </div>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Spring Boot Microservices</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">REST &amp; SOAP APIs</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Agentic AI (Cursor/Copilot)</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Model Context Protocol (MCP)</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">RAG &amp; Prompt Eng.</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Mockito</span>
+
+              <div class="cursor-card w-[360px] p-5 rounded-xl flex flex-col justify-between shrink-0">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-mono text-xs uppercase tracking-wider text-neutral-400">Architecture &amp; Agentic
+                    AI</span>
+                  <i data-lucide="sparkles" class="w-4 h-4 text-gold-500"></i>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Spring
+                    Boot Microservices</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">REST
+                    &amp; SOAP APIs</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Agentic
+                    AI (Cursor/Copilot)</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Model
+                    Context Protocol (MCP)</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">RAG
+                    &amp; Prompt Eng.</span>
+                  <span
+                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Mockito</span>
+                </div>
               </div>
             </div>
           </div>
-
-          <!-- Set B (Cloned for seamless infinite horizontal loop) -->
-          <div class="flex items-stretch gap-5 pr-5" aria-hidden="true">
-            <div class="cursor-card w-[340px] p-5 rounded-xl flex flex-col justify-between shrink-0">
-              <div class="flex items-center justify-between mb-4">
-                <span class="font-mono text-xs uppercase tracking-wider text-neutral-400">Programming Languages</span>
-                <i data-lucide="code-2" class="w-4 h-4 text-gold-500"></i>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Java</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">C / C++</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Python</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">SQL</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Shell Scripting (Bash)</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">VBA</span>
-              </div>
-            </div>
-
-            <div class="cursor-card w-[340px] p-5 rounded-xl flex flex-col justify-between shrink-0">
-              <div class="flex items-center justify-between mb-4">
-                <span class="font-mono text-xs uppercase tracking-wider text-neutral-400">Databases &amp; Messaging</span>
-                <i data-lucide="database" class="w-4 h-4 text-gold-500"></i>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Oracle DB</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Couchbase (NoSQL)</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Apache Kafka</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">RabbitMQ</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Relational &amp; NoSQL</span>
-              </div>
-            </div>
-
-            <div class="cursor-card w-[340px] p-5 rounded-xl flex flex-col justify-between shrink-0">
-              <div class="flex items-center justify-between mb-4">
-                <span class="font-mono text-xs uppercase tracking-wider text-neutral-400">Cloud, DevOps &amp; OS</span>
-                <i data-lucide="container" class="w-4 h-4 text-gold-500"></i>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">OpenShift (OCP)</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Kubernetes</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">AWS</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Jenkins &amp; GitLab CI/CD</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Linux Administration</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Git</span>
-              </div>
-            </div>
-
-            <div class="cursor-card w-[360px] p-5 rounded-xl flex flex-col justify-between shrink-0">
-              <div class="flex items-center justify-between mb-4">
-                <span class="font-mono text-xs uppercase tracking-wider text-neutral-400">Architecture &amp; Agentic AI</span>
-                <i data-lucide="sparkles" class="w-4 h-4 text-gold-500"></i>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Spring Boot Microservices</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">REST &amp; SOAP APIs</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Agentic AI (Cursor/Copilot)</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Model Context Protocol (MCP)</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">RAG &amp; Prompt Eng.</span>
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-200">Mockito</span>
-              </div>
-            </div>
-          </div>
-        </div>
 
         </div>
 
@@ -912,10 +1056,12 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div class="lg:col-span-7 space-y-4">
             <div class="flex flex-wrap items-center gap-2.5">
-              <span class="font-mono text-xs text-gold-400 px-2.5 py-1 rounded-md bg-gold-500/10 border border-gold-500/20">
+              <span
+                class="font-mono text-xs text-gold-400 px-2.5 py-1 rounded-md bg-gold-500/10 border border-gold-500/20">
                 Open Source Code Contributions
               </span>
-              <span class="font-mono text-xs text-neutral-400 px-2.5 py-1 rounded-md bg-cursor-elevated border border-cursor-border">
+              <span
+                class="font-mono text-xs text-neutral-400 px-2.5 py-1 rounded-md bg-cursor-elevated border border-cursor-border">
                 Mozilla · Firefox
               </span>
             </div>
@@ -925,26 +1071,44 @@
             </h3>
 
             <ul class="space-y-2 list-disc list-inside text-sm text-neutral-400 leading-relaxed">
-              <li><span class="font-mono text-[11px] uppercase tracking-wider text-gold-400">Problem Description:</span> <span class="text-neutral-200 font-mono">FrameSource::GetFrame</span> hardcoded a global image size, causing test frames to report the wrong display size.</li>
-              <li><span class="font-mono text-[11px] uppercase tracking-wider text-gold-400">Code Change Solution:</span> Updated <span class="text-neutral-200 font-mono">TestMediaDataEncoder.cpp</span> to pass the <span class="text-neutral-200 font-mono">FrameSource</span>'s own initialized <span class="text-neutral-200 font-mono">mSize</span>.</li>
-              <li><span class="font-mono text-[11px] uppercase tracking-wider text-gold-400">Verified &amp; Tested:</span> Validated with the <span class="text-neutral-200 font-mono">MediaDataEncoder</span> gtest suite, approved by Mozilla's media team, and shipped in Firefox 159.</li>
+              <li><span class="font-mono text-[11px] uppercase tracking-wider text-gold-400">Problem Description:</span>
+                <span class="text-neutral-200 font-mono">FrameSource::GetFrame</span> hardcoded a global image size,
+                causing test frames to report the wrong display size.
+              </li>
+              <li><span class="font-mono text-[11px] uppercase tracking-wider text-gold-400">Code Change
+                  Solution:</span> Updated <span class="text-neutral-200 font-mono">TestMediaDataEncoder.cpp</span> to
+                pass the <span class="text-neutral-200 font-mono">FrameSource</span>'s own initialized <span
+                  class="text-neutral-200 font-mono">mSize</span>.</li>
+              <li><span class="font-mono text-[11px] uppercase tracking-wider text-gold-400">Verified &amp;
+                  Tested:</span> Validated with the <span class="text-neutral-200 font-mono">MediaDataEncoder</span>
+                gtest suite, approved by Mozilla's media team, and shipped in Firefox 159.</li>
             </ul>
 
             <div class="flex flex-wrap gap-1.5 pt-1">
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Open Source</span>
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Firefox</span>
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">C++</span>
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Audio/Video</span>
+              <span
+                class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Open
+                Source</span>
+              <span
+                class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Firefox</span>
+              <span
+                class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">C++</span>
+              <span
+                class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Audio/Video</span>
             </div>
 
             <div class="pt-3 border-t border-cursor-border flex flex-wrap items-center gap-3">
-              <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2070325" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
+              <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2070325" target="_blank" rel="noopener noreferrer"
+                class="btn-gold inline-flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
                 <i data-lucide="bug" class="w-3.5 h-3.5"></i>
                 <span>View Contribution</span>
                 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-80"></i>
               </a>
-              <a href="https://github.com/mozilla-firefox/firefox/commit/33f0b2b5d2ef" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
-                <svg class="social-icon w-4 h-4" aria-hidden="true"><use href="#icon-github"></use></svg>
+              <a href="https://github.com/mozilla-firefox/firefox/commit/33f0b2b5d2ef" target="_blank"
+                rel="noopener noreferrer"
+                class="btn-gold inline-flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
+                <svg class="social-icon w-4 h-4" aria-hidden="true">
+                  <use href="#icon-github"></use>
+                </svg>
                 <span>View in GitHub</span>
                 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-80"></i>
               </a>
@@ -953,14 +1117,13 @@
 
           <!-- Contribution Screenshot (Bugzilla) -->
           <div class="lg:col-span-5">
-            <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2070325" target="_blank" rel="noopener noreferrer" class="block aspect-video w-full rounded-xl bg-cursor-elevated/70 border border-cursor-borderLight overflow-hidden relative group" aria-label="Open Bug 2070325 on Bugzilla">
-              <img
-                id="firefoxContributionImg"
-                src="assets/firefox-bug-2070325.png"
+            <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2070325" target="_blank" rel="noopener noreferrer"
+              class="block aspect-video w-full rounded-xl bg-cursor-elevated/70 border border-cursor-borderLight overflow-hidden relative group"
+              aria-label="Open Bug 2070325 on Bugzilla">
+              <img id="firefoxContributionImg" src="assets/firefox-bug-2070325.png"
                 alt="Bugzilla page for Bug 2070325: Use FrameSource's own size in TestMediaDataEncoder GetFrame, status Closed, fixed in Firefox 159"
                 loading="lazy"
-                class="w-full h-full object-cover object-top transition-transform duration-500 ease-md-standard group-hover:scale-[1.03]"
-              />
+                class="w-full h-full object-cover object-top transition-transform duration-500 ease-md-standard group-hover:scale-[1.03]" />
             </a>
           </div>
         </div>
@@ -974,7 +1137,8 @@
         <article class="cursor-card rounded-2xl p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
-              <span class="font-mono text-xs text-gold-400 px-2.5 py-1 rounded-md bg-gold-500/10 border border-gold-500/20">
+              <span
+                class="font-mono text-xs text-gold-400 px-2.5 py-1 rounded-md bg-gold-500/10 border border-gold-500/20">
                 2026 · -62% Video Duration
               </span>
               <i data-lucide="video" class="w-5 h-5 text-neutral-500"></i>
@@ -985,25 +1149,38 @@
             </h3>
 
             <p class="text-sm text-neutral-400 leading-relaxed">
-              Engineered an automated audio/video processing pipeline in <span class="text-neutral-200">Python</span> that condenses long-form meeting recordings into key highlight reels by programmatically detecting and stripping dead air, silence, and off-topic segments. Generates synchronized transcripts while compressing <span class="text-neutral-200 font-mono">2-hour recordings down to 45-minute</span> actionable summaries.
+              Engineered an automated audio/video processing pipeline in <span class="text-neutral-200">Python</span>
+              that condenses long-form meeting recordings into key highlight reels by programmatically detecting and
+              stripping dead air, silence, and off-topic segments. Generates synchronized transcripts while compressing
+              <span class="text-neutral-200 font-mono">2-hour recordings down to 45-minute</span> actionable summaries.
             </p>
           </div>
 
           <div class="space-y-5 pt-2">
             <div class="flex flex-wrap gap-1.5">
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Python</span>
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Media Processing</span>
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Auto-Transcription</span>
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">NLP / Audio Segmentation</span>
+              <span
+                class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Python</span>
+              <span
+                class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Media
+                Processing</span>
+              <span
+                class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Auto-Transcription</span>
+              <span
+                class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">NLP
+                / Audio Segmentation</span>
             </div>
 
             <!-- REPLACE: Add your exact SmartMinutes repository and demo URLs -->
             <div class="flex items-center gap-3 pt-3 border-t border-cursor-border">
-              <a href="https://github.com/corpus96" target="_blank" rel="noopener noreferrer" class="btn-gold flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
-                <svg class="social-icon w-4 h-4" aria-hidden="true"><use href="#icon-github"></use></svg>
+              <a href="https://github.com/corpus96" target="_blank" rel="noopener noreferrer"
+                class="btn-gold flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
+                <svg class="social-icon w-4 h-4" aria-hidden="true">
+                  <use href="#icon-github"></use>
+                </svg>
                 <span>View Repository</span>
               </a>
-              <a href="https://github.com/corpus96" target="_blank" rel="noopener noreferrer" class="btn-gold flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
+              <a href="https://github.com/corpus96" target="_blank" rel="noopener noreferrer"
+                class="btn-gold flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
                 <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
                 <span>Documentation</span>
               </a>
@@ -1017,7 +1194,8 @@
         <article class="cursor-card rounded-2xl p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
-              <span class="font-mono text-xs text-gold-400 px-2.5 py-1 rounded-md bg-gold-500/10 border border-gold-500/20">
+              <span
+                class="font-mono text-xs text-gold-400 px-2.5 py-1 rounded-md bg-gold-500/10 border border-gold-500/20">
                 2017 · Automated Color Quantization
               </span>
               <i data-lucide="palette" class="w-5 h-5 text-neutral-500"></i>
@@ -1028,25 +1206,39 @@
             </h3>
 
             <p class="text-sm text-neutral-400 leading-relaxed">
-              Built an autonomous <span class="text-neutral-200">Python</span> bot for Twitter/X that extracts frames from music videos, performs color clustering to generate exact <span class="text-neutral-200">HEX color palettes</span>, and maps RGB vectors against a color-space dictionary to label each swatch with its precise pigment name (e.g., <span class="italic text-neutral-300">Alizarin, Phthalo Blue</span>).
+              Built an autonomous <span class="text-neutral-200">Python</span> bot for Twitter/X that extracts frames
+              from music videos, performs color clustering to generate exact <span class="text-neutral-200">HEX color
+                palettes</span>, and maps RGB vectors against a color-space dictionary to label each swatch with its
+              precise pigment name (e.g., <span class="italic text-neutral-300">Alizarin, Phthalo Blue</span>).
             </p>
           </div>
 
           <div class="space-y-5 pt-2">
             <div class="flex flex-wrap gap-1.5">
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Python</span>
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Image Processing</span>
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Color Space Matching</span>
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">REST API Bot</span>
+              <span
+                class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Python</span>
+              <span
+                class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Image
+                Processing</span>
+              <span
+                class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Color
+                Space Matching</span>
+              <span
+                class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">REST
+                API Bot</span>
             </div>
 
             <!-- REPLACE: Add your exact Remordicion repository and demo URLs -->
             <div class="flex items-center gap-3 pt-3 border-t border-cursor-border">
-              <a href="https://github.com/corpus96" target="_blank" rel="noopener noreferrer" class="btn-gold flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
-                <svg class="social-icon w-4 h-4" aria-hidden="true"><use href="#icon-github"></use></svg>
+              <a href="https://github.com/corpus96" target="_blank" rel="noopener noreferrer"
+                class="btn-gold flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
+                <svg class="social-icon w-4 h-4" aria-hidden="true">
+                  <use href="#icon-github"></use>
+                </svg>
                 <span>View Repository</span>
               </a>
-              <a href="https://github.com/corpus96" target="_blank" rel="noopener noreferrer" class="btn-gold flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
+              <a href="https://github.com/corpus96" target="_blank" rel="noopener noreferrer"
+                class="btn-gold flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                 <span>Live Demo</span>
               </a>
@@ -1060,7 +1252,8 @@
         <article class="cursor-card rounded-2xl p-6 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
-              <span class="font-mono text-xs text-gold-400 px-2.5 py-1 rounded-md bg-gold-500/10 border border-gold-500/20">
+              <span
+                class="font-mono text-xs text-gold-400 px-2.5 py-1 rounded-md bg-gold-500/10 border border-gold-500/20">
                 -80% Manual Work · $15–20M/Qtr
               </span>
               <i data-lucide="file-spreadsheet" class="w-5 h-5 text-neutral-500"></i>
@@ -1071,24 +1264,37 @@
             </h3>
 
             <p class="text-sm text-neutral-400 leading-relaxed">
-              Authored a reusable <span class="text-neutral-200">Python</span> library that parses unstructured financial PDF reports into structured Excel schemas—adopted across external enterprise teams to process hundreds of monthly reports (<span class="text-neutral-200 font-mono">$15–20M quarterly revenue</span>). Paired with Linux Bash tools automating Kubernetes pod-log and ConfigMap diagnostics.
+              Authored a reusable <span class="text-neutral-200">Python</span> library that parses unstructured
+              financial PDF reports into structured Excel schemas—adopted across external enterprise teams to process
+              hundreds of monthly reports (<span class="text-neutral-200 font-mono">$15–20M quarterly revenue</span>).
+              Paired with Linux Bash tools automating Kubernetes pod-log and ConfigMap diagnostics.
             </p>
           </div>
 
           <div class="space-y-5 pt-2">
             <div class="flex flex-wrap gap-1.5">
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Python</span>
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Linux Shell</span>
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Kubernetes CLI</span>
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Data Pipelines</span>
+              <span
+                class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Python</span>
+              <span
+                class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Linux
+                Shell</span>
+              <span
+                class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Kubernetes
+                CLI</span>
+              <span
+                class="px-2 py-0.5 text-[11px] font-mono rounded bg-cursor-elevated text-neutral-300 border border-cursor-border">Data
+                Pipelines</span>
             </div>
 
             <div class="flex items-center gap-3 pt-3 border-t border-cursor-border">
-              <button type="button" onclick="navigateToTrajectory('experience')" class="btn-gold flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
+              <button type="button" onclick="navigateToTrajectory('experience')"
+                class="btn-gold flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
                 <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
                 <span>Case Study in Exp</span>
               </button>
-              <a href="mailto:corpus_e@outlook.com?subject=Architecture%20Inquiry%20%E2%80%94%20Emmanuel%20Corpus" onclick="openMailWindow(event)" class="btn-gold flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
+              <a href="mailto:corpus_e@outlook.com?subject=Architecture%20Inquiry%20%E2%80%94%20Emmanuel%20Corpus"
+                onclick="openMailWindow(event)"
+                class="btn-gold flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
                 <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
                 <span>Architecture Info</span>
               </a>
@@ -1115,21 +1321,13 @@
 
         <!-- Interactive Tab Switcher (Work Experience vs Education History) -->
         <div class="inline-flex p-1 rounded-xl bg-cursor-surface border border-cursor-borderLight self-start">
-          <button
-            type="button"
-            id="tabBtn-experience"
-            onclick="switchTrajectoryTab('experience')"
-            class="btn-gold px-4 py-2 rounded-lg text-xs font-medium flex items-center gap-2 bg-cursor-elevated text-gold-300 border border-gold-500/40"
-          >
+          <button type="button" id="tabBtn-experience" onclick="switchTrajectoryTab('experience')"
+            class="btn-gold px-4 py-2 rounded-lg text-xs font-medium flex items-center gap-2 bg-cursor-elevated text-gold-300 border border-gold-500/40">
             <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
             <span>Work Experience (3)</span>
           </button>
-          <button
-            type="button"
-            id="tabBtn-education"
-            onclick="switchTrajectoryTab('education')"
-            class="btn-gold px-4 py-2 rounded-lg text-xs font-medium flex items-center gap-2 text-neutral-400 border border-transparent"
-          >
+          <button type="button" id="tabBtn-education" onclick="switchTrajectoryTab('education')"
+            class="btn-gold px-4 py-2 rounded-lg text-xs font-medium flex items-center gap-2 text-neutral-400 border border-transparent">
             <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
             <span>Education</span>
           </button>
@@ -1146,7 +1344,8 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-start sm:items-center gap-4">
               <!-- Dark Gray HP Inc. Badge -->
-              <div class="w-12 h-12 rounded-xl bg-cursor-elevated border border-cursor-borderLight flex items-center justify-center text-neutral-400 shrink-0 font-mono font-bold italic text-base">
+              <div
+                class="w-12 h-12 rounded-xl bg-cursor-elevated border border-cursor-borderLight flex items-center justify-center text-neutral-400 shrink-0 font-mono font-bold italic text-base">
                 hp
               </div>
               <div>
@@ -1159,18 +1358,17 @@
             </div>
 
             <div class="flex items-center gap-3 self-start sm:self-center">
-              <span class="inline-flex items-center gap-2 font-mono text-xs text-gold-400 bg-gold-500/10 px-3 py-1 rounded-md border border-gold-500/20">
+              <span
+                class="inline-flex items-center gap-2 font-mono text-xs text-gold-400 bg-gold-500/10 px-3 py-1 rounded-md border border-gold-500/20">
                 <span class="relative flex h-1.5 w-1.5">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-400 opacity-75"></span>
+                  <span
+                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-400 opacity-75"></span>
                   <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-gold-500"></span>
                 </span>
                 Aug 2026 — Present
               </span>
-              <button
-                type="button"
-                onclick="toggleAccordion('exp-hp-current', this)"
-                class="btn-gold px-3 py-1.5 rounded-lg text-xs font-mono border border-cursor-borderLight bg-cursor-surface text-neutral-300 flex items-center gap-1.5"
-              >
+              <button type="button" onclick="toggleAccordion('exp-hp-current', this)"
+                class="btn-gold px-3 py-1.5 rounded-lg text-xs font-mono border border-cursor-borderLight bg-cursor-surface text-neutral-300 flex items-center gap-1.5">
                 <span>Impact</span>
                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-300 rotate-180"></i>
               </button>
@@ -1190,9 +1388,10 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-start sm:items-center gap-4">
               <!-- Dark Gray Amdocs Badge -->
-              <div class="w-12 h-12 rounded-xl bg-cursor-elevated border border-cursor-borderLight flex items-center justify-center text-neutral-400 shrink-0 font-mono font-bold text-xs">
+              <div
+                class="w-12 h-12 rounded-xl bg-cursor-elevated border border-cursor-borderLight flex items-center justify-center text-neutral-400 shrink-0 font-mono font-bold text-xs">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-label="Amdocs">
-                  <path d="M12 2L2 19h4.5l2.2-4h6.6l2.2 4H22L12 2zm-1.5 9.5L12 8.2l1.5 3.3h-3z"/>
+                  <path d="M12 2L2 19h4.5l2.2-4h6.6l2.2 4H22L12 2zm-1.5 9.5L12 8.2l1.5 3.3h-3z" />
                 </svg>
               </div>
               <div>
@@ -1204,14 +1403,12 @@
             </div>
 
             <div class="flex items-center gap-3 self-start sm:self-center">
-              <span class="font-mono text-xs text-neutral-400 bg-cursor-elevated px-3 py-1 rounded-md border border-cursor-border">
+              <span
+                class="font-mono text-xs text-neutral-400 bg-cursor-elevated px-3 py-1 rounded-md border border-cursor-border">
                 May 2021 — July 2026
               </span>
-              <button
-                type="button"
-                onclick="toggleAccordion('exp-amdocs', this)"
-                class="btn-gold px-3 py-1.5 rounded-lg text-xs font-mono border border-cursor-borderLight bg-cursor-surface text-neutral-300 flex items-center gap-1.5"
-              >
+              <button type="button" onclick="toggleAccordion('exp-amdocs', this)"
+                class="btn-gold px-3 py-1.5 rounded-lg text-xs font-mono border border-cursor-borderLight bg-cursor-surface text-neutral-300 flex items-center gap-1.5">
                 <span>Impact</span>
                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-300 rotate-180"></i>
               </button>
@@ -1242,13 +1439,31 @@
               </div>
 
               <ul class="space-y-2.5 list-disc list-inside text-neutral-400 leading-relaxed">
-                <li>Developing and maintaining <span class="text-neutral-200">Java Spring Boot microservices</span> across relational (<span class="text-neutral-200">Oracle DB</span>) and non-relational (<span class="text-neutral-200">Couchbase</span>) databases, orchestrated via <span class="text-neutral-200">OpenShift</span> on top of <span class="text-neutral-200">Kubernetes</span> with automated flows CI/CD pipelines (<span class="text-neutral-200">Jenkins, GitLab</span>).</li>
-                <li>Pioneered and exposure to <span class="text-neutral-200">Agentic AI integration</span> into feature engineering and defect resolution, successfully delivering <span class="text-neutral-200 font-mono">40+ development iterations</span> and resolving <span class="text-neutral-200 font-mono">50+ defects</span> through prompt engineering, token optimization, agentic skill, RAGs, and <span class="text-neutral-200">agentic orchestration</span>.</li>
-                <li>Designed, developed, and maintained critical billing and customer service applications<span class="text-neutral-200"> millions of customers</span>.</li>
-                <li>Worked with multiple <span class="text-neutral-200">SOAP</span> and <span class="text-neutral-200">REST</span> APIs processing JSON, XML, and CSV payloads to Databases, <span class="text-neutral-200"> Kafka</span> and <span class="text-neutral-200">RabbitMQ</span></li>
-                <li>Diagnosed and resolved critical defects and live production incidents, including a severe database performance, kafka lag, code hotfixes and customer migration. Some of them include up to <span class="text-neutral-200 font-mono">15,000+ real customers</span> while acting as the primary technical point of contact for client escalations during on-call shifts</li>
-                <li>Reduced the team's open defect backlog by <span class="text-neutral-200 font-mono">80%</span> (resolving up to 5 issues per day) without direct lead supervision by implementing common defect documentation and agentic AI integrations.</li>
-                <li>Engineered <span class="text-neutral-200">Linux shell scripting tools</span> to automate Kubernetes logs retrieval, ConfigMap inspection, and routine environment health checks.</li>
+                <li>Developing and maintaining <span class="text-neutral-200">Java Spring Boot microservices</span>
+                  across relational (<span class="text-neutral-200">Oracle DB</span>) and non-relational (<span
+                    class="text-neutral-200">Couchbase</span>) databases, orchestrated via <span
+                    class="text-neutral-200">OpenShift</span> on top of <span class="text-neutral-200">Kubernetes</span>
+                  with automated flows CI/CD pipelines (<span class="text-neutral-200">Jenkins, GitLab</span>).</li>
+                <li>Pioneered and exposure to <span class="text-neutral-200">Agentic AI integration</span> into feature
+                  engineering and defect resolution, successfully delivering <span
+                    class="text-neutral-200 font-mono">40+ development iterations</span> and resolving <span
+                    class="text-neutral-200 font-mono">50+ defects</span> through prompt engineering, token
+                  optimization, agentic skill, RAGs, and <span class="text-neutral-200">agentic orchestration</span>.
+                </li>
+                <li>Designed, developed, and maintained critical billing and customer service applications<span
+                    class="text-neutral-200"> millions of customers</span>.</li>
+                <li>Worked with multiple <span class="text-neutral-200">SOAP</span> and <span
+                    class="text-neutral-200">REST</span> APIs processing JSON, XML, and CSV payloads to Databases, <span
+                    class="text-neutral-200"> Kafka</span> and <span class="text-neutral-200">RabbitMQ</span></li>
+                <li>Diagnosed and resolved critical defects and live production incidents, including a severe database
+                  performance, kafka lag, code hotfixes and customer migration. Some of them include up to <span
+                    class="text-neutral-200 font-mono">15,000+ real customers</span> while acting as the primary
+                  technical point of contact for client escalations during on-call shifts</li>
+                <li>Reduced the team's open defect backlog by <span class="text-neutral-200 font-mono">80%</span>
+                  (resolving up to 5 issues per day) without direct lead supervision by implementing common defect
+                  documentation and agentic AI integrations.</li>
+                <li>Engineered <span class="text-neutral-200">Linux shell scripting tools</span> to automate Kubernetes
+                  logs retrieval, ConfigMap inspection, and routine environment health checks.</li>
                 <li>Recognized by leadership for proactive ownership and mentoring new engineers.</li>
               </ul>
             </div>
@@ -1260,7 +1475,8 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-start sm:items-center gap-4">
               <!-- Dark Gray HP Inc. Badge -->
-              <div class="w-12 h-12 rounded-xl bg-cursor-elevated border border-cursor-borderLight flex items-center justify-center text-neutral-400 shrink-0 font-mono font-bold italic text-base">
+              <div
+                class="w-12 h-12 rounded-xl bg-cursor-elevated border border-cursor-borderLight flex items-center justify-center text-neutral-400 shrink-0 font-mono font-bold italic text-base">
                 hp
               </div>
               <div>
@@ -1272,14 +1488,12 @@
             </div>
 
             <div class="flex items-center gap-3 self-start sm:self-center">
-              <span class="font-mono text-xs text-neutral-400 bg-cursor-elevated px-3 py-1 rounded-md border border-cursor-border">
+              <span
+                class="font-mono text-xs text-neutral-400 bg-cursor-elevated px-3 py-1 rounded-md border border-cursor-border">
                 June 2016 — Feb 2021
               </span>
-              <button
-                type="button"
-                onclick="toggleAccordion('exp-hp', this)"
-                class="btn-gold px-3 py-1.5 rounded-lg text-xs font-mono border border-cursor-borderLight bg-cursor-surface text-neutral-300 flex items-center gap-1.5"
-              >
+              <button type="button" onclick="toggleAccordion('exp-hp', this)"
+                class="btn-gold px-3 py-1.5 rounded-lg text-xs font-mono border border-cursor-borderLight bg-cursor-surface text-neutral-300 flex items-center gap-1.5">
                 <span>Impact</span>
                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-300 rotate-180"></i>
               </button>
@@ -1289,9 +1503,18 @@
           <div id="exp-hp" class="accordion-content open">
             <div class="accordion-inner pt-5 mt-5 border-t border-cursor-border space-y-3 text-sm text-neutral-300">
               <ul class="space-y-2.5 list-disc list-inside text-neutral-400 leading-relaxed">
-                <li>Served as the sole software developer for process automation in the supply chain and financing team. <span class="text-neutral-200">Python, VBA, and web scrapping/automation</span> using Numpy, Pandas and Selenium across Excel, Word, and Outlook. Reducing manual workload by <span class="text-neutral-200 font-mono">80%</span> and processing <span class="text-neutral-200 font-mono">$15–20M in revenue per quarter</span>.</li>
-                <li>Architected and shipped a custom library to extract and normalize tabular data directly from PDF documents into Excel; shared across external departments and adopted as a <span class="text-neutral-200">proprietary internal tool</span> processing hundreds of financial reports monthly.</li>
-                <li>Proactively identified workflow bottlenecks across financial operations and converted manual reporting procedures into resilient, reusable software tools without formal assignment.</li>
+                <li>Served as the sole software developer for process automation in the supply chain and financing team.
+                  <span class="text-neutral-200">Python, VBA, and web scrapping/automation</span> using Numpy, Pandas
+                  and Selenium across Excel, Word, and Outlook. Reducing manual workload by <span
+                    class="text-neutral-200 font-mono">80%</span> and processing <span
+                    class="text-neutral-200 font-mono">$15–20M in revenue per quarter</span>.
+                </li>
+                <li>Architected and shipped a custom library to extract and normalize tabular data directly from PDF
+                  documents into Excel; shared across external departments and adopted as a <span
+                    class="text-neutral-200">proprietary internal tool</span> processing hundreds of financial reports
+                  monthly.</li>
+                <li>Proactively identified workflow bottlenecks across financial operations and converted manual
+                  reporting procedures into resilient, reusable software tools without formal assignment.</li>
               </ul>
             </div>
           </div>
@@ -1308,17 +1531,20 @@
         <div class="cursor-card rounded-2xl p-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-start sm:items-center gap-4">
-              <div class="w-12 h-12 rounded-xl bg-cursor-elevated border border-cursor-borderLight flex items-center justify-center text-gold-400 shrink-0">
+              <div
+                class="w-12 h-12 rounded-xl bg-cursor-elevated border border-cursor-borderLight flex items-center justify-center text-gold-400 shrink-0">
                 <i data-lucide="graduation-cap" class="w-6 h-6"></i>
               </div>
               <div>
                 <h3 class="text-lg font-semibold text-white">Bachelor's Degree in Computer Science</h3>
                 <p class="text-sm text-neutral-400">
-                  University of Guadalajara (UdeG) · <span class="font-mono text-xs text-neutral-500">Guadalajara, Mexico</span>
+                  University of Guadalajara (UdeG) · <span class="font-mono text-xs text-neutral-500">Guadalajara,
+                    Mexico</span>
                 </p>
               </div>
             </div>
-            <span class="font-mono text-xs text-gold-400 bg-gold-500/10 px-3 py-1 rounded-md border border-gold-500/20 self-start sm:self-center">
+            <span
+              class="font-mono text-xs text-gold-400 bg-gold-500/10 px-3 py-1 rounded-md border border-gold-500/20 self-start sm:self-center">
               Graduated May 2021
             </span>
           </div>
@@ -1330,7 +1556,9 @@
                 Description
               </h4>
               <p class="text-sm text-neutral-400 leading-relaxed">
-                Began my academic foundation in Systems Programming (C/C++ and Python), Relational Database Design, Operating Systems (Linux), Data Structures &amp; Algorithms, and Artificial Intelligence specialized in computer Vision.
+                Began my academic foundation in Systems Programming (C/C++ and Python), Relational Database Design,
+                Operating Systems (Linux), Data Structures &amp; Algorithms, and Artificial Intelligence specialized in
+                computer Vision.
               </p>
             </div>
 
@@ -1387,10 +1615,18 @@
               <span class="font-mono text-xs text-neutral-400">Native</span>
             </div>
             <div class="flex flex-wrap gap-1.5 pt-2">
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Problem Solving</span>
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Analytical Thinking</span>
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Proactive Ownership</span>
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Time Management</span>
+              <span
+                class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Problem
+                Solving</span>
+              <span
+                class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Analytical
+                Thinking</span>
+              <span
+                class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Proactive
+                Ownership</span>
+              <span
+                class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Time
+                Management</span>
             </div>
           </div>
         </div>
@@ -1401,15 +1637,26 @@
             <i data-lucide="terminal" class="w-4 h-4 text-gold-500"></i>
           </div>
           <p class="text-sm text-neutral-400 leading-relaxed">
-            Passionate about Free and Open Source Software (FOSS), Generative AI &amp; Model Context Protocol (MCP) tooling, Digital Privacy, Web Browsers, Automated Web Scraping, and Chess.
+            Passionate about Free and Open Source Software (FOSS), Generative AI &amp; Model Context Protocol (MCP)
+            tooling, Digital Privacy, Web Browsers, Automated Web Scraping, and Chess.
           </p>
           <div class="flex flex-wrap gap-1.5 pt-1">
-            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">FOSS</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Gen AI &amp; Agents</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Digital Privacy</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Web Browsers</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Web Scraping</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Chess</span>
+            <span
+              class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">FOSS</span>
+            <span
+              class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Gen
+              AI &amp; Agents</span>
+            <span
+              class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Digital
+              Privacy</span>
+            <span
+              class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Web
+              Browsers</span>
+            <span
+              class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Web
+              Scraping</span>
+            <span
+              class="px-2.5 py-1 rounded-md text-xs font-mono bg-cursor-elevated border border-cursor-borderLight text-neutral-300">Chess</span>
           </div>
         </div>
       </div>
@@ -1421,16 +1668,19 @@
   <!-- FLOATING MAIL COMPOSE WINDOW (Cursor / macOS Aesthetic)               -->
   <!-- ===================================================================== -->
   <div id="mailModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="cursor-card w-full max-w-lg rounded-2xl border border-cursor-borderLight shadow-2xl overflow-hidden animate-fadeIn">
+    <div
+      class="cursor-card w-full max-w-lg rounded-2xl border border-cursor-borderLight shadow-2xl overflow-hidden animate-fadeIn">
       <!-- Window Titlebar -->
       <div class="flex items-center justify-between px-4 py-3 bg-cursor-elevated border-b border-cursor-border">
         <div class="flex items-center gap-2">
-          <button type="button" onclick="closeMailWindow()" aria-label="Close mail window" class="w-3 h-3 rounded-full bg-red-500/80 hover:bg-red-500 transition-colors"></button>
+          <button type="button" onclick="closeMailWindow()" aria-label="Close mail window"
+            class="w-3 h-3 rounded-full bg-red-500/80 hover:bg-red-500 transition-colors"></button>
           <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
           <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
           <span class="ml-2 font-mono text-xs text-neutral-400">New Message — corpus_e@outlook.com</span>
         </div>
-        <button type="button" onclick="closeMailWindow()" class="btn-gold p-1 rounded-md text-neutral-400 border border-transparent">
+        <button type="button" onclick="closeMailWindow()"
+          class="btn-gold p-1 rounded-md text-neutral-400 border border-transparent">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -1441,63 +1691,51 @@
         <div class="flex items-center justify-between gap-2 pb-3 border-b border-cursor-border text-xs font-mono">
           <div class="flex items-center gap-2">
             <span class="text-neutral-500">To:</span>
-            <span class="px-2.5 py-1 rounded bg-cursor-elevated border border-gold-500/30 text-gold-300">corpus_e@outlook.com</span>
+            <span
+              class="px-2.5 py-1 rounded bg-cursor-elevated border border-gold-500/30 text-gold-300">corpus_e@outlook.com</span>
           </div>
-          <button type="button" onclick="copyEmailAddress(this)" class="btn-gold px-2.5 py-1 rounded border border-cursor-borderLight text-neutral-400 text-[11px]">
+          <button type="button" onclick="copyEmailAddress(this)"
+            class="btn-gold px-2.5 py-1 rounded border border-cursor-borderLight text-neutral-400 text-[11px]">
             Copy Email
           </button>
         </div>
 
         <!-- Subject Input -->
         <div class="space-y-1.5">
-          <label for="mailSubject" class="block font-mono text-[11px] uppercase tracking-wider text-neutral-500">Subject</label>
-          <input
-            id="mailSubject"
-            type="text"
-            value="Software Engineering Inquiry — Emmanuel Corpus"
+          <label for="mailSubject"
+            class="block font-mono text-[11px] uppercase tracking-wider text-neutral-500">Subject</label>
+          <input id="mailSubject" type="text" value="Software Engineering Inquiry — Emmanuel Corpus"
             class="w-full px-3.5 py-2 rounded-lg bg-cursor-surface border border-cursor-borderLight text-sm text-white focus:outline-none focus:border-gold-500 transition-colors"
-            placeholder="Subject..."
-          />
+            placeholder="Subject..." />
         </div>
 
         <!-- Message Body -->
         <div class="space-y-1.5">
-          <label for="mailBody" class="block font-mono text-[11px] uppercase tracking-wider text-neutral-500">Message</label>
-          <textarea
-            id="mailBody"
-            rows="4"
+          <label for="mailBody"
+            class="block font-mono text-[11px] uppercase tracking-wider text-neutral-500">Message</label>
+          <textarea id="mailBody" rows="4"
             class="w-full px-3.5 py-2.5 rounded-lg bg-cursor-surface border border-cursor-borderLight text-sm text-white focus:outline-none focus:border-gold-500 transition-colors resize-none"
-            placeholder="Hi Emmanuel, I'd like to connect regarding..."
-          >Hi Emmanuel,&#10;&#10;I came across your portfolio and would like to connect with you regarding a Backend Software Engineering opportunity.</textarea>
+            placeholder="Hi Emmanuel, I'd like to connect regarding...">Hi Emmanuel,&#10;&#10;I came across your portfolio and would like to connect with you regarding a Backend Software Engineering opportunity.</textarea>
         </div>
 
         <!-- Send Actions -->
         <div class="pt-2 flex flex-wrap items-center justify-between gap-2.5">
-          <a
-            id="openMailAppBtn"
+          <a id="openMailAppBtn"
             href="mailto:corpus_e@outlook.com?subject=Software%20Engineering%20Inquiry%20%E2%80%94%20Emmanuel%20Corpus&amp;body=Hi%20Emmanuel%2C%0D%0A%0D%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect%20with%20you%20regarding%20a%20Backend%20Software%20Engineering%20opportunity."
-            target="_top"
-            onclick="handleOpenMailApp(event)"
-            class="btn-gold-primary flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer"
-          >
+            target="_top" onclick="handleOpenMailApp(event)"
+            class="btn-gold-primary flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
             <i data-lucide="send" class="w-3.5 h-3.5"></i>
             <span>Open Mail App</span>
           </a>
 
-          <button
-            type="button"
-            onclick="sendMailAction('outlook')"
-            class="btn-gold inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200"
-          >
+          <button type="button" onclick="sendMailAction('outlook')"
+            class="btn-gold inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
             <span>Outlook Web</span>
           </button>
 
-          <button
-            type="button"
-            onclick="sendMailAction('gmail')"
-            class="btn-gold inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200"
-          >
+          <button type="button" onclick="sendMailAction('gmail')"
+            class="btn-gold inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-cursor-surface border border-cursor-borderLight text-neutral-200">
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
             <span>Gmail</span>
           </button>
@@ -1510,12 +1748,14 @@
   <!-- FOOTER                                                                -->
   <!-- ===================================================================== -->
   <footer class="relative z-10 border-t border-cursor-border bg-black/80 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 font-mono">
+    <div
+      class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 font-mono">
       <div>
         &copy; <span id="currentYear"></span> Emmanuel Corpus · Guadalajara, Mexico.
       </div>
       <div class="flex items-center gap-6">
-        <a href="mailto:corpus_e@outlook.com" onclick="openMailWindow(event)" class="hover:text-gold-400 transition-colors">corpus_e@outlook.com</a>
+        <a href="mailto:corpus_e@outlook.com" onclick="openMailWindow(event)"
+          class="hover:text-gold-400 transition-colors">corpus_e@outlook.com</a>
         <a href="#hero" class="btn-gold px-2.5 py-1 rounded border border-cursor-border text-neutral-400">
           Top &uarr;
         </a>
@@ -1853,11 +2093,11 @@
 
       // Section color palettes: [bg RGB], [primary dot RGB], [base dot RGB], bloom factor
       const THEMES = [
-        { id: 'hero',       bg: [0, 0, 0],       dot: [240, 196, 80],  base: [200, 220, 255], bloom: 0.90 }, // Black + Golden
-        { id: 'stack',      bg: [101, 54, 122],  dot: [66, 38, 87],    base: [66, 38, 87],    bloom: 0.00 }, // #65367a + #422657
-        { id: 'projects',   bg: [57, 82, 139],   dot: [227, 209, 159], base: [227, 209, 159], bloom: 0.30 }, // #39528b + #e3d19f
-        { id: 'trajectory', bg: [237, 164, 0],   dot: [236, 210, 185], base: [236, 210, 185], bloom: 0.16 }, // #eda400 + #ecd2b9
-        { id: 'profile',    bg: [224, 11, 33],   dot: [44, 26, 26],    base: [44, 26, 26],    bloom: 0.00 }, // #e00b21 + #2c1a1a
+        { id: 'hero', bg: [0, 0, 0], dot: [240, 196, 80], base: [200, 220, 255], bloom: 0.90 }, // Black + Golden
+        { id: 'stack', bg: [101, 54, 122], dot: [66, 38, 87], base: [66, 38, 87], bloom: 0.00 }, // #65367a + #422657
+        { id: 'projects', bg: [57, 82, 139], dot: [227, 209, 159], base: [227, 209, 159], bloom: 0.30 }, // #39528b + #e3d19f
+        { id: 'trajectory', bg: [237, 164, 0], dot: [236, 210, 185], base: [236, 210, 185], bloom: 0.16 }, // #eda400 + #ecd2b9
+        { id: 'profile', bg: [224, 11, 33], dot: [44, 26, 26], base: [44, 26, 26], bloom: 0.00 }, // #e00b21 + #2c1a1a
       ];
 
       const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -2485,9 +2725,11 @@
 
         // Trail history for the curved tail
         const head = comet.trail[0];
-        if (!head || Math.hypot(head.x - comet.x, head.y - comet.y) > 1.5) {
+        const prev = comet.trail[1];
+        if (!prev || Math.hypot(prev.x - comet.x, prev.y - comet.y) > 1.5) {
           comet.trail.unshift({ x: comet.x, y: comet.y });
-          if (comet.trail.length > 72) comet.trail.pop();
+          if (comet.trail.length > 72)
+            comet.trail.pop();
         } else {
           head.x = comet.x;
           head.y = comet.y;
@@ -2744,4 +2986,5 @@
     })();
   </script>
 </body>
+
 </html>
