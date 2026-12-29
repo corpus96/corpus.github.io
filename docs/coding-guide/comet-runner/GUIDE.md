@@ -120,13 +120,11 @@ Double-click `index.html`, or drag it into a browser window, then scroll to the 
 
 Why: The site is one static file, so `file://` works fine. No server needed. (Optional: `python3 -m http.server 8000` and http://localhost:8000 if you want to mimic GitHub Pages.)
 
-**Step 3: Find your three landmarks in `index.html`**
-You'll edit three places, so bookmark them:
-- **CSS**: The `.comet-sky` / `.comet-hint` rules (around [line 266](file:///Users/emmanuelcorpusavila/Documents/Dev/Portfolio/index.html#L266-L307)).
-- **HTML**: The `<div id="cometSky">` (around [line 1529](file:///Users/emmanuelcorpusavila/Documents/Dev/Portfolio/index.html#L1529-L1532)).
-- **JS**: `(function initCometSky() {` (around [line 2338](file:///Users/emmanuelcorpusavila/Documents/Dev/Portfolio/index.html#L2338)).
-
-Line numbers will drift as you type. Search for the names instead.
+**Step 3: Find your three landmarks in [index.html](../../../index.html)**
+You'll edit three places, so search for these names and bookmark them:
+- **CSS**: The `.comet-sky` / `.comet-hint` rules.
+- **HTML**: `<div id="cometSky">`.
+- **JS**: `(function initCometSky() {`.
 
 > **Checkpoint:** The page loads in your browser, and clicking the sky still sends the comet where you clicked.
 

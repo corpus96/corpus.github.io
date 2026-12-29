@@ -15,7 +15,7 @@ Yes. Making desktop canvas games work on phones is a rite of passage, and most p
 | nipplejs | [yoannmoinet/nipplejs](https://github.com/yoannmoinet/nipplejs) (~2k stars, MIT) | Virtual analog thumbstick for touch games | Overkill for tap-to-glide + two speed buttons |
 | Make a Mobile Game with JS | [Franks laboratory (YouTube, ~22 min)](https://www.youtube.com/watch?v=D74Z_0I0CUk) | Walkthrough of touch controls and responsive canvas scaling | Builds a swipe-driven game from scratch instead of adapting an existing one |
 
-**Verdict: build it yourself.** You already have `pointerdown`, `ResizeObserver`, and `COMET_CONFIG` in [js/comet-constants.js](file:///Users/emmanuelcorpusavila/Documents/Dev/Portfolio/js/comet-constants.js). Adding a gesture library here would be like towing a trailer to carry one screwdriver.
+**Verdict: build it yourself.** You already have `pointerdown`, `ResizeObserver`, and `COMET_CONFIG` in [js/comet-constants.js](../../../js/comet-constants.js). Adding a gesture library here would be like towing a trailer to carry one screwdriver.
 
 ---
 
@@ -112,7 +112,7 @@ flowchart TB
 ### Level 1: Setup & Mobile Constants
 
 **Step 1: Add an `id` to the hint paragraph in `index.html`**
-In [index.html](file:///Users/emmanuelcorpusavila/Documents/Dev/Portfolio/index.html#L1885), find `<p class="comet-hint">...` and add `id="cometHint"`:
+In [index.html](../../../index.html), find `<p class="comet-hint">...` and add `id="cometHint"`:
 
 ```html
 <p id="cometHint" class="comet-hint">you made it to the end &#10022; click the sky to guide the comet</p>
@@ -121,7 +121,7 @@ In [index.html](file:///Users/emmanuelcorpusavila/Documents/Dev/Portfolio/index.
 Why: JavaScript needs a handle to swap `"click the sky"` to `"tap the sky"` on phones.
 
 **Step 2: Add new DOM IDs and CSS classes in `js/comet-constants.js`**
-Open [js/comet-constants.js](file:///Users/emmanuelcorpusavila/Documents/Dev/Portfolio/js/comet-constants.js). Inside `DOM_IDS`, add four IDs:
+Open [js/comet-constants.js](../../../js/comet-constants.js). Inside `DOM_IDS`, add four IDs:
 
 ```js
     HINT: 'cometHint',
@@ -285,7 +285,7 @@ Why: Hidden while idle, visible while playing. Active regular speed glows soft g
 ### Level 3: Mobile CSS Hardening & Smaller Mobile Fonts
 
 **Step 9: Stop iOS double-tap zoom and text selection on `.comet-sky`**
-In `<style>`, add these four properties inside your existing `.comet-sky` rule (around line 319):
+In `<style>`, add these four properties inside your existing `.comet-sky` rule:
 
 ```css
       touch-action: manipulation;
@@ -368,7 +368,7 @@ Why: Desktop stays untouched (`> 640px`). On phones, the hint stays neatly right
 
 ### Level 4: Dynamic "Tap" vs "Click" Copy
 
-From here on, all edits go inside `initCometSky()` in [index.html](file:///Users/emmanuelcorpusavila/Documents/Dev/Portfolio/index.html).
+From here on, all edits go inside `initCometSky()` in [index.html](../../../index.html).
 
 **Step 12: Grab the new DOM elements and detect touch devices**
 Right below `const playLabel = document.getElementById(DOM_IDS.PLAY_LABEL);`, add:
@@ -545,7 +545,7 @@ Near the bottom of `initCometSky()`, add:
 Why: When a phone user switches to WhatsApp and comes back, `last` resets cleanly instead of feeding a stale frame delta.
 
 **Step 22: Make `drawHud()` responsive so mobile never clips or overlaps**
-Replace `drawHud()` in [index.html](file:///Users/emmanuelcorpusavila/Documents/Dev/Portfolio/index.html) with this compact-aware version:
+Replace `drawHud()` in [index.html](../../../index.html) with this compact-aware version:
 
 ```js
       function drawHud() {

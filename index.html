@@ -25,6 +25,10 @@ change no: #7
 description: Add adaptations to mobile versions
 date: 28 Dec 2026
 =====================================================================
+change no: #8
+description: Add dynamic scroll colors
+date: 29 Dec 2026
+=====================================================================
 -->
 <html lang="en" class="dark scroll-smooth">
 
@@ -776,7 +780,7 @@ date: 28 Dec 2026
   <!-- ===================================================================== -->
   <nav id="sectionToc" class="section-toc" aria-label="Page sections">
     <ul>
-      <li><a href="#hero" class="toc-item" data-toc-target="hero"><span class="toc-tick"></span><span
+      <li><a href="#main" class="toc-item" data-toc-target="main"><span class="toc-tick"></span><span
             class="toc-label">Introduction</span></a></li>
       <li><a href="#stack" class="toc-item" data-toc-target="stack"><span class="toc-tick"></span><span
             class="toc-label">Technical Stack</span></a></li>
@@ -810,7 +814,7 @@ date: 28 Dec 2026
   <!-- ===================================================================== -->
   <header class="fixed top-0 inset-x-0 z-50 border-b border-cursor-border/80 bg-black/75 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+      <a href="#main" class="flex items-center gap-3 group focus:outline-none">
         <span
           class="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15 group-hover:bg-gold-400 group-hover:ring-gold-400/20 transition-all duration-300"></span>
         <span
@@ -878,9 +882,9 @@ date: 28 Dec 2026
   <main class="relative z-10 max-w-6xl mx-auto px-6 pt-28 pb-24 space-y-32">
 
     <!-- =================================================================== -->
-    <!-- 1. HERO SECTION                                                     -->
+    <!-- 1. MAIN SECTION                                                     -->
     <!-- =================================================================== -->
-    <section id="hero" class="min-h-[82vh] flex flex-col justify-center pt-6">
+    <section id="main" class="min-h-[82vh] flex flex-col justify-center pt-6">
       <div class="max-w-3xl space-y-7 md-reveal">
 
         <!-- Status Pill -->
@@ -1984,7 +1988,7 @@ date: 28 Dec 2026
       <div class="flex items-center gap-6">
         <a href="mailto:corpus_e@outlook.com" onclick="openMailWindow(event)"
           class="hover:text-gold-400 transition-colors">corpus_e@outlook.com</a>
-        <a href="#hero" class="btn-gold px-2.5 py-1 rounded border border-cursor-border text-neutral-400">
+        <a href="#main" class="btn-gold px-2.5 py-1 rounded border border-cursor-border text-neutral-400">
           Top &uarr;
         </a>
       </div>
@@ -2040,6 +2044,11 @@ date: 28 Dec 2026
   <!-- Change #2 start: Shared comet constants -->
   <script src="js/comet-constants.js"></script>
   <!-- Change #2 ends -->
+
+  <!-- Change #8 start: Dynamic theme page constants -->
+  <script src="js/theme-page-constants.js"></script>
+  <!-- Change #8 ends -->
+
   <script>
     // Initialize Lucide icons
     lucide.createIcons();
@@ -2357,9 +2366,27 @@ date: 28 Dec 2026
       let height = 0;
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
+      /*Change #8 Starts*/
+      /**
+       * Shuffles an array copy using the Fisher-Yates algorithm
+       * @param {Array} list - The array to shuffle
+       * @returns {Array} - A shuffled copy of the array without mutating the input
+       */
+      function shuffleCopy(list) {
+        const copy = [...list];
+
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+
+        return copy;
+      }
+      /*Change #8 Ends*/
+
       // Section color palettes: [bg RGB], [primary dot RGB], [base dot RGB], bloom factor
       const THEMES = [
-        { id: 'hero', bg: [0, 0, 0], dot: [240, 196, 80], base: [200, 220, 255], bloom: 0.90 }, // Black + Golden
+        { id: 'main', bg: [0, 0, 0], dot: [240, 196, 80], base: [200, 220, 255], bloom: 0.90 }, /* Black + Golden */
         { id: 'stack', bg: [101, 54, 122], dot: [66, 38, 87], base: [66, 38, 87], bloom: 0.00 }, // #65367a + #422657
         { id: 'projects', bg: [57, 82, 139], dot: [227, 209, 159], base: [227, 209, 159], bloom: 0.30 }, // #39528b + #e3d19f
         { id: 'trajectory', bg: [237, 164, 0], dot: [236, 210, 185], base: [236, 210, 185], bloom: 0.16 }, // #eda400 + #ecd2b9
@@ -2373,6 +2400,13 @@ date: 28 Dec 2026
         return u * u * (3 - 2 * u);
       };
       const luminance = (rgb) => (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
+
+
+      /*Change #8 Starts - Fail gracefully is script tag is missing*/
+      if (typeof THEME_CONFIG === 'undefined') {
+        return
+      }
+      /*Change #8 Ends*/
 
       // Dynamic offscreen glow sprites (updated smoothly only when interpolated color shifts)
       function createSpriteBuffer() {
