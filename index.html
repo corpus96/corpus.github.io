@@ -2904,6 +2904,18 @@ description: Add adaptations to mobile versions
       }
       /*Change #7 Ends*/
 
+      /*Change #7 Starts - Keep buttons and keyboard in sync*/
+      function setBoost(enabled) {
+        game.boost = Boolean(enabled);
+        if (speedRegularBtn) {
+          speedRegularBtn.classList.toggle(CSS_CLASSES.ACTIVE, !game.boost);
+        }
+        if (speedBoostBtn) {
+          speedBoostBtn.classList.toggle(CSS_CLASSES.ACTIVE, game.boost);
+        }
+      }
+      /*Change #7 Ends*/
+
       let W = 0;
       let H = 0;
       let dpr = 1;
@@ -2940,6 +2952,13 @@ description: Add adaptations to mobile versions
         boost: false,
         boostMul: 1,
         lastRight: 0,
+
+        /*Change #7 Starts*/
+        lastTapTime: 0,
+        lastTapX: 0,
+        lastTapY: 0,
+        /*Change #7 Ends*/
+
         scroll: 0
       };
 
@@ -3030,6 +3049,7 @@ description: Add adaptations to mobile versions
 
         /*Change #7 start*/
         syncCopy();
+        game.lastTapTime = 0;
         /*Change #7 ends*/
 
         /*Change #5 start*/
@@ -3039,7 +3059,7 @@ description: Add adaptations to mobile versions
 
         /*Change #6 start*/
         /* A new run should never inherit the previous boost */
-        game.boost = false;
+        setBoost(false); /*Change #7*/
         game.boostMul = 1;
         game.lastRight = 0;
         game.scroll = 0;
@@ -3070,11 +3090,13 @@ description: Add adaptations to mobile versions
 
         /*Change #6 start*/
         /* Reset boost state when exiting back to idle */
-        game.boost = false;
+        setBoost(false); /*Change #7*/
         game.boostMul = 1;
         game.lastRight = 0;
         game.scroll = 0;
         /*Change #6 ends*/
+
+        game.lastTapTime = 0; /*Change #7*/
       }
 
       /* Rock factory */
@@ -3100,14 +3122,60 @@ description: Add adaptations to mobile versions
         playBtn.addEventListener('click', startGame);
       }
 
+      /*Change #7 Starts - Wire up x < and >> buttons*/
+      if (exitBtn) {
+        exitBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+        exitBtn.addEventListener('click', exitGame);
+      }
+
+      if (speedRegularBtn) {
+        speedRegularBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+        speedRegularBtn.addEventListener('click', () => {
+          if (game.mode === MODES.PLAYING) setBoost(false);
+        });
+      }
+
+      if (speedBoostBtn) {
+        speedBoostBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+        speedBoostBtn.addEventListener('click', () => {
+          if (game.mode === MODES.PLAYING) setBoost(true);
+        });
+      }
+      /*Change #7 Ends */
+
       /* Click or tap anywhere in the sky to guide the comet there */
       sky.addEventListener('pointerdown', (e) => {
+
+        /*Change #7 start*/
+        if (!e.isPrimary) {
+          return;
+        }
+        /*Change #7 end*/
+
         const rect = sky.getBoundingClientRect();
         const minY = comet.r + RUN.EDGE_PADDING;
         const maxY = H - comet.r - RUN.EDGE_PADDING;
 
         if (game.mode === MODES.PLAYING) {
-          game.aimY = clamp(e.clientY - rect.top, minY, maxY);
+
+          /*Change #7 Start*/
+          const tapX = e.clientX - rect.left;
+          const tapY = e.clientY - rect.top;
+          game.aimY = clamp(tapY, minY, maxY);
+
+          if (e.pointerType === 'touch') {
+            const dtTap = e.timeStamp - game.lastTapTime;
+            const distTap = Math.hypot(tapX - game.lastTapX, tapY - game.lastTapY);
+            if (dtTap < RUN.DOUBLE_TAP_MS && distTap < RUN.DOUBLE_TAP_MAX_DIST) {
+              setBoost(true);
+              game.lastTapTime = 0;
+            } else {
+              game.lastTapTime = e.timeStamp;
+              game.lastTapX = tapX;
+              game.lastTapY = tapY;
+            }
+          }
+          /*Change #7 Ends*/
           return;
         }
 
@@ -3178,7 +3246,7 @@ description: Add adaptations to mobile versions
             e.preventDefault();
             if (!e.repeat) {
               if (e.timeStamp - game.lastRight < RUN.DOUBLE_TAP_MS) {
-                game.boost = true;
+                setBoost(true);
               }
               game.lastRight = e.timeStamp;
             }
@@ -3186,7 +3254,7 @@ description: Add adaptations to mobile versions
 
           if (key === KEYS.LEFT || key === KEYS.A) {
             e.preventDefault();
-            game.boost = false;
+            setBoost(false);
           }
           /*Change #6 ends*/
         }
