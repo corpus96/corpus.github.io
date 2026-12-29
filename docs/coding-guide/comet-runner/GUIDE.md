@@ -988,12 +988,3 @@ Why: Your site deploys from this repo, so pushing is the deploy. Hard-refresh th
 
 **What you built:** A hidden, state-machine-driven side-scroller living inside your existing comet canvas. It has a polite gold "click to play" pill, keyboard and touch controls, ramping difficulty, circle collisions and a persistent personal best, all without adding a single dependency.
 
-**Next ideas:**
-- **Grow the sky while playing**: Add `.comet-sky.is-playing { height: 240px; transition: height .4s; }`. Your `ResizeObserver` handles the rest.
-- **Satellites**: Long rectangular obstacles that need rectangle-vs-circle collision.
-- **Stardust pickups**: Collect gold sparkles for bonus light-years (hello, Idea #1).
-- **Sound**: A tiny Web Audio "bonk" on collision, muted by default.
-- **Share button**: "I flew 1,204 ly through Emmanuel's footer" copied to the clipboard.
-- **Global leaderboard**: Supabase plus a name prompt (add rate limiting, because the internet).
-
-*Recruiters came for your résumé. They stayed because they couldn't beat 1,204 light-years.*
