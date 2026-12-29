@@ -5,6 +5,9 @@ Change Log - Comet Constants
 change no: #2
 description: Extract hardcoded comet minigame strings, colors, and tuning values into a shared immutable constants file
 =====================================================================
+change no: #3
+description: Add adaptations to mobile versions
+=====================================================================
 */
 
 /*Change #2 start*/
@@ -13,12 +16,23 @@ const COMET_CONFIG = Object.freeze({
     SKY: 'cometSky',
     CANVAS: 'cometCanvas',
     PLAY_BTN: 'cometPlay',
-    PLAY_LABEL: 'cometPlayLabel'
+
+    /*Change #3 Starts*/
+    PLAY_LABEL: 'cometPlayLabel',
+    HINT: 'cometHint',
+    EXIT_BTN: 'cometExit',
+    SPEED_REGULAR_BTN: 'cometSpeedRegular',
+    SPEED_BOOST_BTN: 'cometSpeedBoost'
+    /*Change #3 Ends*/
   }),
 
   CSS_CLASSES: Object.freeze({
     VISIBLE: 'is-visible',
-    PLAYING: 'is-playing'
+    PLAYING: 'is-playing',
+
+    /*Change #3 Starts*/
+    ACTIVE: 'is-active'
+    /*Change #3 Ends*/
   }),
 
   STORAGE_KEYS: Object.freeze({
@@ -58,13 +72,30 @@ const COMET_CONFIG = Object.freeze({
     NEW_BEST: 'new best! ✦',
     GAME_OVER: 'bonk.',
     RETRY_HINT: 'click to retry · esc to exit',
-    STORAGE_DISABLED_ERR: 'localStorage is disabled'
+    STORAGE_DISABLED_ERR: 'localStorage is disabled',
+
+    /*Change #3 Starts - Mobile Labels*/
+    HINT_DESKTOP: 'you made it to the end ✦ click the sky to guide the comet',
+    HINT_MOBILE: 'you made it to the end ✦ tap the sky to guide the comet',
+    PLAY_PILL_MOBILE: 'tap to play a minigame',
+    RESTART_PILL_MOBILE: 'restart',
+    DISTANCE_UNIT_MOBILE: 'ly',
+    HUD_TIP_MOBILE: 'tap to steer · 2× tap or » boost · « regular',
+    RETRY_HINT_MOBILE: 'tap to retry · × to exit'
+    /*Change #3 Ends - Mobile Labels*/
   }),
 
   FONTS: Object.freeze({
     HUD_SCORE: "17px 'JetBrains Mono', monospace",
     HUD_OVERLAY_TITLE: "16px 'JetBrains Mono', monospace",
-    HUD_OVERLAY_SUB: "14px 'JetBrains Mono', monospace"
+    HUD_OVERLAY_SUB: "14px 'JetBrains Mono', monospace",
+
+    /*Change #3 Starts - Mobile Fonts and size*/
+    HUD_SCORE_MOBILE: "11px 'JetBrains Mono', monospace",
+    HUD_TIP_MOBILE: "10px 'JetBrains Mono', monospace",
+    HUD_OVERLAY_TITLE_MOBILE: "12px 'JetBrains Mono', monospace",
+    HUD_OVERLAY_SUB_MOBILE: "10px 'JetBrains Mono', monospace"
+    /*Change #3 Ends - Mobile Fonts and size*/
   }),
 
   RUN: Object.freeze({
@@ -104,7 +135,14 @@ const COMET_CONFIG = Object.freeze({
     SPEED_LINE_COUNT: 14,
     SPEED_LINE_MIN_RATIO: 0.05,
     STAR_PARALLAX_GOLD: 0.35,
-    STAR_PARALLAX_DIM: 0.18
+    STAR_PARALLAX_DIM: 0.18,
+
+    /*Change #3 Starts - Mobile Speed*/
+    COMPACT_WIDTH_PX: 640,
+    DOUBLE_TAP_MAX_DIST: 42,
+    SPEED_REF_WIDTH: 900,
+    MOBILE_SPEED_MIN_SCALE: 0.55
+    /*Change #3 Ends - Mobile Speed*/
   }),
 
   COLORS: Object.freeze({

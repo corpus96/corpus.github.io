@@ -5,21 +5,24 @@ Change Log - index.html
 =====================================================================
 change no: #1
 description: Fix disappearing comet tail while wandering by comparing against trail[1]
-
+=====================================================================
 change no: #2
 description: Extract hardcoded strings, colors, and tuning values into js/comet-constants.js
-
+=====================================================================
 change no: #3
 description: Fix comet pill CSS ordering, glow animation unit (2.8s), clickable restart state, and kbd chip styling
-
+=====================================================================
 change no: #4
 description: Fix setPillLabel typo, wire play/restart pill labels in startGame and exitGame, restore P/Esc handlers, and allow P mid-run restart
-
+=====================================================================
 change no: #5
 description: Fix comet eyes staying closed after bonk retry and keep HUD tip visible for TIP_SECONDS (8s)
-
+=====================================================================
 change no: #6
 description: Complete boost mode across tail, stars, rocks, and spawns; add speed lines, tail stretch, boost HUD label, and updated tip
+=====================================================================
+change no: #7
+description: Add adaptations to mobile versions
 =====================================================================
 -->
 <html lang="en" class="dark scroll-smooth">
@@ -1884,7 +1887,9 @@ description: Complete boost mode across tail, stars, rocks, and spawns; add spee
   <!-- ===================================================================== -->
   <div id="cometSky" class="comet-sky" aria-label="Starry night easter egg: click the sky to guide the comet">
     <canvas id="cometCanvas" aria-hidden="true"></canvas>
-    <p class="comet-hint">you made it to the end &#10022; click the sky to guide the comet</p>
+    <!-- Change #7 Starts-->
+    <p id="cometHint" class="comet-hint">you made it to the end &#10022; click the sky to guide the comet</p>
+    <!-- Change #7 Ends-->
 
     <!-- Button and shorctur to begin the minigame-->
     <button id="cometPlay" class="comet-play" type="button">
