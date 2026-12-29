@@ -23,6 +23,7 @@ description: Complete boost mode across tail, stars, rocks, and spawns; add spee
 =====================================================================
 change no: #7
 description: Add adaptations to mobile versions
+date: 28 Dec 2026
 =====================================================================
 -->
 <html lang="en" class="dark scroll-smooth">
@@ -3353,7 +3354,12 @@ description: Add adaptations to mobile versions
         /* Speed ramps slowly toward the cap, multiplied by smooth boost factor */
         game.speed = Math.min(RUN.MAX_SPEED, game.speed + RUN.ACCELERATION * dt);
         game.boostMul += ((game.boost ? RUN.BOOST_MAX : 1) - game.boostMul) * (1 - Math.exp(-dt * RUN.BOOST_EASING));
-        const v = game.speed * game.boostMul;
+
+        /*Change #7 Starts*/
+        const widthScale = clamp(W / RUN.SPEED_REF_WIDTH, RUN.MOBILE_SPEED_MIN_SCALE, 1)
+        const v = game.speed * game.boostMul * widthScale;
+        /*Change #7 Ends*/
+
         game.scroll += v * dt;
         game.distance += (v * dt) / RUN.DISTANCE_DIVISOR;
         /*Change #6 ends*/
@@ -3485,19 +3491,27 @@ description: Add adaptations to mobile versions
 
       /* HUD using the same font and gold palette as the original hint */
       function drawHud() {
+        /*Change #7 start*/
+        const isCompact = W < RUN.COMPACT_WIDTH_PX;
+        const padX = isCompact ? 10 : 16;
+        const topY = isCompact ? 10 : 12;
+        const lineGap = isCompact ? 14 : 20;
+        const unit = isCompact ? LABELS.DISTANCE_UNIT_MOBILE : LABELS.DISTANCE_UNIT;
+        /*Change #7 ends*/
+
         ctx.save();
-        ctx.font = FONTS.HUD_SCORE;
+        ctx.font = isCompact ? FONTS.HUD_SCORE_MOBILE : FONTS.HUD_SCORE;
         ctx.textAlign = 'right';
         ctx.textBaseline = 'top';
         ctx.fillStyle = COLORS.hudScore;
-        ctx.fillText(`${Math.floor(game.distance)} ${LABELS.DISTANCE_UNIT}`, W - 16, 12);
+        ctx.fillText(`${Math.floor(game.distance)} ${unit}`, W - padX, topY);
         ctx.fillStyle = COLORS.hudBest;
-        ctx.fillText(`${LABELS.BEST_PREFIX} ${game.best} ${LABELS.DISTANCE_UNIT}`, W - 16, 28);
+        ctx.fillText(`${LABELS.BEST_PREFIX} ${game.best} ${unit}`, W - padX, topY + lineGap);
 
         /*Change #6 start*/
         if (game.boost && game.mode === MODES.PLAYING) {
           ctx.fillStyle = COLORS.hudBoost;
-          ctx.fillText(LABELS.BOOST_BADGE, W - 16, 46);
+          ctx.fillText(LABELS.BOOST_BADGE, W - padX, topY + lineGap * 2);
         }
         /*Change #6 ends*/
 
@@ -3505,28 +3519,37 @@ description: Add adaptations to mobile versions
         /* HUD tip stays visible for TIP_SECONDS then fades in the last second */
         if (game.mode === MODES.PLAYING && game.time < RUN.TIP_SECONDS) {
           const a = Math.min(1, RUN.TIP_SECONDS - game.time) * RUN.TIP_MAX_ALPHA;
+          /*Change #7 start*/
+          const tipText = isTouchDevice ? LABELS.HUD_TIP_MOBILE : LABELS.HUD_TIP;
+          const tipY = isCompact ? H - 46 : H - 12;
 
+          ctx.font = isCompact ? FONTS.HUD_TIP_MOBILE : FONTS.HUD_OVERLAY_SUB;
+          /*Change #7 ends*/
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
           ctx.fillStyle = `rgba(${COLORS.hudTipRgb}, ${a})`;
-          ctx.fillText(LABELS.HUD_TIP, W / 2, H - 12);
+          ctx.fillText(tipText, W / 2, tipY, W - 24);
         }
         /*Change #5 ends*/
 
         /* Game over overlay */
         if (game.mode === MODES.OVER) {
+          /*Change #7 start*/
+          const retryText = isTouchDevice ? LABELS.RETRY_HINT_MOBILE : LABELS.RETRY_HINT;
+          /*Change #7 ends*/
+
           ctx.fillStyle = COLORS.hudOverlayBg;
           ctx.fillRect(0, 0, W, H);
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.font = FONTS.HUD_OVERLAY_TITLE;
+          ctx.font = isCompact ? FONTS.HUD_OVERLAY_TITLE_MOBILE : FONTS.HUD_OVERLAY_TITLE;
           ctx.fillStyle = COLORS.hudOverlayTitle;
 
           /* Print new best if a new best score was reached, else regular game over text */
-          ctx.fillText(game.newBest ? LABELS.NEW_BEST : LABELS.GAME_OVER, W / 2, H / 2 - 12);
-          ctx.font = FONTS.HUD_OVERLAY_SUB;
+          ctx.fillText(game.newBest ? LABELS.NEW_BEST : LABELS.GAME_OVER, W / 2, H / 2 - 12, W - 24);
+          ctx.font = isCompact ? FONTS.HUD_OVERLAY_SUB_MOBILE : FONTS.HUD_OVERLAY_SUB;
           ctx.fillStyle = COLORS.hudOverlaySub;
-          ctx.fillText(LABELS.RETRY_HINT, W / 2, H / 2 + 10);
+          ctx.fillText(retryText, W / 2, H / 2 + 10, W - 24);
         }
 
         ctx.restore();
@@ -3781,6 +3804,14 @@ description: Add adaptations to mobile versions
 
       resize();
       requestAnimationFrame(frame);
+
+      /*Change #7 Starts - Pause if mobile browser goes to the background*/
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          last = performance.now();
+        }
+      })
+      /*Change #7 Ends*/
     })();
   </script>
 </body>

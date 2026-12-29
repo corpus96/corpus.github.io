@@ -7,6 +7,7 @@ description: Extract hardcoded comet minigame strings, colors, and tuning values
 =====================================================================
 change no: #3
 description: Add adaptations to mobile versions
+date: Dec 28, 2026
 =====================================================================
 */
 
@@ -79,7 +80,7 @@ const COMET_CONFIG = Object.freeze({
     HINT_MOBILE: 'you made it to the end ✦ tap the sky to guide the comet',
     PLAY_PILL_MOBILE: 'tap to play a minigame',
     RESTART_PILL_MOBILE: 'restart',
-    DISTANCE_UNIT_MOBILE: 'ly',
+    DISTANCE_UNIT_MOBILE: 'light years',
     HUD_TIP_MOBILE: 'tap to steer · 2× tap or » boost · « regular',
     RETRY_HINT_MOBILE: 'tap to retry · × to exit'
     /*Change #3 Ends - Mobile Labels*/
