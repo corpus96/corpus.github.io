@@ -9,6 +9,10 @@ change no: #3
 description: Add adaptations to mobile versions
 date: Dec 28, 2026
 =====================================================================
+change no: #4
+description: Comet changes color dynamically
+date: Dec 29, 2026
+=====================================================================
 */
 
 /*Change #2 start*/
@@ -142,8 +146,17 @@ const COMET_CONFIG = Object.freeze({
     COMPACT_WIDTH_PX: 640,
     DOUBLE_TAP_MAX_DIST: 42,
     SPEED_REF_WIDTH: 900,
-    MOBILE_SPEED_MIN_SCALE: 0.55
+    MOBILE_SPEED_MIN_SCALE: 0.55,
     /*Change #3 Ends - Mobile Speed*/
+
+    /*Change #4 Starts*/
+    COLOR_ZONE_DISTANCE: 200, //Color change each x score
+    COLOR_EASING: 2.2,
+    COLOR_MIN_LUM: 0.25,
+    COLOR_MIN_SAT: 0.72,
+    COLOR_LIGHT_SHIFT: 0.18,
+    COLOR_DARK_SHIFT: 0.16
+    /*Change #4 Ends*/
   }),
 
   COLORS: Object.freeze({
@@ -166,7 +179,10 @@ const COMET_CONFIG = Object.freeze({
     hudTipRgb: '212, 175, 55',
     eyeFill: '#10131c',
     eyeHighlight: '#ffffff',
-    cheekFill: 'rgba(255, 138, 170, 0.55)'
+    cheekFill: 'rgba(255, 138, 170, 0.55)',
+
+    /*Change #4*/
+    idleHeadRgb: Object.freeze([95, 155, 255])
   })
 });
 /*Change #2 ends*/

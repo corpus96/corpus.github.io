@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" width="900" height="180">
+  <defs>
+    <linearGradient id="skyBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#050505" />
+      <stop offset="45%" stop-color="#07090f" />
+      <stop offset="100%" stop-color="#0a0d1a" />
+    </linearGradient>
+    <radialGradient id="goldHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(212,175,55,0.32)" />
+      <stop offset="100%" stop-color="rgba(212,175,55,0)" />
+    </radialGradient>
+    <radialGradient id="rockGrad" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#5a5f6b" />
+      <stop offset="100%" stop-color="#2a2d35" />
+    </radialGradient>
+    <radialGradient id="cometGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(93,134,229,0.44)" />
+      <stop offset="100%" stop-color="rgba(93,134,229,0)" />
+    </radialGradient>
+    <radialGradient id="cometBody" cx="32%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="rgb(174,194,240)" />
+      <stop offset="55%" stop-color="rgb(93,134,229)" />
+      <stop offset="100%" stop-color="rgb(29,85,211)" />
+    </radialGradient>
+    <linearGradient id="tailOuter" x1="1" y1="0.5" x2="0" y2="0.5">
+      <stop offset="0%" stop-color="rgba(29,85,211,0.62)" />
+      <stop offset="45%" stop-color="rgba(68,84,128,0.42)" />
+      <stop offset="100%" stop-color="rgba(42,46,56,0)" />
+    </linearGradient>
+    <linearGradient id="tailMid" x1="1" y1="0.5" x2="0" y2="0.5">
+      <stop offset="0%" stop-color="rgba(93,134,229,0.8)" />
+      <stop offset="60%" stop-color="rgba(68,84,128,0.35)" />
+      <stop offset="100%" stop-color="rgba(42,46,56,0)" />
+    </linearGradient>
+    <linearGradient id="tailInner" x1="1" y1="0.5" x2="0" y2="0.5">
+      <stop offset="0%" stop-color="rgba(174,194,240,0.78)" />
+      <stop offset="100%" stop-color="rgba(93,134,229,0)" />
+    </linearGradient>
+  </defs>
+  <rect width="900" height="180" fill="url(#skyBg)" />
+  <line x1="0" y1="0.5" x2="900" y2="0.5" stroke="rgba(255,255,255,0.12)" />
+  <circle cx="30" cy="22" r="0.9" fill="rgba(222,228,242,0.55)" />
+  <circle cx="64" cy="140" r="0.8" fill="rgba(222,228,242,0.55)" />
+  <circle cx="120" cy="66" r="0.7" fill="rgba(222,228,242,0.55)" />
+  <circle cx="152" cy="150" r="1" fill="rgba(222,228,242,0.55)" />
+  <circle cx="190" cy="26" r="0.7" fill="rgba(222,228,242,0.55)" />
+  <circle cx="255" cy="148" r="0.9" fill="rgba(222,228,242,0.55)" />
+  <circle cx="290" cy="34" r="0.8" fill="rgba(222,228,242,0.55)" />
+  <circle cx="355" cy="68" r="1" fill="rgba(222,228,242,0.55)" />
+  <circle cx="410" cy="152" r="0.8" fill="rgba(222,228,242,0.55)" />
+  <circle cx="438" cy="94" r="0.7" fill="rgba(222,228,242,0.55)" />
+  <circle cx="510" cy="24" r="0.9" fill="rgba(222,228,242,0.55)" />
+  <circle cx="545" cy="142" r="0.8" fill="rgba(222,228,242,0.55)" />
+  <circle cx="588" cy="58" r="0.7" fill="rgba(222,228,242,0.55)" />
+  <circle cx="625" cy="26" r="1" fill="rgba(222,228,242,0.55)" />
+  <circle cx="695" cy="92" r="0.8" fill="rgba(222,228,242,0.55)" />
+  <circle cx="730" cy="154" r="0.7" fill="rgba(222,228,242,0.55)" />
+  <circle cx="760" cy="28" r="0.9" fill="rgba(222,228,242,0.55)" />
+  <circle cx="835" cy="126" r="0.8" fill="rgba(222,228,242,0.55)" />
+  <circle cx="875" cy="44" r="0.7" fill="rgba(222,228,242,0.55)" />
+  <circle cx="78" cy="36" r="13.440000000000001" fill="url(#goldHalo)" /><path d="M 78 31.8 Q 78 36 82.2 36 Q 78 36 78 40.2 Q 78 36 73.8 36 Q 78 36 78 31.8 Z" fill="rgba(242,212,110,0.85)" />
+  <circle cx="312" cy="134" r="11.520000000000001" fill="url(#goldHalo)" /><path d="M 312 130.4 Q 312 134 315.6 134 Q 312 134 312 137.6 Q 312 134 308.4 134 Q 312 134 312 130.4 Z" fill="rgba(242,212,110,0.85)" />
+  <circle cx="462" cy="42" r="12.8" fill="url(#goldHalo)" /><path d="M 462 38 Q 462 42 466 42 Q 462 42 462 46 Q 462 42 458 42 Q 462 42 462 38 Z" fill="rgba(242,212,110,0.85)" />
+  <circle cx="640" cy="128" r="10.88" fill="url(#goldHalo)" /><path d="M 640 124.6 Q 640 128 643.4 128 Q 640 128 640 131.4 Q 640 128 636.6 128 Q 640 128 640 124.6 Z" fill="rgba(242,212,110,0.85)" />
+  <circle cx="790" cy="62" r="12.16" fill="url(#goldHalo)" /><path d="M 790 58.2 Q 790 62 793.8 62 Q 790 62 790 65.8 Q 790 62 786.2 62 Q 790 62 790 58.2 Z" fill="rgba(242,212,110,0.85)" />
+  <line x1="60" y1="14.0" x2="106" y2="14.0" stroke="rgba(174,194,240,0.16)" stroke-width="1.4" stroke-linecap="round" />
+  <line x1="197" y1="67.7" x2="267" y2="67.7" stroke="rgba(174,194,240,0.24)" stroke-width="1.4" stroke-linecap="round" />
+  <line x1="334" y1="121.4" x2="428" y2="121.4" stroke="rgba(174,194,240,0.32)" stroke-width="1.4" stroke-linecap="round" />
+  <line x1="471" y1="23.1" x2="589" y2="23.1" stroke="rgba(174,194,240,0.16)" stroke-width="1.4" stroke-linecap="round" />
+  <line x1="608" y1="76.8" x2="654" y2="76.8" stroke="rgba(174,194,240,0.24)" stroke-width="1.4" stroke-linecap="round" />
+  <line x1="745" y1="130.5" x2="815" y2="130.5" stroke="rgba(174,194,240,0.32)" stroke-width="1.4" stroke-linecap="round" />
+  <line x1="122" y1="32.2" x2="216" y2="32.2" stroke="rgba(174,194,240,0.16)" stroke-width="1.4" stroke-linecap="round" />
+  <line x1="259" y1="85.9" x2="377" y2="85.9" stroke="rgba(174,194,240,0.24)" stroke-width="1.4" stroke-linecap="round" />
+  <line x1="396" y1="139.6" x2="442" y2="139.6" stroke="rgba(174,194,240,0.32)" stroke-width="1.4" stroke-linecap="round" />
+  <line x1="533" y1="41.3" x2="603" y2="41.3" stroke="rgba(174,194,240,0.16)" stroke-width="1.4" stroke-linecap="round" />
+  <line x1="670" y1="95.0" x2="764" y2="95.0" stroke="rgba(174,194,240,0.24)" stroke-width="1.4" stroke-linecap="round" />
+  <line x1="807" y1="148.7" x2="925" y2="148.7" stroke="rgba(174,194,240,0.32)" stroke-width="1.4" stroke-linecap="round" />
+  <circle cx="430" cy="112" r="16" fill="url(#rockGrad)" stroke="rgba(14,18,34,0.9)" stroke-width="1.2" /><circle cx="425" cy="108" r="3.8" fill="rgba(14,18,34,0.48)" /><circle cx="435" cy="115" r="2.8" fill="rgba(14,18,34,0.48)" /><circle cx="429" cy="118" r="2.2" fill="rgba(14,18,34,0.48)" />
+  <circle cx="615" cy="58" r="13" fill="url(#rockGrad)" stroke="rgba(14,18,34,0.9)" stroke-width="1.2" /><circle cx="619" cy="55" r="3.2" fill="rgba(14,18,34,0.48)" /><circle cx="611" cy="62" r="2.4" fill="rgba(14,18,34,0.48)" /><circle cx="616" cy="63" r="1.9" fill="rgba(14,18,34,0.48)" />
+  <circle cx="745" cy="118" r="19" fill="url(#rockGrad)" stroke="rgba(14,18,34,0.9)" stroke-width="1.2" /><circle cx="739" cy="115" r="4.4" fill="rgba(14,18,34,0.48)" /><circle cx="751" cy="123" r="3.5" fill="rgba(14,18,34,0.48)" /><circle cx="746" cy="111" r="2.6" fill="rgba(14,18,34,0.48)" />
+  <!-- Stretched 3-ribbon boost tail -->
+  <path d="M 215 60 Q 140 64 43 74 Q 140 84 215 88 Z" fill="url(#tailOuter)" />
+  <path d="M 215 66 Q 155 60 73 70 Q 153 78 215 82 Z" fill="url(#tailMid)" />
+  <path d="M 215 69 Q 167 83 105 79 Q 169 76 215 79 Z" fill="url(#tailInner)" />
+  <!-- Comet halo + glossy body + kawaii face -->
+  <circle cx="215" cy="74" r="42" fill="url(#cometGlow)" />
+  <circle cx="215" cy="74" r="15" fill="url(#cometBody)" stroke="rgba(14,18,34,0.9)" stroke-width="1.4" />
+  <ellipse cx="209.5" cy="67.5" rx="4.5" ry="2.3" transform="rotate(-34 209.5 67.5)" fill="rgba(255,255,255,0.65)" />
+  <ellipse cx="207.5" cy="77.2" rx="2.3" ry="1.4" fill="rgba(255,138,170,0.55)" />
+  <ellipse cx="223.5" cy="77.2" rx="2.3" ry="1.4" fill="rgba(255,138,170,0.55)" />
+  <ellipse cx="211.4" cy="73.4" rx="2.4" ry="2.9" fill="#10131c" />
+  <circle cx="210.6" cy="72.4" r="0.95" fill="#ffffff" />
+  <ellipse cx="220.8" cy="73.4" rx="2.4" ry="2.9" fill="#10131c" />
+  <circle cx="220" cy="72.4" r="0.95" fill="#ffffff" />
+  <path d="M 214.2 77.6 Q 216.2 79.8 218.2 77.6" fill="none" stroke="#10131c" stroke-width="1.25" stroke-linecap="round" />
+  <!-- Top-left label + Top-right HUD (HUD boost stays blue per spec) -->
+  <text x="16" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="rgba(174,194,240,0.85)" letter-spacing="0.6">BLUE  (from #39528b -> #5d86e5 | sky 5.69:1)</text>
+  <text x="884" y="24" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="rgba(253,230,138,0.88)">450 light years</text>
+  <text x="884" y="42" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="rgba(212,175,55,0.72)">best 3101 light years</text>
+  <text x="884" y="60" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="rgba(169,203,255,0.92)">boost »</text>
+  <!-- Bottom-right restart pill -->
+  <rect x="752" y="142" width="132" height="26" rx="13" fill="rgba(212,175,55,0.06)" stroke="rgba(212,175,55,0.35)" />
+  <text x="818" y="159" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="rgba(253,230,138,0.78)">✦ restart game P</text>
+</svg>
