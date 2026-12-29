@@ -21,7 +21,7 @@ Yes. Side-scrolling dodge games are basically the "Hello World" of browser games
 
 ## 1. Summary
 
-When the visitor reaches the footer sky, a small gold pill fades in that says **✦ click to play `P`**. Clicking it (or pressing `P`) freezes the comet on the left side. The sky starts scrolling, and charcoal asteroids drift in from the right. Clicking above or below the comet makes it glide to that height (arrow keys and `W`/`S` work too). It gets faster over time. The score is distance in "light-years", and your personal best lives in `localStorage`. If you hit a rock, you get **"bonk."**, the comet closes its eyes, and you can click to retry or press `Esc` to go back to the calm wandering comet.
+When the visitor reaches the footer sky, a small gold pill fades in that says **✦ click to play `P`**. Clicking it (or pressing `P`) freezes the comet on the left side. The sky starts scrolling, and charcoal asteroids drift in from the right. Clicking above or below the comet makes it glide to that height (arrow keys and `W`/`S` work too). It gets faster over time, and you can double-tap `→` (or `D`) to boost, then tap `←` (or `A`) to cruise again. While you play, the pill turns into **restart game**. The score is distance in "light-years", and your personal best lives in `localStorage`. If you hit a rock, you get **"bonk."**, the comet closes its eyes, and you can click to retry or press `Esc` to go back to the calm wandering comet.
 
 ---
 
@@ -152,7 +152,7 @@ In the `<style>` block, right after the `.comet-sky.is-visible .comet-hint` rule
 .comet-play {
   position: absolute;
   right: 20px;
-  bottom: 34px;
+  bottom: 12px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -173,7 +173,19 @@ In the `<style>` block, right after the `.comet-sky.is-visible .comet-hint` rule
 }
 ```
 
-Why: It sits just above the existing hint, uses the same gold, and starts invisible. The 1.2s delay lets the hint text appear first, then the pill shows up like a polite encore.
+Why: It sits in the bottom-right corner, uses the same gold, and starts invisible. The 1.2s delay lets the hint text appear first, then the pill shows up like a polite encore.
+
+**Step 5b: Lift the hint above the pill**
+Find the **existing** `.comet-hint` rule (the one that already styles "you made it to the end…") and change its `bottom` value:
+
+```css
+.comet-hint {
+  /* …everything else stays… */
+  bottom: 48px;   /* was 12px: the pill now owns the bottom edge */
+}
+```
+
+Why: Reading order is hint first, button second. Rule of thumb: `bottom` = pill height + ~16px. If you made the fonts bigger, nudge the number up until they stop touching.
 
 **Step 6: Fade it in when the sky is on screen**
 
@@ -231,21 +243,30 @@ Why: A slow 2.8s breath at 28% opacity catches the eye without looking like a ca
 
 Why: Telling a phone user to "press P" is a cruel joke.
 
-**Step 10: Hide the hints while playing**
+**Step 10: Hide the hint (but keep the pill) while playing**
+Put this at the **very end** of the comet CSS, after the `.is-visible .comet-play` rule from Step 6:
 
 ```css
 .comet-sky.is-playing { touch-action: none; }
-.comet-sky.is-playing .comet-hint,
-.comet-sky.is-playing .comet-play {
+
+.comet-sky.is-playing .comet-hint {
   opacity: 0;
   pointer-events: none;
   transition-delay: 0s;
 }
+
+.comet-sky.is-playing .comet-play {
+  animation: none;        /* stop the glow, the player is busy */
+  opacity: 0.75;          /* calmer than the idle pill, still clickable */
+  transition-delay: 0s;
+}
 ```
 
-Why: The game draws its own HUD. `transition-delay: 0s` overrides the 1.2s delay so the pill disappears immediately. `touch-action: none` stops the page from scrolling while a finger is steering.
+Why: The game draws its own HUD, so the hint goes away. The pill stays as a quiet "restart game" button (its label changes in Step 14b). `touch-action: none` stops the page from scrolling while a finger is steering.
 
-> **Checkpoint:** Scroll to the bottom. The hint appears, then about a second later the pill fades in and starts breathing softly. Clicking it does nothing yet, and the comet also flies to it. Step 15 fixes that.
+Order matters: `.comet-sky.is-visible .comet-play` and `.comet-sky.is-playing .comet-play` have the same specificity, so the **later one wins**. If your `is-playing` rules sit above the `is-visible` ones, the pill ignores them and keeps glowing at full strength during play.
+
+> **Checkpoint:** Scroll to the bottom. The hint appears, then about a second later the pill fades in **below it** and starts breathing softly. Clicking it does nothing yet, and the comet also flies to it. Step 15 fixes that.
 
 ---
 
@@ -348,6 +369,41 @@ function exitGame() {
 
 Why: `exitGame` hands control back to the original wandering code, so the easter egg goes back to being an easter egg.
 
+**Step 14b: Make the pill say "restart game" during a run**
+First the HTML. In `index.html`, wrap the pill's text in a span with an id, so JS can swap it without touching the star:
+
+```html
+<button id="cometPlay" class="comet-play" type="button">
+  <span aria-hidden="true">&#10022;</span>
+  <span id="cometPlayLabel">click or press <kbd>P</kbd> to play a minigame</span>
+</button>
+```
+
+Then the JS. Right below `const playBtn = …` (Step 11), add:
+
+```js
+const playLabel = document.getElementById('cometPlayLabel');
+const LABEL_PLAY = 'click or press <kbd>P</kbd> to play a minigame';
+const LABEL_RESTART = 'restart game <kbd>P</kbd>';
+
+function setPillLabel(html) {
+  playLabel.innerHTML = html;   // static strings only, never user input
+}
+```
+
+Now call it from Step 14's functions. Add one line at the end of `startGame()` and `exitGame()`:
+
+```js
+// startGame():
+setPillLabel(LABEL_RESTART);
+
+// exitGame():
+setPillLabel(LABEL_PLAY);
+resetTrail();   // also drop the in-game trail, it's the wrong shape for wandering
+```
+
+Why: `startGame()` already resets everything, so clicking the pill mid-run *is* a restart, and the label just says so. `Esc` hands the pill back to its original wording. `P` mid-run will restart as well, see Step 18b.
+
 **Step 15: Wire up the button**
 Below those functions:
 
@@ -413,6 +469,15 @@ if (game.mode === 'over' && (key === 'p' || key === ' ' || key === 'enter')) {
 if (game.mode !== 'idle' && key === 'escape') { exitGame(); return; }
 ```
 
+**Step 18b: `P` restarts mid-run**
+The pill says "restart game `P`", so the key should do it. Add this line **below** the `idle` line from Step 18:
+
+```js
+if (game.mode === 'playing' && key === 'p') { startGame(); return; }
+```
+
+Why: A label that promises a shortcut the keyboard doesn't honor is a small lie. Small lies in UI are how bug reports are born.
+
 **Step 19: Up and down keys**
 Right below that:
 
@@ -474,6 +539,29 @@ comet.angle = clamp(dy * 0.01, -0.5, 0.5);
 ```
 
 Why: This is the same exponential smoothing your cruise speed uses, so the comet eases instead of teleporting. Setting `angle` makes its face look where it's going, and your `drawComet()` already uses it. Re-setting `x` every frame handles window resizes.
+
+**Step 22b: Let the comet blink again (eyes stuck shut after a bonk)**
+The bug: after a crash, `updateGame` sets `comet.blinkT = 0.2` every frame (Step 20). Only the *idle* `update()` ever counts `blinkT` back down, so after a retry the comet keeps its eyes closed forever.
+
+Fix 1, reset blink state at the end of `startGame()`:
+
+```js
+comet.blinkT = 0;
+comet.nextBlink = rand(2.5, 6);
+```
+
+Fix 2, in `updateGame`, right below the Step 22 lines, give the playing mode its own blink timer:
+
+```js
+comet.nextBlink -= dt;
+if (comet.nextBlink <= 0) {
+  comet.blinkT = 0.14;
+  comet.nextBlink = rand(2.5, 6);
+}
+comet.blinkT = Math.max(0, comet.blinkT - dt);
+```
+
+Why: Each mode must tick every timer it uses. The `over` branch returns before reaching this code, so the dizzy eyes still stay shut on the game-over screen.
 
 **Step 23: Stream the tail behind it**
 
@@ -661,8 +749,9 @@ Why: Same font, same gold, same corner as the original hint. It looks like it wa
 Replace `// (tip + game over next)` with:
 
 ```js
-if (game.mode === 'playing' && game.time < 3.5) {
-  const a = Math.min(1, 3.5 - game.time) * 0.55;
+const TIP_SECONDS = 8;   // how long the tip stays on screen
+if (game.mode === 'playing' && game.time < TIP_SECONDS) {
+  const a = Math.min(1, TIP_SECONDS - game.time) * 0.55;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'bottom';
   ctx.fillStyle = `rgba(212, 175, 55, ${a})`;
@@ -671,7 +760,7 @@ if (game.mode === 'playing' && game.time < 3.5) {
 // (game over overlay next)
 ```
 
-Why: It explains the controls once and then fades out during the last second. Nobody reads a manual for a footer.
+Why: It explains the controls once, stays for 8 seconds so people can actually find `esc to exit`, then fades out during the last second. Want it longer? Raise `TIP_SECONDS`. Nobody reads a manual for a footer.
 
 **Step 34: The game over overlay**
 Replace `// (game over overlay next)` with:
@@ -704,12 +793,166 @@ if (game.mode !== 'idle') drawHud();
 
 ---
 
+### Level 7b: Boost mode (bonus)
+
+Double-tap `→` (or `D`) to fly faster, tap `←` (or `A`) to go back to normal speed. It touches state, keys, update and drawing, so it lives in its own level. It's labeled "7b" so none of the step numbers above move.
+
+**Step 35b: Add the boost state**
+In the `RUN` object (Step 11), add two numbers:
+
+```js
+boostMax: 1.8,      // speed multiplier while boosted
+doubleTapMs: 300    // max gap between two taps
+```
+
+In the `game` object (Step 13), add four fields:
+
+```js
+boost: false,   // is boost switched on?
+boostMul: 1,    // smoothed multiplier actually applied: 1 → boostMax
+lastRight: 0,   // timestamp of the last → / D press
+scroll: 0       // total pixels scrolled, drives the speed lines
+```
+
+Why: `boost` is the player's intention, `boostMul` is what the world does about it. Keeping them apart lets us ease in and out instead of snapping.
+
+**Step 35c: Reset it on every run**
+Add these lines to both `startGame()` and `exitGame()`:
+
+```js
+game.boost = false;
+game.boostMul = 1;
+game.lastRight = 0;
+game.scroll = 0;
+```
+
+Why: A new run should never inherit the last run's turbo.
+
+**Step 35d: Detect the double tap**
+Inside the `if (game.mode === 'playing') {` block from Step 19, below the up/down keys, add:
+
+```js
+if (key === 'arrowright' || key === 'd') {
+  e.preventDefault();
+  if (!e.repeat) {   // ignore the key auto-repeat from holding it down
+    if (e.timeStamp - game.lastRight < RUN.doubleTapMs) game.boost = true;
+    game.lastRight = e.timeStamp;
+  }
+}
+if (key === 'arrowleft' || key === 'a') {
+  e.preventDefault();
+  game.boost = false;
+}
+```
+
+Why: Two presses less than 300ms apart count as a double tap. Without the `e.repeat` check, simply holding the key would turn boost on.
+
+**Step 35e: Make the world use the boosted speed**
+In `updateGame`, keep the `game.speed = Math.min(…)` line from Step 21, and replace the `distance` line right below it, so the block becomes:
+
+```js
+// (your existing game.speed = Math.min(...) line stays here)
+game.boostMul += ((game.boost ? RUN.boostMax : 1) - game.boostMul) * (1 - Math.exp(-dt * 4));
+const v = game.speed * game.boostMul;   // the speed used this frame
+game.scroll += v * dt;
+game.distance += (v * dt) / 10;
+```
+
+Then swap `game.speed` for `v` in three more places:
+
+```js
+// Step 23 (tail):   p.x -= v * dt;
+// Step 24 (stars):  s.x -= v * dt * (s.gold ? 0.35 : 0.18);
+// Step 28 (rocks):  k.x -= v * dt;
+```
+
+And in Step 27 (spawn timer) make rocks keep coming at the same *distance* apart:
+
+```js
+game.spawnIn -= dt * game.boostMul;
+```
+
+Why: Boost multiplies everything that scrolls, so stars, tail and rocks all rush by together, and distance grows faster (more risk, more reward). Keep `boostMax` around 2 or lower: much higher and a rock can jump past the comet between two frames.
+
+**Step 35f: Show it**
+Three small visual cues so boost *feels* like boost.
+
+1) Stretch the tail. In `drawTail()`, add the first line and multiply the first number of each `drawRibbon` call by `k`:
+
+```js
+const k = 1 + (game.boostMul - 1) * 0.9;   // 1 normally, ~1.7 when boosted
+drawRibbon(r * 6.4 * k, 0.95, 0.0, [ /* …same colors… */ ], t, 0);
+drawRibbon(r * 5.2 * k, 0.62, 0.55, [ /* … */ ], t, 1.7);
+drawRibbon(r * 4.0 * k, 0.36, -0.5, [ /* … */ ], t, 3.4);
+```
+
+2) Speed lines. Below `drawRocks()`, add:
+
+```js
+function drawSpeedLines() {
+  const k = (game.boostMul - 1) / (RUN.boostMax - 1);   // 0 → 1
+  if (game.mode === 'idle' || k < 0.05) return;
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineWidth = 1.2;
+  ctx.strokeStyle = `rgba(169, 203, 255, ${0.28 * k})`;
+  for (let i = 0; i < 14; i++) {
+    const y = 8 + ((i * 53.7) % (H - 16));
+    const len = (28 + (i % 4) * 16) * (0.6 + k);
+    const x = W - ((game.scroll * (1.2 + (i % 3) * 0.3) + i * 97) % (W + 160)) + 80;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + len, y);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+```
+
+Call it in `frame()` right after `drawStars(t);`:
+
+```js
+drawSpeedLines();
+```
+
+3) A tiny HUD label. In `drawHud()`, right below the `best … ly` line, add:
+
+```js
+if (game.boost && game.mode === 'playing') {
+  ctx.fillStyle = 'rgba(169, 203, 255, 0.9)';
+  ctx.fillText('boost »', W - 16, 44);
+}
+```
+
+Why: The lines are deterministic (no random arrays to manage), they fade in with `boostMul`, and they scroll with `game.scroll`, so they speed up exactly when the world does.
+
+**Step 35g: Update the tip text**
+In Step 33, change the tip string to mention the new keys:
+
+```js
+ctx.fillText('click above or below · →→ boost · ← slow down · esc to exit', W / 2, H - 12);
+```
+
+> **Checkpoint:** Start a run and tap `→` twice quickly.
+>
+> - Stars, rocks and tail speed up smoothly, not in a snap.
+> - The tail stretches and faint blue speed lines streak by.
+> - `boost »` appears under your best score, and the score climbs faster.
+> - Tap `←` (or `A`): everything eases back to normal and the lines fade.
+> - `Esc` or a retry starts with boost off.
+
+---
+
 ### Level 8: Test and ship
 
 **Step 36: Run through the test checklist**
 In the browser, check each of these:
 - [ ] Desktop: start with the pill, start with `P`, steer with clicks, arrows, `W` and `S`.
 - [ ] Typing `p` in the contact/mail form does **not** start the game.
+- [ ] The pill sits **below** the "you made it to the end" hint, and says "restart game" while you play. `Esc` brings back the original wording.
+- [ ] Crash, retry: the comet's eyes open again and it blinks now and then.
+- [ ] Press `Esc`, then watch the wandering comet for a minute or two: the tail never disappears.
+- [ ] Double-tap `→`/`D` to boost, `←`/`A` to slow down. Holding `→` down does **not** boost.
 - [ ] `Cmd+P` still opens the print dialog.
 - [ ] Scroll the footer off screen mid-game: it pauses, because `frame()` only updates while `visible` and `dt` is capped. Scroll back and you can keep going.
 - [ ] Resize the window mid-game: the comet stays at 16% of the width.

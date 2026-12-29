@@ -1,4 +1,27 @@
 <!DOCTYPE html>
+<!--
+=====================================================================
+Change Log - index.html
+=====================================================================
+change no: #1
+description: Fix disappearing comet tail while wandering by comparing against trail[1]
+
+change no: #2
+description: Extract hardcoded strings, colors, and tuning values into js/comet-constants.js
+
+change no: #3
+description: Fix comet pill CSS ordering, glow animation unit (2.8s), clickable restart state, and kbd chip styling
+
+change no: #4
+description: Fix setPillLabel typo, wire play/restart pill labels in startGame and exitGame, restore P/Esc handlers, and allow P mid-run restart
+
+change no: #5
+description: Fix comet eyes staying closed after bonk retry and keep HUD tip visible for TIP_SECONDS (8s)
+
+change no: #6
+description: Complete boost mode across tail, stars, rocks, and spawns; add speed lines, tail stretch, boost HUD label, and updated tip
+=====================================================================
+-->
 <html lang="en" class="dark scroll-smooth">
 
 <head>
@@ -321,7 +344,7 @@
     .comet-hint {
       position: absolute;
       right: 20px;
-      bottom: 12px;
+      bottom: 48px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 13.5px;
       letter-spacing: 0.08em;
@@ -335,28 +358,17 @@
       color: rgba(212, 175, 55, 0.7);
     }
 
-    /*Hide any HUD while playing*/
-    .comet-sky.is-playing {
-      touch-action: none
-    }
-
-    .comet-sky.is-playing .comet-hint,
-    .comet-sky.is-playing .comet-play {
-      opacity: 0;
-      pointer-events: none;
-      transition-delay: 0s;
-    }
-
+    /*Change #3 start*/
     .comet-play {
       position: absolute;
       right: 20px;
-      bottom: 34px;
+      bottom: 12px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 5px 12px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
+      font-size: 11px;
       letter-spacing: 0.08em;
       color: rgba(253, 230, 138, 0.85);
       background: rgba(212, 175, 55, 0.06);
@@ -366,7 +378,8 @@
       opacity: 0;
       transform: translateY(4px);
       pointer-events: none;
-      transition: opacity 1s ease 1.2s, transform 1s ease 1.2s, background 200ms ease, border-color 200ms ease;
+      transition: opacity 1s ease 1.2s, transform 1s ease 1.2s,
+        background 200ms ease, border-color 200ms ease;
     }
 
     .comet-play:hover,
@@ -376,12 +389,42 @@
       outline: none;
     }
 
+    .comet-play kbd {
+      font-family: inherit;
+      font-size: 10px;
+      padding: 1px 5px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 4px;
+      color: rgba(212, 175, 55, 0.8);
+    }
+
     .comet-sky.is-visible .comet-play {
       opacity: 1;
       transform: none;
       pointer-events: auto;
-      animation: cometPlayGlow 2.8 ease-in-out 2.2s infinite;
+      animation: cometPlayGlow 2.8s ease-in-out 2.2s infinite;
     }
+
+    /* Hide the hint while playing, keep the pill clickable as restart */
+    .comet-sky.is-playing {
+      touch-action: none;
+    }
+
+    .comet-sky.is-playing .comet-hint {
+      opacity: 0;
+      pointer-events: none;
+      transition-delay: 0s;
+    }
+
+    .comet-sky.is-playing .comet-play {
+      animation: none;
+      opacity: 0.75;
+      pointer-events: auto;
+      transition-delay: 0s;
+      font-size: 13px;
+    }
+
+    /*Change #3 ends*/
 
     /* Company Logos inside button: dark gray by default, subtle gold tint on button hover */
     .company-logo-strip svg,
@@ -1845,13 +1888,17 @@
 
     <!-- Button and shorctur to begin the minigame-->
     <button id="cometPlay" class="comet-play" type="button">
-      <span aria-hidden="true">&#10022;</span> click or press <kbd>P</kbd> to play a minigame
+      <span aria-hidden="true">&#10022;</span>
+      <span id="cometPlayLabel">click or press <kbd>P</kbd> to play a minigame</span>
     </button>
   </div>
 
   <!-- ===================================================================== -->
   <!-- SCRIPTS: 3D Point-Cloud Cube, Material Design Ripples, Tabs & Reveal  -->
   <!-- ===================================================================== -->
+  <!-- Change #2 start: Shared comet constants -->
+  <script src="js/comet-constants.js"></script>
+  <!-- Change #2 ends -->
   <script>
     // Initialize Lucide icons
     lucide.createIcons();
@@ -2647,42 +2694,52 @@
       update();
     })();
 
-    // =====================================================================
-    // Easter Egg: Starry Night Comet
-    // A cute blue & charcoal comet glides slowly and constantly across a
-    // twinkling night sky. Clicking the sky sends it gently to that spot,
-    // then it resumes its calm wandering.
-    // =====================================================================
+    /*
+    =====================================================================
+    Easter Egg: Starry Night Comet & Runner Minigame
+    A cute blue & charcoal comet glides slowly and constantly across a
+    twinkling night sky. Clicking the sky sends it gently to that spot,
+    then it resumes its calm wandering. Clicking the pill or pressing P
+    starts the Comet Runner minigame.
+    =====================================================================
+    */
     (function initCometSky() {
-      const sky = document.getElementById('cometSky');
-      const canvas = document.getElementById('cometCanvas');
+      /*Change #2 start*/
+      if (typeof COMET_CONFIG === 'undefined') return;
+      const {
+        DOM_IDS,
+        CSS_CLASSES,
+        STORAGE_KEYS,
+        MODES,
+        KEYS,
+        IGNORED_TAGS,
+        LABELS,
+        FONTS,
+        RUN,
+        COLORS
+      } = COMET_CONFIG;
+
+      const sky = document.getElementById(DOM_IDS.SKY);
+      const canvas = document.getElementById(DOM_IDS.CANVAS);
       if (!sky || !canvas) return;
 
       const ctx = canvas.getContext('2d');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      const CRUISE_SPEED = reduceMotion ? 16 : 34;  // px/s, slow & constant
-      const GUIDED_SPEED = reduceMotion ? 24 : 52;  // px/s when heading to a click
-      const TURN_RATE = 1.5;                         // rad/s, keeps turns soft and curvy
+      const CRUISE_SPEED = reduceMotion ? 16 : 34;  /* px/s, slow & constant */
+      const GUIDED_SPEED = reduceMotion ? 24 : 52;  /* px/s when heading to a click */
+      const TURN_RATE = 1.5;                        /* rad/s, keeps turns soft and curvy */
 
-      /*Tweak game settings*/
-      const playBtn = document.getElementById('cometPlay');
-      const BEST_KEY = 'cometRunnerBest';
-      const RUN = {
-        startSpeed: 180,
-        maxSpeed: 520,
-        acceleration: 8,
-        cometX: 0.16
-      };
+      const playBtn = document.getElementById(DOM_IDS.PLAY_BTN);
+      const playLabel = document.getElementById(DOM_IDS.PLAY_LABEL);
+      /*Change #2 ends*/
 
-      const COLORS = {
-        head: '#5f9bff',
-        headLight: '#a9cbff',
-        headDark: '#3a6fd4',
-        outline: 'rgba(14, 18, 34, 0.9)',
-        gold: [212, 175, 55],
-        goldLight: [253, 230, 138]
-      };
+      /*Change #4 start*/
+      function setPillLabel(html) {
+        if (playLabel)
+          playLabel.innerHTML = html;
+      }
+      /*Change #4 ends*/
 
       let W = 0;
       let H = 0;
@@ -2697,12 +2754,12 @@
         x: 0, y: 0, angle: -0.12, speed: CRUISE_SPEED, r: 13,
         trail: [], blinkT: 0, nextBlink: 3, initialized: false
       };
-      let target = null;          // { x, y, guided, since }
+      let target = null;          /* { x, y, guided, since } */
       const ring = { x: 0, y: 0, alpha: 0, active: false };
 
-      /*Mini game state object*/
+      /* Mini game state object */
       const game = {
-        mode: 'idle',      // 'idle' | 'playing' | 'over'
+        mode: MODES.IDLE,      /* idle | playing | over */
         speed: 0,
         distance: 0,
         time: 0,
@@ -2711,7 +2768,16 @@
         spawnIn: 0,
         rocks: [],
         best: loadBestScore(),
-        newBest: false
+        newBest: false,
+
+        /*
+           - boost is the player intention
+           - boostMul is what the game world applies
+        */
+        boost: false,
+        boostMul: 1,
+        lastRight: 0,
+        scroll: 0
       };
 
       const rand = (a, b) => a + Math.random() * (b - a);
@@ -2736,10 +2802,10 @@
 
       function resetTrail() {
         comet.trail = [];
-        for (let i = 0; i < 52; i++) {
+        for (let i = 0; i < RUN.TRAIL_INIT_POINTS; i++) {
           comet.trail.push({
-            x: comet.x - Math.cos(comet.angle) * i * 1.8,
-            y: comet.y - Math.sin(comet.angle) * i * 1.8
+            x: comet.x - Math.cos(comet.angle) * i * RUN.TRAIL_STEP_PX,
+            y: comet.y - Math.sin(comet.angle) * i * RUN.TRAIL_STEP_PX
           });
         }
       }
@@ -2770,7 +2836,7 @@
       function pickWanderTarget() {
         const mx = Math.min(60, W * 0.08);
         const my = Math.min(36, H * 0.22);
-        // Prefer points ahead of the comet so the glide stays calm and continuous
+        /* Prefer points ahead of the comet so the glide stays calm and continuous */
         let best = null;
         for (let i = 0; i < 6; i++) {
           const cand = { x: rand(mx, W - mx), y: rand(my, H - my) };
@@ -2782,27 +2848,43 @@
         target = { x: best.x, y: best.y, guided: false, since: 0 };
       }
 
-      /*Game states*/
+      /* Game states */
       function startGame() {
-        game.mode = 'playing';
-        game.speed = RUN.startSpeed;
+        game.mode = MODES.PLAYING;
+        game.speed = RUN.START_SPEED;
         game.distance = 0;
         game.time = 0;
         game.rocks = [];
-        game.spawnIn = 1.2;
+        game.spawnIn = RUN.SPAWN_START_DELAY;
         game.aimY = H / 2;
-        comet.x = W * RUN.cometX;
+        comet.x = W * RUN.COMET_X_RATIO;
         comet.y = H / 2;
         comet.angle = 0;
         resetTrail();
         sparks.length = 0;
         ring.active = false;
-        sky.classList.add('is-playing');
+        sky.classList.add(CSS_CLASSES.PLAYING);
+
+        /*Change #4 start*/
+        setPillLabel(LABELS.RESTART_PILL);
+        /*Change #4 ends*/
+
+        /*Change #5 start*/
+        comet.blinkT = 0;
+        comet.nextBlink = rand(RUN.BLINK_MIN_SEC, RUN.BLINK_MAX_SEC);
+        /*Change #5 ends*/
+
+        /*Change #6 start*/
+        /* A new run should never inherit the previous boost */
+        game.boost = false;
+        game.boostMul = 1;
+        game.lastRight = 0;
+        game.scroll = 0;
+        /*Change #6 ends*/
       }
 
-
       function endGame() {
-        game.mode = 'over';
+        game.mode = MODES.OVER;
         game.overT = 0;
         const score = Math.floor(game.distance);
         game.newBest = score > game.best;
@@ -2813,15 +2895,28 @@
       }
 
       function exitGame() {
-        game.mode = 'idle';
+        game.mode = MODES.IDLE;
         game.rocks = [];
-        sky.classList.remove('is-playing');
+        sky.classList.remove(CSS_CLASSES.PLAYING);
         pickWanderTarget();
+
+        /*Change #4 start*/
+        setPillLabel(LABELS.PLAY_PILL);
+        resetTrail();
+        /*Change #4 ends*/
+
+        /*Change #6 start*/
+        /* Reset boost state when exiting back to idle */
+        game.boost = false;
+        game.boostMul = 1;
+        game.lastRight = 0;
+        game.scroll = 0;
+        /*Change #6 ends*/
       }
 
-      /*Rock factory*/
+      /* Rock factory */
       function spawnRock() {
-        const r = rand(H * 0.06, H * 0.13);
+        const r = rand(H * RUN.ROCK_RADIUS_MIN_RATIO, H * RUN.ROCK_RADIUS_MAX_RATIO);
         game.rocks.push({
           x: W + r,
           y: rand(r, H - r),
@@ -2831,90 +2926,114 @@
           drift: rand(-12, 12),
           craters: Array.from({ length: 3 }, () => ({
             a: rand(0, Math.PI * 2),
-            d: rand(0.2, 0.55), s: rand(0.15, 0.28)
+            d: rand(0.2, 0.55),
+            s: rand(0.15, 0.28)
           }))
         });
       }
 
-      playBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
-      playBtn.addEventListener('click', startGame);
+      if (playBtn) {
+        playBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+        playBtn.addEventListener('click', startGame);
+      }
 
-      // Click / tap anywhere in the sky to guide the comet there
+      /* Click or tap anywhere in the sky to guide the comet there */
       sky.addEventListener('pointerdown', (e) => {
-
         const rect = sky.getBoundingClientRect();
+        const minY = comet.r + RUN.EDGE_PADDING;
+        const maxY = H - comet.r - RUN.EDGE_PADDING;
 
-        if (game.mode === "playing") {
-          game.aimY = clamp(e.clientY - rect.top, comet.r + 4, H - comet.r - 4);
-
+        if (game.mode === MODES.PLAYING) {
+          game.aimY = clamp(e.clientY - rect.top, minY, maxY);
           return;
         }
 
-        if (game.mode === 'over') {
-          if (game.overT > 0.6)
-            startGame();
-
-          return
+        if (game.mode === MODES.OVER) {
+          if (game.overT > RUN.RETRY_GRACE_SEC) startGame();
+          return;
         }
 
-        const x = clamp(e.clientX - rect.left, comet.r + 4, W - comet.r - 4);
-        const y = clamp(e.clientY - rect.top, comet.r + 4, H - comet.r - 4);
+        const x = clamp(e.clientX - rect.left, comet.r + RUN.EDGE_PADDING, W - comet.r - RUN.EDGE_PADDING);
+        const y = clamp(e.clientY - rect.top, minY, maxY);
         target = { x, y, guided: true, since: 0 };
         ring.x = x;
         ring.y = y;
         ring.active = true;
       });
 
-
-      window.addEventListener('keydown', (e => {
-
-        /* Guardtrails to avoid P from triggering the minigame while someone types or tries to print the page*/
-        if (!visible || e.metaKey || e.ctrlKey || e.altKey)
-          return;
+      window.addEventListener('keydown', (e) => {
+        /* Guardrails to avoid P triggering the minigame while typing or printing */
+        if (!visible || e.metaKey || e.ctrlKey || e.altKey) return;
 
         const el = document.activeElement;
-        if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable))
-          return;
+        if (el && (IGNORED_TAGS.includes(el.tagName) || el.isContentEditable)) return;
 
         const key = e.key.toLowerCase();
 
-        if (game.mode === 'idle' && key === 'p') {
+        /*Change #4 start*/
+        if (game.mode === MODES.IDLE && key === KEYS.PLAY) {
           startGame();
           return;
         }
 
-        if (game.mode === 'over' && (key === 'p' || key === ' ' || key === 'enter')) {
+        if (game.mode === MODES.PLAYING && key === KEYS.PLAY) {
+          startGame();
+          return;
+        }
+
+        if (game.mode === MODES.OVER && (key === KEYS.PLAY || key === KEYS.SPACE || key === KEYS.ENTER)) {
           e.preventDefault();
           startGame();
-
           return;
         }
 
-        if (game.mode !== 'idle' && key === 'escape') {
+        if (game.mode !== MODES.IDLE && key === KEYS.ESCAPE) {
           exitGame();
           return;
         }
+        /*Change #4 ends*/
 
-        /*Arrow Up and Down (W/S) */
-        if (game.mode === 'playing') {
-          const step = H * 0.28;
-          if (key === 'arrowup' || key === 'w') {
+        /* Arrow Up and Down (W/S) plus Boost (Right/D) and Slow Down (Left/A) */
+        if (game.mode === MODES.PLAYING) {
+          const step = H * RUN.KEY_STEP_RATIO;
+          const minY = comet.r + RUN.EDGE_PADDING;
+          const maxY = H - comet.r - RUN.EDGE_PADDING;
+
+          if (key === KEYS.UP || key === KEYS.W) {
             e.preventDefault();
-            game.aimY = clamp(game.aimY - step, comet.r + 4, H - comet.r - 4);
+            game.aimY = clamp(game.aimY - step, minY, maxY);
           }
 
-          if (key === 'arrowdown' || key === 's') {
+          if (key === KEYS.DOWN || key === KEYS.S) {
             e.preventDefault();
-            game.aimY = clamp(game.aimY + step, comet.r + 4, H - comet.r - 4);
+            game.aimY = clamp(game.aimY + step, minY, maxY);
           }
+
+          /*Change #6 start*/
+          /* Detect double tap on Right or D to boost, Left or A to return to normal speed */
+          if (key === KEYS.RIGHT || key === KEYS.D) {
+            e.preventDefault();
+            if (!e.repeat) {
+              if (e.timeStamp - game.lastRight < RUN.DOUBLE_TAP_MS) {
+                game.boost = true;
+              }
+              game.lastRight = e.timeStamp;
+            }
+          }
+
+          if (key === KEYS.LEFT || key === KEYS.A) {
+            e.preventDefault();
+            game.boost = false;
+          }
+          /*Change #6 ends*/
         }
-      }))
+      });
 
       function update(dt, t) {
         if (!target) pickWanderTarget();
         target.since += dt;
 
-        // Smooth steering with a limited turn rate (tightens near a clicked spot so it never orbits)
+        /* Smooth steering with a limited turn rate (tightens near a clicked spot so it never orbits) */
         const distToTarget = Math.hypot(target.x - comet.x, target.y - comet.y);
         const desired = Math.atan2(target.y - comet.y, target.x - comet.x);
         const diff = Math.atan2(Math.sin(desired - comet.angle), Math.cos(desired - comet.angle));
@@ -2928,7 +3047,7 @@
         comet.x += Math.cos(comet.angle) * comet.speed * dt;
         comet.y += Math.sin(comet.angle) * comet.speed * dt + Math.sin(t * 1.3) * 0.08;
 
-        // Keep it inside the sky
+        /* Keep it inside the sky */
         const pad = comet.r + 2;
         if (comet.x < pad || comet.x > W - pad || comet.y < pad || comet.y > H - pad) {
           comet.x = clamp(comet.x, pad, W - pad);
@@ -2942,27 +3061,30 @@
           pickWanderTarget();
         }
 
-        // Trail history for the curved tail
+        /*Change #1 start*/
+        /* Trail history for the curved tail: compare against trail[1] so cruise motion keeps adding points */
         const head = comet.trail[0];
         const prev = comet.trail[1];
-        if (!prev || Math.hypot(prev.x - comet.x, prev.y - comet.y) > 1.5) {
+        if (!prev || Math.hypot(prev.x - comet.x, prev.y - comet.y) > RUN.TRAIL_MIN_DELTA) {
           comet.trail.unshift({ x: comet.x, y: comet.y });
-          if (comet.trail.length > 72)
+          if (comet.trail.length > RUN.TRAIL_MAX_LENGTH) {
             comet.trail.pop();
+          }
         } else {
           head.x = comet.x;
           head.y = comet.y;
         }
+        /*Change #1 ends*/
 
-        // Blinking
+        /* Blinking */
         comet.nextBlink -= dt;
         if (comet.nextBlink <= 0) {
-          comet.blinkT = 0.14;
-          comet.nextBlink = rand(2.5, 6);
+          comet.blinkT = RUN.BLINK_DURATION_SEC;
+          comet.nextBlink = rand(RUN.BLINK_MIN_SEC, RUN.BLINK_MAX_SEC);
         }
         comet.blinkT = Math.max(0, comet.blinkT - dt);
 
-        // Tiny sparkles shed behind the comet
+        /* Tiny sparkles shed behind the comet */
         sparkTimer -= dt;
         if (sparkTimer <= 0 && !reduceMotion) {
           sparkTimer = rand(0.18, 0.4);
@@ -2985,74 +3107,90 @@
         ring.alpha += ((ring.active ? 1 : 0) - ring.alpha) * (1 - Math.exp(-dt * 5));
       }
 
-      function updateGame(dt, t) {
+      function updateGame(dt) {
         game.time += dt;
 
-        if (game.mode === 'over') {
+        if (game.mode === MODES.OVER) {
           game.overT += dt;
 
-          /*shut comet eyes*/
-          comet.blinkT = 0.2;
-
+          /* Shut comet eyes while bonked */
+          comet.blinkT = RUN.OVER_BLINK_SEC;
           return;
         }
 
-        /*Speed ramps slowly toward the cap. Dividing by 10 helps normalize the pixel rate*/
-        game.speed = Math.min(RUN.maxSpeed, game.speed + RUN.acceleration * dt);
-        game.distance += (game.speed * dt) / 10;
+        /*Change #6 start*/
+        /* Speed ramps slowly toward the cap, multiplied by smooth boost factor */
+        game.speed = Math.min(RUN.MAX_SPEED, game.speed + RUN.ACCELERATION * dt);
+        game.boostMul += ((game.boost ? RUN.BOOST_MAX : 1) - game.boostMul) * (1 - Math.exp(-dt * RUN.BOOST_EASING));
+        const v = game.speed * game.boostMul;
+        game.scroll += v * dt;
+        game.distance += (v * dt) / RUN.DISTANCE_DIVISOR;
+        /*Change #6 ends*/
 
-        comet.x = W * RUN.cometX;
+        comet.x = W * RUN.COMET_X_RATIO;
         const dy = game.aimY - comet.y;
-        comet.y += dy * (1 - Math.exp(-dt * 7));
+        comet.y += dy * (1 - Math.exp(-dt * RUN.AIM_EASING));
         comet.angle = clamp(dy * 0.01, -0.5, 0.5);
 
-        /*Stream tail behind the comet*/
-        for (const p of comet.trail) {
-          p.x -= game.speed * dt;
+        /*Change #5 start*/
+        comet.nextBlink -= dt;
+        if (comet.nextBlink <= 0) {
+          comet.blinkT = RUN.BLINK_DURATION_SEC;
+          comet.nextBlink = rand(RUN.BLINK_MIN_SEC, RUN.BLINK_MAX_SEC);
         }
+        comet.blinkT = Math.max(0, comet.blinkT - dt);
+        /*Change #5 ends*/
 
+        /*Change #6 start*/
+        /* Stream tail behind the comet at boosted speed */
+        for (const p of comet.trail) {
+          p.x -= v * dt;
+        }
         comet.trail.unshift({ x: comet.x, y: comet.y });
-
-        if (comet.trail.length > 72) {
+        if (comet.trail.length > RUN.TRAIL_MAX_LENGTH) {
           comet.trail.pop();
         }
 
-        /*Reallocate background stars on the left side so we don't have to allocate new ones*/
+        /* Scroll and recycle background stars with parallax */
         for (const s of stars) {
-          s.x -= game.speed * dt * (s.gold ? 0.35 : 0.18);
+          s.x -= v * dt * (s.gold ? RUN.STAR_PARALLAX_GOLD : RUN.STAR_PARALLAX_DIM);
           if (s.x < -10) {
             s.x = W + 10;
             s.y = rand(6, H - 6);
           }
         }
 
-        /*Spawn rocks on a timer that thightens as the game goes on*/
-        game.spawnIn -= dt;
+        /* Spawn rocks on a timer that tightens with speed and boost */
+        game.spawnIn -= dt * game.boostMul;
         if (game.spawnIn <= 0) {
           spawnRock();
-          const gap = clamp(1.4 - (game.speed - RUN.startSpeed) / 400, 0.55, 1.4);
-          game.spawnIn = rand(gap * 0.7, gap * 1.3);
+          const gap = clamp(
+            RUN.SPAWN_GAP_MAX - (game.speed - RUN.START_SPEED) / RUN.SPAWN_SPEED_SCALE,
+            RUN.SPAWN_GAP_MIN,
+            RUN.SPAWN_GAP_MAX
+          );
+          game.spawnIn = rand(gap * RUN.SPAWN_JITTER_MIN, gap * RUN.SPAWN_JITTER_MAX);
         }
 
-        /*Move, recycle and collide*/
+        /* Move, recycle, and collide rocks */
         for (let i = game.rocks.length - 1; i >= 0; i--) {
           const k = game.rocks[i];
-          k.x -= game.speed * dt;
+          k.x -= v * dt;
           k.y = clamp(k.y + k.drift * dt, k.r, H - k.r);
           k.rot += k.spin * dt;
 
           if (k.x < -k.r * 2) {
             game.rocks.splice(i, 1);
-
             continue;
           }
 
-          /*Hit detected*/
-          if (Math.hypot(k.x - comet.x, k.y - comet.y) < k.r * 0.85 + comet.r * 0.8) {
+          /* Hit detected */
+          if (Math.hypot(k.x - comet.x, k.y - comet.y) < k.r * RUN.ROCK_HIT_SCALE + comet.r * RUN.COMET_HIT_SCALE) {
             endGame();
             return;
           }
         }
+        /*Change #6 ends*/
       }
 
       function drawSparkle(x, y, size, fill) {
@@ -3072,8 +3210,8 @@
           ctx.translate(k.x, k.y);
           ctx.rotate(k.rot);
           const g = ctx.createRadialGradient(-k.r * 0.3, -k.r * 0.3, k.r * 0.1, 0, 0, k.r);
-          g.addColorStop(0, '#5a5f6b');
-          g.addColorStop(1, '#2a2d35');
+          g.addColorStop(0, COLORS.rockLight);
+          g.addColorStop(1, COLORS.rockDark);
           ctx.beginPath();
           ctx.arc(0, 0, k.r, 0, Math.PI * 2);
           ctx.fillStyle = g;
@@ -3082,7 +3220,7 @@
           ctx.strokeStyle = COLORS.outline;
           ctx.stroke();
 
-          ctx.fillStyle = 'rgba(14, 18, 34, 0.45)';
+          ctx.fillStyle = COLORS.rockCrater;
           for (const c of k.craters) {
             ctx.beginPath();
             ctx.arc(Math.cos(c.a) * k.r * c.d, Math.sin(c.a) * k.r * c.d, k.r * c.s, 0, Math.PI * 2);
@@ -3093,41 +3231,71 @@
         }
       }
 
-      /*We are using same font and same color as the original hint*/
+      /*Change #6 start*/
+      function drawSpeedLines() {
+        const k = (game.boostMul - 1) / (RUN.BOOST_MAX - 1);
+        if (game.mode === MODES.IDLE || k < RUN.SPEED_LINE_MIN_RATIO) return;
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = `rgba(${COLORS.speedLineRgb}, ${0.28 * k})`;
+        for (let i = 0; i < RUN.SPEED_LINE_COUNT; i++) {
+          const y = 8 + ((i * 53.7) % (H - 16));
+          const len = (28 + (i % 4) * 16) * (0.6 + k);
+          const x = W - ((game.scroll * (1.2 + (i % 3) * 0.3) + i * 97) % (W + 160)) + 80;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + len, y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      /*Change #6 ends*/
+
+      /* HUD using the same font and gold palette as the original hint */
       function drawHud() {
         ctx.save();
-        ctx.font = "14px 'JetBrains Mono', monospace";
+        ctx.font = FONTS.HUD_SCORE;
         ctx.textAlign = 'right';
         ctx.textBaseline = 'top';
-        ctx.fillStyle = 'rgba(253, 230, 138, 0.85)';
-        ctx.fillText(`${Math.floor(game.distance)} light years`, W - 16, 12);
-        ctx.fillStyle = 'rgba(212, 175, 55, 0.7)';
-        ctx.fillText(`best ${game.best} light years`, W - 16, 28);
+        ctx.fillStyle = COLORS.hudScore;
+        ctx.fillText(`${Math.floor(game.distance)} ${LABELS.DISTANCE_UNIT}`, W - 16, 12);
+        ctx.fillStyle = COLORS.hudBest;
+        ctx.fillText(`${LABELS.BEST_PREFIX} ${game.best} ${LABELS.DISTANCE_UNIT}`, W - 16, 28);
 
-        /*HUD tip*/
-        if (game.mode === 'playing' && game.time < 3.5) {
-          const a = Math.min(1, 3.5 - game.time) * 0.55;
+        /*Change #6 start*/
+        if (game.boost && game.mode === MODES.PLAYING) {
+          ctx.fillStyle = COLORS.hudBoost;
+          ctx.fillText(LABELS.BOOST_BADGE, W - 16, 46);
+        }
+        /*Change #6 ends*/
+
+        /*Change #5 start*/
+        /* HUD tip stays visible for TIP_SECONDS then fades in the last second */
+        if (game.mode === MODES.PLAYING && game.time < RUN.TIP_SECONDS) {
+          const a = Math.min(1, RUN.TIP_SECONDS - game.time) * RUN.TIP_MAX_ALPHA;
 
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
-          ctx.fillStyle = `rgba(212, 175, 55, ${a})`;
-          ctx.fillText('click above or below the comet or press esc to exit', W / 2, H - 12);
+          ctx.fillStyle = `rgba(${COLORS.hudTipRgb}, ${a})`;
+          ctx.fillText(LABELS.HUD_TIP, W / 2, H - 12);
         }
+        /*Change #5 ends*/
 
-        /*Game over overlay*/
-        if (game.mode === 'over') {
-          ctx.fillStyle = 'rgba(5, 5, 5, 0.55)';
+        /* Game over overlay */
+        if (game.mode === MODES.OVER) {
+          ctx.fillStyle = COLORS.hudOverlayBg;
           ctx.fillRect(0, 0, W, H);
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.font = "13px 'JetBrains Mono', monospace";
-          ctx.fillStyle = 'rgba(253, 230, 138, 0.95)';
+          ctx.font = FONTS.HUD_OVERLAY_TITLE;
+          ctx.fillStyle = COLORS.hudOverlayTitle;
 
-          /*Print new best if new best score was reach, else just print regullar game over text*/
-          ctx.fillText(game.newBest ? 'new best! ✦' : 'bonk.', W / 2, H / 2 - 12);
-          ctx.font = "11px 'JetBrains Mono', monospace";
-          ctx.fillStyle = 'rgba(212, 175, 55, 0.6)';
-          ctx.fillText('click to retry · esc to exit', W / 2, H / 2 + 10);
+          /* Print new best if a new best score was reached, else regular game over text */
+          ctx.fillText(game.newBest ? LABELS.NEW_BEST : LABELS.GAME_OVER, W / 2, H / 2 - 12);
+          ctx.font = FONTS.HUD_OVERLAY_SUB;
+          ctx.fillStyle = COLORS.hudOverlaySub;
+          ctx.fillText(LABELS.RETRY_HINT, W / 2, H / 2 + 10);
         }
 
         ctx.restore();
@@ -3155,7 +3323,7 @@
         }
       }
 
-      // Tapered ribbon following the trail history
+      /* Tapered ribbon following the trail history */
       function drawRibbon(lengthPx, widthScale, offset, colorStops, t, wobblePhase) {
         const pts = comet.trail;
         if (pts.length < 3) return;
@@ -3200,29 +3368,32 @@
 
       function drawTail(t) {
         const r = comet.r;
-        // Outer charcoal swoosh
-        drawRibbon(r * 6.4, 0.95, 0.0, [
+        /*Change #6 start*/
+        const k = 1 + (game.boostMul - 1) * RUN.TAIL_BOOST_SCALE;
+        /* Outer charcoal swoosh */
+        drawRibbon(r * 6.4 * k, 0.95, 0.0, [
           [0, 'rgba(70, 108, 190, 0.55)'],
           [0.45, 'rgba(68, 75, 89, 0.42)'],
           [1, 'rgba(42, 46, 56, 0)']
         ], t, 0);
-        // Blue mid swoosh (offset to one side)
-        drawRibbon(r * 5.2, 0.62, 0.55, [
+        /* Blue mid swoosh (offset to one side) */
+        drawRibbon(r * 5.2 * k, 0.62, 0.55, [
           [0, 'rgba(95, 155, 255, 0.75)'],
           [0.6, 'rgba(74, 98, 150, 0.35)'],
           [1, 'rgba(42, 46, 56, 0)']
         ], t, 1.7);
-        // Light inner swoosh (offset to the other side)
-        drawRibbon(r * 4.0, 0.36, -0.5, [
+        /* Light inner swoosh (offset to the other side) */
+        drawRibbon(r * 4.0 * k, 0.36, -0.5, [
           [0, 'rgba(169, 203, 255, 0.7)'],
           [1, 'rgba(95, 155, 255, 0)']
         ], t, 3.4);
+        /*Change #6 ends*/
       }
 
       function drawComet() {
         const { x, y, r } = comet;
 
-        // Soft glow
+        /* Soft glow */
         const glow = ctx.createRadialGradient(x, y, r * 0.6, x, y, r * 2.8);
         glow.addColorStop(0, 'rgba(95, 155, 255, 0.38)');
         glow.addColorStop(1, 'rgba(95, 155, 255, 0)');
@@ -3231,7 +3402,7 @@
         ctx.arc(x, y, r * 2.8, 0, Math.PI * 2);
         ctx.fill();
 
-        // Body
+        /* Body */
         const body = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
         body.addColorStop(0, COLORS.headLight);
         body.addColorStop(0.55, COLORS.head);
@@ -3244,7 +3415,7 @@
         ctx.strokeStyle = COLORS.outline;
         ctx.stroke();
 
-        // Glossy shine
+        /* Glossy shine */
         ctx.save();
         ctx.translate(x - r * 0.38, y - r * 0.45);
         ctx.rotate(-0.6);
@@ -3254,40 +3425,40 @@
         ctx.fill();
         ctx.restore();
 
-        // Face looks slightly toward where it is heading
+        /* Face looks slightly toward where it is heading */
         const lookX = Math.cos(comet.angle) * r * 0.12;
         const lookY = Math.sin(comet.angle) * r * 0.08;
         const blink = comet.blinkT > 0 ? 0.15 : 1;
 
-        // Cheeks
-        ctx.fillStyle = 'rgba(255, 138, 170, 0.55)';
+        /* Cheeks */
+        ctx.fillStyle = COLORS.cheekFill;
         ctx.beginPath();
         ctx.ellipse(x - r * 0.56 + lookX * 0.5, y + r * 0.22 + lookY * 0.5, r * 0.15, r * 0.09, 0, 0, Math.PI * 2);
         ctx.ellipse(x + r * 0.56 + lookX * 0.5, y + r * 0.22 + lookY * 0.5, r * 0.15, r * 0.09, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Eyes
+        /* Eyes */
         for (const side of [-1, 1]) {
           const ex = x + side * r * 0.32 + lookX;
           const ey = y - r * 0.04 + lookY;
           ctx.beginPath();
           ctx.ellipse(ex, ey, r * 0.16, r * 0.19 * blink, 0, 0, Math.PI * 2);
-          ctx.fillStyle = '#10131c';
+          ctx.fillStyle = COLORS.eyeFill;
           ctx.fill();
           if (blink === 1) {
             ctx.beginPath();
             ctx.arc(ex - r * 0.05, ey - r * 0.07, r * 0.065, 0, Math.PI * 2);
-            ctx.fillStyle = '#ffffff';
+            ctx.fillStyle = COLORS.eyeHighlight;
             ctx.fill();
           }
         }
 
-        // Smile
+        /* Smile */
         ctx.beginPath();
         ctx.arc(x + lookX * 0.8, y + r * 0.2 + lookY * 0.8, r * 0.15, Math.PI * 0.15, Math.PI * 0.85);
         ctx.lineWidth = 1.1;
         ctx.lineCap = 'round';
-        ctx.strokeStyle = '#10131c';
+        ctx.strokeStyle = COLORS.eyeFill;
         ctx.stroke();
       }
 
@@ -3306,7 +3477,7 @@
         ctx.save();
         ctx.setLineDash([2.5, 3.5]);
         ctx.lineWidth = 1;
-        ctx.strokeStyle = `rgba(212, 175, 55, ${0.55 * ring.alpha})`;
+        ctx.strokeStyle = `rgba(${COLORS.hudTipRgb}, ${0.55 * ring.alpha})`;
         ctx.beginPath();
         ctx.arc(ring.x, ring.y, 11 * pulse, 0, Math.PI * 2);
         ctx.stroke();
@@ -3319,16 +3490,18 @@
         if (visible && W > 0) {
           const t = now / 1000;
 
-          if (game.mode === 'idle') {
+          if (game.mode === MODES.IDLE) {
             update(dt, t);
-          }
-          else {
-            updateGame(dt, t);
+          } else {
+            updateGame(dt);
           }
 
           ctx.clearRect(0, 0, W, H);
           drawStars(t);
-          if (game.mode === 'idle') {
+          /*Change #6 start*/
+          drawSpeedLines();
+          /*Change #6 ends*/
+          if (game.mode === MODES.IDLE) {
             drawRing(t);
           }
           drawRocks();
@@ -3336,7 +3509,7 @@
           drawTail(t);
           drawComet();
 
-          if (game.mode !== 'idle') {
+          if (game.mode !== MODES.IDLE) {
             drawHud();
           }
         }
@@ -3345,7 +3518,7 @@
 
       function loadBestScore() {
         try {
-          return Number(localStorage.getItem(BEST_KEY)) || 0;
+          return Number(localStorage.getItem(STORAGE_KEYS.BEST_SCORE)) || 0;
         } catch {
           return 0;
         }
@@ -3353,15 +3526,15 @@
 
       function saveBestScore(bestScore) {
         try {
-          localStorage.setItem(BEST_KEY, String(bestScore));
+          localStorage.setItem(STORAGE_KEYS.BEST_SCORE, String(bestScore));
         } catch {
-          console.error("localStorage is disabled")
+          console.error(LABELS.STORAGE_DISABLED_ERR);
         }
       }
 
       new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
-        sky.classList.toggle('is-visible', visible);
+        sky.classList.toggle(CSS_CLASSES.VISIBLE, visible);
       }).observe(sky);
 
       if ('ResizeObserver' in window) new ResizeObserver(resize).observe(sky);
