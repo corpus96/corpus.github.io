@@ -3019,6 +3019,93 @@ date: 29 Dec 2026
       const rand = (a, b) => a + Math.random() * (b - a);
       const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
+      /*Change #9 Starts - WCAG relative luminance
+      Tells you whether a color actually is colored correctly in the sky*/
+      function relLum(rgb) {
+        const linear = rgb.map((v) => {
+          const c = v / 255;
+          return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+      }
+
+      function rgbToHsl(rgb) {
+        const r = rgb[0] / 255;
+        const g = rgb[1] / 255;
+        const b = rgb[2] / 255;
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        const d = max - min;
+        const l = (max + min) / 2;
+        let h = 0;
+        let s = 0;
+        if (d) {
+          s = d / (1 - Math.abs(2 * l - 1));
+          if (max === r) h = ((g - b) / d) % 6;
+          else if (max === g) h = (b - r) / d + 2;
+          else h = (r - g) / d + 4;
+          h = (h * 60 + 360) % 360;
+        }
+        return [h, s, l];
+      }
+
+      /*HSL to RGB*/
+      function hslToRgb(hsl) {
+        const [h, s, l] = hsl;
+        const c = (1 - Math.abs(2 * l - 1)) * s;
+        const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+        const m = l - c / 2;
+        let r = 0, g = 0, b = 0;
+        if (h < 60) [r, g, b] = [c, x, 0];
+        else if (h < 120) [r, g, b] = [x, c, 0];
+        else if (h < 180) [r, g, b] = [0, c, x];
+        else if (h < 240) [r, g, b] = [0, x, c];
+        else if (h < 300) [r, g, b] = [x, 0, c];
+        else[r, g, b] = [c, 0, x];
+        return [
+          Math.round((r + m) * 255),
+          Math.round((g + m) * 255),
+          Math.round((b + m) * 255)
+        ];
+      }
+
+
+      function liftToSkyContrast(rgb) {
+        const [h, s, l] = rgbToHsl(rgb);
+        const sat = Math.max(s, RUN.COLOR_MIN_SAT);
+        if (relLum(hslToRgb([h, sat, l])) >= RUN.COLOR_MIN_LUM) {
+          return [h, sat, l];
+        }
+        let lo = l;
+        let hi = 0.85;
+        for (let i = 0; i < 16; i++) {
+          const mid = (lo + hi) / 2;
+          if (relLum(hslToRgb([h, sat, mid])) < RUN.COLOR_MIN_LUM) lo = mid;
+          else hi = mid;
+        }
+        return [h, sat, hi];
+      }
+
+      function hslToCometTones(hsl) {
+        const [h, s, l] = hsl;
+        const head = hslToRgb([h, s, l]);
+        const light = hslToRgb([h, Math.min(1, s * 0.95), Math.min(0.9, l + RUN.COLOR_LIGHT_SHIFT)]);
+        const dark = hslToRgb([h, Math.min(1, s * 1.05), Math.max(0.22, l - RUN.COLOR_DARK_SHIFT)]);
+        const outerMid = hslToRgb([h, s * 0.42, Math.max(0.25, l * 0.55)]);
+        return { head, light, dark, outerMid };
+      }
+
+      function easeHsl(cur, target, alpha) {
+        let dh = ((target[0] - cur[0] + 540) % 360) - 180;
+        cur[0] = (cur[0] + dh * alpha + 360) % 360;
+        cur[1] += (target[1] - cur[1]) * alpha;
+        cur[2] += (target[2] - cur[2]) * alpha;
+      }
+
+      const rgbStr = (c) => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+      const rgbaStr = (c, a) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
+      /*Change #9 Ends*/
+
       function buildStars() {
         const count = Math.max(24, Math.round(W / 24));
         stars = [];
