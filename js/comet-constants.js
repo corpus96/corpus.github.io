@@ -150,7 +150,7 @@ const COMET_CONFIG = Object.freeze({
     /*Change #3 Ends - Mobile Speed*/
 
     /*Change #4 Starts*/
-    COLOR_ZONE_DISTANCE: 200, //Color change each x score
+    COLOR_ZONE_DISTANCE: 200, /*Color change each x score*/
     COLOR_EASING: 2.2,
     COLOR_MIN_LUM: 0.25,
     COLOR_MIN_SAT: 0.72,

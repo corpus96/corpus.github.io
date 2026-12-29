@@ -3013,7 +3013,11 @@ date: 29 Dec 2026
         lastTapY: 0,
         /*Change #7 Ends*/
 
-        scroll: 0
+        scroll: 0,
+
+        /*Change #9 Starts - Store the shuffled color order*/
+        colorOrder: []
+        /*Change #9 Ends*/
       };
 
       const rand = (a, b) => a + Math.random() * (b - a);
@@ -3104,6 +3108,30 @@ date: 29 Dec 2026
 
       const rgbStr = (c) => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
       const rgbaStr = (c, a) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
+
+      const DEFAULT_COMET_HSL = rgbToHsl(COLORS.idleHeadRgb);
+
+      function buildCometZones() {
+        if (typeof THEME_CONFIG === 'undefined' || !THEME_CONFIG.SCROLL_PALETTES) {
+          return [DEFAULT_COMET_HSL];
+        }
+        return THEME_CONFIG.SCROLL_PALETTES.map((p) => liftToSkyContrast(p.bg));
+      }
+
+      /* Shuffle HSL list to give each zone a random comet color with Fisher-Yates*/
+      function shuffleHslList(list) {
+        const copy = list.map((hsl) => [...hsl]);
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      const COMET_ZONES = buildCometZones();
+      const curHsl = [...DEFAULT_COMET_HSL];
+      let targetHsL = DEFAULT_COMET_HSL;
+      let curTones = hslToCometTones(curHsl);
       /*Change #9 Ends*/
 
       function buildStars() {
@@ -3205,6 +3233,11 @@ date: 29 Dec 2026
         game.lastRight = 0;
         game.scroll = 0;
         /*Change #6 ends*/
+
+        /*Change #9 starts - Set the first comet color for the new run*/
+        game.colorOrder = shuffleHslList(COMET_ZONES);
+        targetHsl = game.colorOrder[0];
+        /*Change #9 ends*/
       }
 
       function endGame() {
@@ -3238,7 +3271,24 @@ date: 29 Dec 2026
         /*Change #6 ends*/
 
         game.lastTapTime = 0; /*Change #7*/
+
+        targetHsl = DEFAULT_COMET_HSL; /*Change #9 - Return to default comet color when exiting to idle*/
       }
+
+      /*Change #9 Starts*/
+      function updateCometColor(dt) {
+        if (game.mode === MODES.PLAYING && game.colorOrder.length) {
+          const zoneIdx = Math.floor(game.distance / RUN.COLOR_ZONE_DISTANCE) % game.colorOrder.length;
+          targetHsl = game.colorOrder[zoneIdx];
+        } else if (game.mode === MODES.IDLE) {
+          targetHsl = DEFAULT_COMET_HSL;
+        }
+
+        const alpha = reduceMotion ? 1 : 1 - Math.exp(-dt * RUN.COLOR_EASING);
+        easeHsl(curHsl, targetHsl, alpha);
+        curTones = hslToCometTones(curHsl);
+      }
+      /*Change #9 Ends*/
 
       /* Rock factory */
       function spawnRock() {
@@ -3889,6 +3939,9 @@ date: 29 Dec 2026
           } else {
             updateGame(dt);
           }
+
+          if (game.mode !== MODES.OVER)
+            updateCometColor(dt); /*Change #9*/
 
           ctx.clearRect(0, 0, W, H);
           drawStars(t);
