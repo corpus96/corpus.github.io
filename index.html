@@ -328,12 +328,13 @@ description: Add adaptations to mobile versions
       background: linear-gradient(90deg, #050505 0%, #07090f 45%, #0a0d1a 100%);
       border-top: 1px solid rgba(255, 255, 255, 0.09);
       -webkit-tap-highlight-color: transparent;
-    }
 
-    @media (max-width: 640px) {
-      .comet-sky {
-        height: 150px;
-      }
+      /*Change #7 starts - Guardtrail to stop safari from zooming when double tapping*/
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      /*Change #7 ends*/
     }
 
     .comet-sky canvas {
@@ -383,14 +384,29 @@ description: Add adaptations to mobile versions
       pointer-events: none;
       transition: opacity 1s ease 1.2s, transform 1s ease 1.2s,
         background 200ms ease, border-color 200ms ease;
+
+      /*Change #7 start - Guardtrail to stop safari from zooming when double tapping*/
+      touch-action: manipulation;
+      /*Change #7 ends*/
     }
 
-    .comet-play:hover,
-    .comet-play:focus-visible {
-      background: rgba(212, 175, 55, 0.14);
-      border-color: rgba(212, 175, 55, 0.7);
+    /*Change #7 Starts - On Phones, :hover stays stuck after a tap until you tap somewhere else*/
+    @media (hover: hover) and (pointer: fine) {
+
+      .comet-play:hover,
+      .comet-ctrl:hover {
+        background: rgba(212, 175, 55, 0.14);
+        border-color: rgba(212, 175, 55, 0.7);
+      }
+    }
+
+    .comet-play:focus-visible,
+    .comet-ctrl:focus-visible {
+      border-color: rgba(212, 175, 55, 0.8);
       outline: none;
     }
+
+    /*Change #7 ends*/
 
     .comet-play kbd {
       font-family: inherit;
@@ -426,7 +442,9 @@ description: Add adaptations to mobile versions
       transition-delay: 0s;
       font-size: 13px;
     }
+    /*Change #3 ends*/
 
+    /*Change #7 Starts*/
     .comet-ctrl {
       position: relative;
       display: inline-flex;
@@ -480,7 +498,42 @@ description: Add adaptations to mobile versions
       box-shadow: 0 0 10px rgba(95, 155, 255, 0.35);
     }
 
-    /*Change #3 ends*/
+    @media (max-width: 640px) {
+      .comet-sky {
+        height: 150px;
+      }
+
+      .comet-hint {
+        left: 12px;
+        right: 12px;
+        bottom: 44px;
+        font-size: 10.5px;
+        line-height: 1.35;
+        text-align: right;
+      }
+
+      .comet-play {
+        right: 12px;
+        bottom: 10px;
+        padding: 4px 10px;
+        font-size: 10.5px;
+        gap: 6px;
+      }
+
+      .comet-sky.is-playing .comet-play {
+        font-size: 10.5px;
+      }
+
+      .comet-speed-group {
+        bottom: 10px;
+      }
+
+      .comet-ctrl {
+        width: 30px;
+        height: 30px;
+      }
+    }
+    /*Change #7 Ends*/
 
     /* Company Logos inside button: dark gray by default, subtle gold tint on button hover */
     .company-logo-strip svg,

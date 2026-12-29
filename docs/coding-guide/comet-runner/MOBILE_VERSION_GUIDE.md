@@ -320,7 +320,7 @@ Wrap your existing `.comet-play:hover` rule so hover styling only triggers on de
 Why: On phones, `:hover` stays stuck after a tap until you tap somewhere else.
 
 **Step 11: Make mobile CSS fonts and spacing smaller (desktop untouched)**
-Inside your existing `@media (max-width: 640px)` block (around line 330), add rules for `.comet-hint`, `.comet-play`, and `.comet-ctrl`:
+Move your existing `@media (max-width: 640px)` block **below** `.comet-ctrl-boost.is-active` (so mobile rules come *after* all base comet styles and win the cascade), and add the mobile overrides inside it:
 
 ```css
     @media (max-width: 640px) {
