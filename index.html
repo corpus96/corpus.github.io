@@ -442,6 +442,7 @@ description: Add adaptations to mobile versions
       transition-delay: 0s;
       font-size: 13px;
     }
+
     /*Change #3 ends*/
 
     /*Change #7 Starts*/
@@ -533,6 +534,7 @@ description: Add adaptations to mobile versions
         height: 30px;
       }
     }
+
     /*Change #7 Ends*/
 
     /* Company Logos inside button: dark gray by default, subtle gold tint on button hover */
@@ -2872,12 +2874,35 @@ description: Add adaptations to mobile versions
       const playLabel = document.getElementById(DOM_IDS.PLAY_LABEL);
       /*Change #2 ends*/
 
+      /*Change #7 Starts*/
+      const hintEl = document.getElementById(DOM_IDS.HINT);
+      const exitBtn = document.getElementById(DOM_IDS.EXIT_BTN);
+      const speedRegularBtn = document.getElementById(DOM_IDS.SPEED_REGULAR_BTN);
+      const speedBoostBtn = document.getElementById(DOM_IDS.SPEED_BOOST_BTN);
+
+      const touchQuery = window.matchMedia('(hover: none), (pointer: coarse)');
+      let isTouchDevice = touchQuery.matches;
+      /*Change #7 Ends*/
+
       /*Change #4 start*/
       function setPillLabel(html) {
         if (playLabel)
           playLabel.innerHTML = html;
       }
       /*Change #4 ends*/
+
+      /*Change #7 Starts - Detect whether desktop or mobile version*/
+      function syncCopy() {
+        if (hintEl) {
+          hintEl.textContent = isTouchDevice ? LABELS.HINT_MOBILE : LABELS.HINT_DESKTOP;
+        }
+        if (game.mode === MODES.IDLE) {
+          setPillLabel(isTouchDevice ? LABELS.PLAY_PILL_MOBILE : LABELS.PLAY_PILL);
+        } else {
+          setPillLabel(isTouchDevice ? LABELS.RESTART_PILL_MOBILE : LABELS.RESTART_PILL);
+        }
+      }
+      /*Change #7 Ends*/
 
       let W = 0;
       let H = 0;
@@ -3003,9 +3028,9 @@ description: Add adaptations to mobile versions
         ring.active = false;
         sky.classList.add(CSS_CLASSES.PLAYING);
 
-        /*Change #4 start*/
-        setPillLabel(LABELS.RESTART_PILL);
-        /*Change #4 ends*/
+        /*Change #7 start*/
+        syncCopy();
+        /*Change #7 ends*/
 
         /*Change #5 start*/
         comet.blinkT = 0;
@@ -3039,7 +3064,7 @@ description: Add adaptations to mobile versions
         pickWanderTarget();
 
         /*Change #4 start*/
-        setPillLabel(LABELS.PLAY_PILL);
+        syncCopy(); /*Change #7*/
         resetTrail();
         /*Change #4 ends*/
 
@@ -3677,6 +3702,14 @@ description: Add adaptations to mobile versions
 
       if ('ResizeObserver' in window) new ResizeObserver(resize).observe(sky);
       else window.addEventListener('resize', resize);
+
+      /*Change #7 Starts*/
+      touchQuery.addEventListener('change', (e) => {
+        isTouchDevice = e.matches;
+        syncCopy();
+      });
+      syncCopy();
+      /*Change #7 Ends*/
 
       resize();
       requestAnimationFrame(frame);
