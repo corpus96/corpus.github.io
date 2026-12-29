@@ -2358,6 +2358,13 @@ date: 29 Dec 2026
     // blinking, cursor-reactive highlights, and a faint wireframe.
     // =====================================================================
     (function initPointCube() {
+
+      /*Change #8 Starts - Fail gracefully is script tag is missing*/
+      if (typeof THEME_CONFIG === 'undefined') {
+        return
+      }
+      /*Change #8 Ends*/
+
       const canvas = document.getElementById('pointCubeCanvas');
       const ctx = canvas.getContext('2d');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2382,16 +2389,28 @@ date: 29 Dec 2026
 
         return copy;
       }
+
+      /*Keep Main section locked to Black + Gold and assigns shuffled palletess to the
+        remaining sections */
+      function buildShuffledThemes() {
+        const { MAIN_THEME, SECTION_IDS, SCROLL_PALETTES } = THEME_CONFIG;
+        const shuffled = shuffleCopy(SCROLL_PALETTES);
+        const count = Math.min(SECTION_IDS.length, shuffled.length);
+        const dynamicSections = SECTION_IDS.slice(0,
+          count).map((id, idx) => ({
+            id,
+            ...shuffled[idx]
+          }));
+
+
+        return [MAIN_THEME, ...dynamicSections];
+
+      }
       /*Change #8 Ends*/
 
-      // Section color palettes: [bg RGB], [primary dot RGB], [base dot RGB], bloom factor
-      const THEMES = [
-        { id: 'main', bg: [0, 0, 0], dot: [240, 196, 80], base: [200, 220, 255], bloom: 0.90 }, /* Black + Golden */
-        { id: 'stack', bg: [101, 54, 122], dot: [66, 38, 87], base: [66, 38, 87], bloom: 0.00 }, // #65367a + #422657
-        { id: 'projects', bg: [57, 82, 139], dot: [227, 209, 159], base: [227, 209, 159], bloom: 0.30 }, // #39528b + #e3d19f
-        { id: 'trajectory', bg: [237, 164, 0], dot: [236, 210, 185], base: [236, 210, 185], bloom: 0.16 }, // #eda400 + #ecd2b9
-        { id: 'profile', bg: [224, 11, 33], dot: [44, 26, 26], base: [44, 26, 26], bloom: 0.00 }, // #e00b21 + #2c1a1a
-      ];
+      /*Change #8 start*/
+      const THEMES = buildShuffledThemes();
+      /*Change #8 ends*/
 
       const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
       const lerp = (a, b, t) => a + (b - a) * t;
@@ -2402,11 +2421,7 @@ date: 29 Dec 2026
       const luminance = (rgb) => (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
 
 
-      /*Change #8 Starts - Fail gracefully is script tag is missing*/
-      if (typeof THEME_CONFIG === 'undefined') {
-        return
-      }
-      /*Change #8 Ends*/
+
 
       // Dynamic offscreen glow sprites (updated smoothly only when interpolated color shifts)
       function createSpriteBuffer() {

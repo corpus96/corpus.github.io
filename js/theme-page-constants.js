@@ -25,7 +25,7 @@ const THEME_CONFIG = Object.freeze({
         'profile'
     ]),
 
-    SCROLL_PALLETES: Object.freeze([
+    SCROLL_PALETTES: Object.freeze([
         Object.freeze({
             name: 'purple',
             bg: Object.freeze([101, 54, 122]),
